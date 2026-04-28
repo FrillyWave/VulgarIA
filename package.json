@@ -1,0 +1,25 @@
+{
+  "name": "b-yep-200-bdx-2-1-jobaggregator-6",
+  "version": "1.0.0",
+  "description": "",
+  "main": "backend/index.js",
+  "logo" : "bleh",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EpitechBachelorPromo2028/B-YEP-200-BDX-2-1-jobaggregator-6.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/EpitechBachelorPromo2028/B-YEP-200-BDX-2-1-jobaggregator-6/issues"
+  },
+  "homepage": "https://github.com/EpitechBachelorPromo2028/B-YEP-200-BDX-2-1-jobaggregator-6#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
