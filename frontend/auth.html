@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vulgaria • Auth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./auth.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card">
+      <div class="auth-logo" id="logoText">Vulgaria</div>
+
+      <div id="registerView" class="auth-view hidden">
+        <h1>Créer un compte</h1>
+        <p class="subtitle">Pas de compte ? Créez-en un maintenant</p>
+
+        <form id="registerForm" novalidate>
+          <label for="firstName">Prénom</label>
+          <input id="firstName" name="firstName" type="text" placeholder="Votre prénom" />
+
+          <label for="lastName">Nom de famille</label>
+          <input id="lastName" name="lastName" type="text" placeholder="Votre nom de famille" />
+
+          <label for="phone">Numéro de téléphone</label>
+          <input id="phone" name="phone" type="tel" placeholder="Votre numéro de téléphone" />
+
+          <label for="registerEmail">Adresse email</label>
+          <input id="registerEmail" name="registerEmail" type="email" placeholder="votre.email@exemple.com" />
+
+          <p class="section-title">Créer un mot de passe</p>
+
+          <label for="registerPassword">Mot de passe</label>
+          <input id="registerPassword" name="registerPassword" type="password" placeholder="Votre mot de passe" />
+          <small>Doit contenir au moins un chiffre. Minimum 8 caractères</small>
+
+          <label for="confirmPassword">Vérifier le mot de passe</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Votre mot de passe" />
+
+          <p id="registerFeedback" class="feedback" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary">Créer un compte</button>
+        </form>
+
+        <button id="switchToLogin" class="link-btn" type="button">Déjà un compte ? Se connecter</button>
+      </div>
+
+      <div id="loginView" class="auth-view">
+        <h1>Connexion</h1>
+        <p class="subtitle">Connectez-vous ou continuez en tant qu'invité pour passer votre commande</p>
+
+        <form id="loginForm" novalidate>
+          <label for="loginIdentity">E-mail ou nom d'utilisateur</label>
+          <input id="loginIdentity" name="loginIdentity" type="text" placeholder="votre.email@exemple.com" />
+
+          <label for="loginPassword">Mot de passe</label>
+          <input id="loginPassword" name="loginPassword" type="password" placeholder="Votre mot de passe" />
+
+          <p id="loginFeedback" class="feedback" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary">Se connecter</button>
+          <button type="button" class="btn btn-secondary">Continuer en tant qu'invité</button>
+        </form>
+
+        <p class="bottom-link">
+          Pas de compte ? <button id="switchToRegister" class="inline-link" type="button">Créez-en un maintenant</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./auth.js"></script>
+</body>
+</html>
