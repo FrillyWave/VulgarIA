@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "backend/index.js",
-  "logo" : "bleh",
+  "logo": "bleh",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node backend/server.js"
   },
   "repository": {
     "type": "git",
@@ -14,12 +15,14 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/EpitechBachelorPromo2028/B-YEP-200-BDX-2-1-jobaggregator-6/issues"
   },
   "homepage": "https://github.com/EpitechBachelorPromo2028/B-YEP-200-BDX-2-1-jobaggregator-6#readme",
   "dependencies": {
-    "express": "^5.2.1"
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "pg": "^8.20.0"
   }
 }

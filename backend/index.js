@@ -1,11 +1,9 @@
-const express = require('express');
+import express from 'express';
 const app = express();
+const PORT = 8080;
 
-const PORT = 8080 ;
+app.use(express.json());
 
-app.use( express.json() );
-
-//change
 app.get('/landingpage', (req, res) => {
     res.status(200).send({
         landingpage: 'here',
@@ -13,17 +11,17 @@ app.get('/landingpage', (req, res) => {
     });
 });
 
-app.post('/landingpage/:id', (req, res) =>{
+app.post('/landingpage/:id', (req, res) => {
     const { id } = req.params;
     const { logo } = req.body;
 
     if (!logo) {
-        res.status(418).send({ message : 'We need a logo !'})
+        return res.status(418).send({ message: 'We need a logo!' });
     }
 
     res.send({
-        landingpage: ` landingpage ${logo} and ID of ${id} `,
-    })
+        landingpage: `landingpage ${logo} and ID of ${id}`,
+    });
 });
 
 app.listen(PORT, () =>
