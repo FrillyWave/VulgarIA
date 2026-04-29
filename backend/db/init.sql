@@ -38,6 +38,13 @@ CREATE TABLE chatbot (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE logs (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER,
+    action TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Pour donner les autorisations aux autres tables
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO vulgaria_user;
 GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO vulgaria_user;
