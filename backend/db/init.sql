@@ -31,6 +31,13 @@ CREATE TABLE comments (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE chatbot (
+    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    message TEXT NOT NULL,
+    response TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Pour donner les autorisations aux autres tables
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO vulgaria_user;
 GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO vulgaria_user;
