@@ -1,5 +1,6 @@
 import express from 'express';
 import pool from './db.js';
+import articlesRoutes from './routes/articles.js';
 
 const app = express();
 app.use(express.json());
@@ -27,6 +28,8 @@ app.post('/users', async (req, res) => {
 
   res.json(result.rows[0]);
 });
+
+app.use('/articles', articlesRoutes);
 
 app.listen(3000, () => {
   console.log('Server running on port 3000');
