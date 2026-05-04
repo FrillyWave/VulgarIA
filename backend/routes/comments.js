@@ -1,5 +1,5 @@
 import express from 'express';
-import { getCommentsByArticle, createComment } from '../controllers/commentsController.js';
+import { getComments, createComment } from '../controllers/commentsController.js';
 import { authMiddleware } from '../middleware/auth.js';
 
 const router = express.Router();

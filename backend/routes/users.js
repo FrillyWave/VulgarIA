@@ -1,5 +1,5 @@
 import express from 'express';
-import { getUsers, registerUser, loginUser } from '../controllers/usersController.js';
+import { getUsers, createUser, loginUser } from '../controllers/usersController.js';
 import { validateRegister } from '../middleware/validate.js';
 
 const router = express.Router();

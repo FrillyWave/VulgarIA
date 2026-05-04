@@ -17,6 +17,10 @@ export const getComments = async (req, res) => {
 
 //créer un commentaire
 export const createComment = async (req, res) => {
+  if (!content || !article_id) {
+  return res.status(400).json({ error: 'Champs requis' });
+  }
+
   try {
     const { content, article_id } = req.body;
 
@@ -28,8 +32,5 @@ export const createComment = async (req, res) => {
     res.json(result.rows[0]);
   } catch (err) {
     res.status(500).json({ error: err.message });
-  }
-  if (!content || !article_id) {
-  return res.status(400).json({ error: 'Champs requis' });
   }
 };
