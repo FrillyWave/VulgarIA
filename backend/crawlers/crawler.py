@@ -1,80 +1,83 @@
 import requests
 import xml.etree.ElementTree as ET
+import os
 import json
 import time
-import os
 
-FILE = "dataset.json"
-
-
-def load_data():
-    if not os.path.exists(FILE):
-        return []
-    with open(FILE, "r") as f:
-        return json.load(f)
-    
-
-def save_data(data):
-    with open(FILE, "w") as f:
-        json.dump(data, f, indent=2)
+DATA_DIR = "data/articles"
 
 
-def fetch_arxiv(query, start=0, max_results=20):
+def fetch_arxiv(query, start=0, max_results=10):
     url = f"http://export.arxiv.org/api/query?search_query=all:{query}&start={start}&max_results={max_results}"
     r = requests.get(url)
 
     root = ET.fromstring(r.content)
-
     articles = []
 
     for entry in root.findall("{http://www.w3.org/2005/Atom}entry"):
-        arxiv_id = entry.find("{http://www.w3.org/2005/Atom}id").text
+        arxiv_id = entry.find("{http://www.w3.org/2005/Atom}id").text.split("/")[-1]
 
         title = entry.find("{http://www.w3.org/2005/Atom}title").text.strip()
         summary = entry.find("{http://www.w3.org/2005/Atom}summary").text.strip()
 
-        pdf = ""
+        pdf_url = ""
         for link in entry.findall("{http://www.w3.org/2005/Atom}link"):
             if link.attrib.get("title") == "pdf":
-                pdf = link.attrib["href"]
+                pdf_url = link.attrib["href"]
 
         articles.append({
             "id": arxiv_id,
             "title": title,
             "abstract": summary,
-            "pdf": pdf,
-            "query": query
+            "pdf_url": pdf_url
         })
 
     return articles
 
 
+def save_article(article):
+    filename = f"{DATA_DIR}/{article['id']}.json"
+
+    # éviter doublon
+    if os.path.exists(filename):
+        return
+
+    article_data = {
+        "id": article["id"],
+        "title": article["title"],
+        "abstract": article["abstract"],
+        "pdf_url": article["pdf_url"],
+        "status": "pending",
+        "pdf_downloaded": False,
+        "text_extracted": False
+    }
+
+    with open(filename, "w") as f:
+        json.dump(article_data, f, indent=2)
+
+    print("Saved:", article["title"][:60])
+
 
 def run():
-    queries = ["machine learning", "transformer", "AI", "neural network"]
+    os.makedirs(DATA_DIR, exist_ok=True)
 
-    data = load_data()
-    existing_ids = set(a["id"] for a in data)
+    queries = ["machine learning", "transformer", "neural network"]
 
     while True:
         for q in queries:
-            print(f"Fetching: {q}")
+            print(f"\n🔎 Searching: {q}")
 
-            for start in range(0, 50, 10):
-                new_articles = fetch_arxiv(q, start=start, max_results=10)
+            for start in range(0, 30, 10):
+                articles = fetch_arxiv(q, start=start, max_results=10)
 
-                for article in new_articles:
-                    if article["id"] not in existing_ids:
-                        data.append(article)
-                        existing_ids.add(article["id"])
-                        print("Added:", article["title"][:60])
+                for article in articles:
+                    save_article(article)
 
-            save_data(data)
+                time.sleep(2)  # éviter spam API
 
-            time.sleep(3)  # respect API
-
-        print("Cycle complete. Sleeping...\n")
-        time.sleep(30)
+        print("\n⏸ Pause...\n")
+        time.sleep(20)
 
 
-run()
+if __name__ == "__main__":
+    run()
