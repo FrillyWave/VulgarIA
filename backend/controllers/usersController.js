@@ -56,7 +56,7 @@ export const loginUser = async (req, res) => {
     // création d'un token
     const token = jwt.sign(
       { userId: user.id },
-      'SECRET_KEY',
+      process.env.JWT_SECRET,
       { expiresIn: '1h' }
     );
 

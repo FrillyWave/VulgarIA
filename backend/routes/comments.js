@@ -4,7 +4,7 @@ import { authMiddleware } from '../middleware/auth.js';
 
 const router = express.Router();
 
-router.get('/:articleId', getCommentsByArticle);
+router.get('/:articleId', getComments);
 router.post('/', authMiddleware, createComment);
 
 export default router;

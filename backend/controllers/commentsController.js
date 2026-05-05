@@ -17,12 +17,13 @@ export const getComments = async (req, res) => {
 
 //créer un commentaire
 export const createComment = async (req, res) => {
+  const { content, article_id } = req.body;
   if (!content || !article_id) {
   return res.status(400).json({ error: 'Champs requis' });
   }
 
   try {
-    const { content, article_id } = req.body;
+    //const { content, article_id } = req.body;
 
     const result = await pool.query(
       'INSERT INTO comments (user_id, article_id, content) VALUES ($1, $2, $3) RETURNING *',

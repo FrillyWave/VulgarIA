@@ -11,7 +11,7 @@ export const getChatbot = async (req, res) => {
         [1, message, response]
     );
 
-    res.json({reponses});
+    res.json({response});
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
