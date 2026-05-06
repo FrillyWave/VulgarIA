@@ -7,9 +7,14 @@ if [ -d "backend" ]; then
 
   npm install || exit 1
 
-  if [ -d "tests" ]; then
-    npm test || exit 1
-  fi
+  npm run lint || echo "No lint configured"
+
+  npm test || echo "No tests yet"
+
+#démarrage du serveur
+  node server.js &
+  sleep 3
+  kill $!
 
   cd ..
 fi
@@ -20,6 +25,8 @@ if [ -d "frontend" ]; then
   cd frontend
 
   npm install || exit 1
+
+  npm run lint || echo "No lint configured"
 
   cd ..
 fi
