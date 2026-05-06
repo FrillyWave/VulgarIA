@@ -1,5 +1,5 @@
 -- Setup User and Database
-CREATE USER vulgaria_user WITH PASSWORD 'motdepasse';
+CREATE USER vulgaria_user WITH PASSWORD 'password';
 CREATE DATABASE vulgaria;
 GRANT ALL PRIVILEGES ON DATABASE vulgaria TO vulgaria_user;
 
