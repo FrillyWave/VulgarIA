@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vulgaria — Vulgo, chatbot scientifique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal-50: #E1F5EE; --teal-100: #9FE1CB; --teal-300: #5DCAA5;
+      --teal-500: #1D9E75; --teal-700: #0F6E56; --teal-900: #085041;
+      --sand-50: #faf9f6; --sand-100: #f4f2ec; --sand-200: #e8e3d8; --sand-300: #d4cdb8;
+      --text-primary: #111814; --text-secondary: #374740; --text-muted: #6b7c75;
+      --border: #e0dbd0;
+    }
+    html, body { height: 100%; font-family: 'DM Sans', system-ui, sans-serif; background: var(--sand-100); color: var(--text-primary); }
+
+    .page { height: 100vh; display: grid; grid-template-rows: 58px 1fr; }
+
+    /* TOPBAR */
+    .topbar { background: var(--sand-50); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .logo { width: 32px; height: 32px; border-radius: 9px; overflow: hidden; background: var(--teal-700); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-name { font-family: 'DM Serif Display', serif; font-size: 20px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .top-btn { text-decoration: none; font-size: 13px; font-weight: 500; border: 1px solid var(--border); background: var(--sand-50); color: var(--text-secondary); border-radius: 8px; padding: 7px 12px; transition: .15s; display: flex; align-items: center; gap: 6px; }
+    .top-btn:hover { background: var(--teal-50); border-color: var(--teal-300); color: var(--teal-700); }
+    .top-btn i { font-size: 14px; }
+
+    /* CHAT LAYOUT */
+    .chat-layout { display: grid; grid-template-columns: 240px 1fr; height: 100%; overflow: hidden; }
+
+    /* SIDEBAR */
+    .chat-sidebar { background: var(--sand-50); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+    .sidebar-head { padding: 14px 14px 12px; border-bottom: 1px solid var(--border); }
+    .sidebar-head h3 { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .sugg-list { padding: 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .sugg-btn { border: 1px solid var(--border); background: white; border-radius: 9px; padding: 10px 12px; text-align: left; font-size: 12.5px; color: var(--text-secondary); cursor: pointer; transition: .15s; font-family: inherit; display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+    .sugg-btn i { font-size: 14px; color: var(--teal-500); flex-shrink: 0; margin-top: 1px; }
+    .sugg-btn:hover { border-color: var(--teal-300); background: var(--teal-50); color: var(--teal-700); }
+    .sidebar-foot { padding: 12px; border-top: 1px solid var(--border); }
+    .new-chat-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px; background: var(--teal-700); color: white; border: none; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+    .new-chat-btn:hover { background: var(--teal-900); }
+
+    /* CHAT PANEL */
+    .chat-panel { display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
+
+    /* HEADER */
+    .chat-header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--sand-50); }
+    .vulgo-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--teal-500), var(--teal-700)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .vulgo-avatar i { font-size: 18px; color: white; }
+    .vulgo-info h2 { font-family: 'DM Serif Display', serif; font-size: 16px; font-weight: 400; color: var(--text-primary); }
+    .vulgo-info p { font-size: 11px; color: var(--teal-500); font-weight: 500; }
+    .online-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--teal-500); margin-right: 4px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    /* MESSAGES */
+    .messages { padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+    .msg-row { display: flex; gap: 10px; align-items: flex-end; animation: msgIn 0.2s ease; }
+    .msg-row.user { flex-direction: row-reverse; }
+    @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .msg-ava { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+    .msg-row.bot .msg-ava { background: linear-gradient(135deg, var(--teal-500), var(--teal-700)); color: white; font-size: 10px; }
+    .msg-row.user .msg-ava { background: var(--sand-200); color: var(--text-secondary); }
+    .bubble { max-width: 72%; padding: 11px 15px; border-radius: 16px; font-size: 13.5px; line-height: 1.6; }
+    .msg-row.bot .bubble { background: white; border: 1px solid var(--border); color: var(--text-primary); border-bottom-left-radius: 4px; }
+    .msg-row.user .bubble { background: var(--teal-700); color: white; border-bottom-right-radius: 4px; }
+
+    /* Typing indicator */
+    .typing { display: flex; align-items: center; gap: 4px; padding: 12px 16px; }
+    .typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); animation: bounce 1.2s infinite; }
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+
+    /* COMPOSER */
+    .composer { border-top: 1px solid var(--border); padding: 14px 16px; background: var(--sand-50); }
+    .composer-inner { display: flex; align-items: flex-end; gap: 10px; background: white; border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; transition: border-color 0.15s, box-shadow 0.15s; }
+    .composer-inner:focus-within { border-color: var(--teal-300); box-shadow: 0 0 0 3px rgba(29,158,117,0.1); }
+    .composer-input { flex: 1; border: none; background: none; outline: none; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text-primary); resize: none; max-height: 120px; line-height: 1.5; }
+    .composer-input::placeholder { color: var(--text-muted); }
+    .send-btn { width: 36px; height: 36px; border-radius: 10px; background: var(--teal-700); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s, transform 0.1s; flex-shrink: 0; }
+    .send-btn:hover { background: var(--teal-900); }
+    .send-btn:active { transform: scale(0.95); }
+    .send-btn i { font-size: 16px; color: white; }
+    .composer-hint { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 8px; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--sand-300); border-radius: 99px; }
+
+    @media (max-width: 760px) {
+      .chat-layout { grid-template-columns: 1fr; }
+      .chat-sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="../dashboard/dashboard.html">
+      <div class="logo"><img src="../../assets/Vulgaria.png" alt="Logo Vulgaria" /></div>
+      <span class="brand-name">Vulgaria</span>
+    </a>
+    <div class="top-actions">
+      <a class="top-btn" href="../dashboard/dashboard.html"><i class="ti ti-layout-dashboard"></i>Dashboard</a>
+      <a class="top-btn" href="../auth/index.html"><i class="ti ti-user-circle"></i>Mon profil</a>
+    </div>
+  </header>
+
+  <div class="chat-layout">
+    <aside class="chat-sidebar">
+      <div class="sidebar-head"><h3>Suggestions rapides</h3></div>
+      <div class="sugg-list">
+        <button class="sugg-btn" type="button"><i class="ti ti-dna"></i>Explique-moi CRISPR en 5 points.</button>
+        <button class="sugg-btn" type="button"><i class="ti ti-arrows-diff"></i>Compare ces 2 articles scientifiques.</button>
+        <button class="sugg-btn" type="button"><i class="ti ti-alert-triangle"></i>Quels biais méthodologiques surveiller ?</button>
+        <button class="sugg-btn" type="button"><i class="ti ti-file-text"></i>Résume cet abstract en français simple.</button>
+        <button class="sugg-btn" type="button"><i class="ti ti-atom"></i>C'est quoi la mécanique quantique ?</button>
+        <button class="sugg-btn" type="button"><i class="ti ti-brain"></i>Explique-moi la plasticité synaptique.</button>
+      </div>
+      <div class="sidebar-foot">
+        <button class="new-chat-btn" id="newChatBtn" type="button"><i class="ti ti-plus"></i>Nouvelle conversation</button>
+      </div>
+    </aside>
+
+    <div class="chat-panel">
+      <div class="chat-header">
+        <div class="vulgo-avatar"><i class="ti ti-message-chatbot"></i></div>
+        <div class="vulgo-info">
+          <h2>Vulgo</h2>
+          <p><span class="online-dot"></span>En ligne · Assistant scientifique</p>
+        </div>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="msg-row bot">
+          <div class="msg-ava">V</div>
+          <div class="bubble">Bonjour 👋 Je suis <strong>Vulgo</strong>, votre assistant scientifique. Posez-moi une question sur n'importe quel sujet scientifique, je ferai de mon mieux pour vous l'expliquer clairement !</div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <form class="composer-inner" id="chatForm">
+          <textarea class="composer-input" id="chatInput" placeholder="Posez votre question scientifique…" rows="1"></textarea>
+          <button class="send-btn" type="submit" aria-label="Envoyer"><i class="ti ti-send"></i></button>
+        </form>
+        <p class="composer-hint">Entrée pour envoyer · Maj+Entrée pour un saut de ligne</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('chatForm');
+  const input = document.getElementById('chatInput');
+  const messages = document.getElementById('messages');
+
+  // Auto-resize textarea
+  input.addEventListener('input', () => {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+  });
+
+  // Enter to send (Shift+Enter = newline)
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      form.dispatchEvent(new Event('submit'));
+    }
+  });
+
+  function appendMessage(text, type) {
+    const row = document.createElement('div');
+    row.className = 'msg-row ' + type;
+    const ava = document.createElement('div');
+    ava.className = 'msg-ava';
+    ava.textContent = type === 'bot' ? 'V' : 'Moi';
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+    row.appendChild(ava);
+    row.appendChild(bubble);
+    messages.appendChild(row);
+    messages.scrollTop = messages.scrollHeight;
+    return row;
+  }
+
+  function showTyping() {
+    const row = document.createElement('div');
+    row.className = 'msg-row bot';
+    row.id = 'typing-indicator';
+    row.innerHTML = '<div class="msg-ava">V</div><div class="bubble typing"><span></span><span></span><span></span></div>';
+    messages.appendChild(row);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typing-indicator');
+    if (t) t.remove();
+  }
+
+  const botResponses = [
+    "Excellente question ! Cette notion fondamentale se comprend mieux si on part d'une analogie simple : pensez à un système où chaque élément interagit avec les autres de façon précise et mesurable.",
+    "En résumé, ce phénomène est gouverné par des lois physiques bien établies. Les chercheurs ont démontré que les effets observés sont reproductibles et quantifiables dans des conditions contrôlées.",
+    "C'est un sujet fascinant ! La littérature scientifique récente converge vers une explication en plusieurs étapes. D'abord, il faut comprendre le contexte général, puis détailler les mécanismes sous-jacents.",
+    "Voilà une distinction importante à faire ! Ces deux concepts sont souvent confondus, mais ils diffèrent sur plusieurs points clés : leur mécanisme d'action, leur échelle d'observation et leurs implications pratiques."
+  ];
+  let botIdx = 0;
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const value = input.value.trim();
+    if (!value) return;
+    appendMessage(value, 'user');
+    input.value = '';
+    input.style.height = 'auto';
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      appendMessage(botResponses[botIdx % botResponses.length], 'bot');
+      botIdx++;
+    }, 900 + Math.random() * 600);
+  });
+
+  document.querySelectorAll('.sugg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      input.value = btn.textContent.trim();
+      input.focus();
+    });
+  });
+
+  document.getElementById('newChatBtn').addEventListener('click', () => {
+    messages.innerHTML = '<div class="msg-row bot"><div class="msg-ava">V</div><div class="bubble">Bonjour 👋 Je suis <strong>Vulgo</strong>, votre assistant scientifique. Nouvelle conversation prête !</div></div>';
+    botIdx = 0;
+  });
+</script>
+</body>
+</html>

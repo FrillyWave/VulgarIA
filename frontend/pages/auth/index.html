@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vulgaria • Science Accessible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles/auth.css" />
+</head>
+<body>
+
+<div class="page">
+
+  <!-- LEFT: HERO -->
+  <section class="hero">
+    <img class="hero-img" id="heroImg" alt="Vulgaria – Science Accessible" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Science accessible à tous</div>
+      <h1 class="hero-title">La science,<br><em>enfin</em> compréhensible</h1>
+      <p class="hero-desc">Vulgaria transforme les articles scientifiques complexes en contenus clairs, grâce à l'IA et à une communauté passionnée.</p>
+      <div class="hero-features">
+        <div class="hero-feature">
+          <div class="feature-dot">
+            <svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Résumés IA des articles scientifiques
+        </div>
+        <div class="hero-feature">
+          <div class="feature-dot">
+            <svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Chatbot pour poser vos questions
+        </div>
+        <div class="hero-feature">
+          <div class="feature-dot">
+            <svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Comparaison et discussions entre articles
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: AUTH -->
+  <section class="auth-panel">
+    <div class="auth-inner">
+
+      <!-- Logo -->
+      <div class="logo">
+        <div class="logo-mark">
+          <img src="../../assets/Vulgaria.png" alt="Logo Vulgaria" />
+        </div>
+        <span class="logo-text">Vulgaria</span>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="loginView" type="button">Se connecter</button>
+        <button class="auth-tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="registerView" type="button">Créer un compte</button>
+      </div>
+
+      <!-- LOGIN VIEW -->
+      <div id="loginView" class="auth-view active" role="tabpanel">
+        <h1 class="view-title">Bon retour !</h1>
+        <p class="view-subtitle">Connectez-vous pour accéder à votre espace science personnalisé.</p>
+
+        <form id="loginForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="loginIdentity">E-mail ou nom d'utilisateur</label>
+              <input id="loginIdentity" name="loginIdentity" type="text" placeholder="votre.email@exemple.com" autocomplete="username" />
+            </div>
+            <div class="field">
+              <label for="loginPassword">Mot de passe</label>
+              <input id="loginPassword" name="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" />
+            </div>
+            <p id="loginFeedback" class="feedback" aria-live="polite"></p>
+            <button type="submit" class="btn-primary">Se connecter</button>
+            <div class="divider"><span>ou</span></div>
+            <button type="button" class="btn-ghost" id="continueAsGuest">Continuer en tant qu'invité</button>
+          </div>
+        </form>
+
+        <div class="switch-link">
+          Pas encore de compte ? <button id="switchToRegister" type="button">Créez-en un</button>
+        </div>
+      </div>
+
+      <!-- REGISTER VIEW -->
+      <div id="registerView" class="auth-view" role="tabpanel">
+        <h1 class="view-title">Rejoignez-nous</h1>
+        <p class="view-subtitle">Créez votre compte et explorez la science autrement.</p>
+
+        <form id="registerForm" novalidate>
+          <div class="form-grid">
+            <div class="form-row">
+              <div class="field">
+                <label for="firstName">Prénom</label>
+                <input id="firstName" name="firstName" type="text" placeholder="Marie" autocomplete="given-name" />
+              </div>
+              <div class="field">
+                <label for="lastName">Nom</label>
+                <input id="lastName" name="lastName" type="text" placeholder="Curie" autocomplete="family-name" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="phone">Téléphone</label>
+              <input id="phone" name="phone" type="tel" placeholder="+33 6 00 00 00 00" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="registerEmail">Adresse e-mail</label>
+              <input id="registerEmail" name="registerEmail" type="email" placeholder="votre.email@exemple.com" autocomplete="email" />
+            </div>
+            <p class="section-label">Mot de passe</p>
+            <div class="field">
+              <label for="registerPassword">Choisir un mot de passe</label>
+              <input id="registerPassword" name="registerPassword" type="password" placeholder="••••••••" autocomplete="new-password" />
+              <span class="field-hint">Au moins 8 caractères, dont un chiffre</span>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirmer le mot de passe</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="••••••••" autocomplete="new-password" />
+            </div>
+            <p id="registerFeedback" class="feedback" aria-live="polite"></p>
+            <button type="submit" class="btn-primary">Créer mon compte</button>
+          </div>
+        </form>
+
+        <div class="switch-link">
+          Déjà un compte ? <button id="switchToLogin" type="button">Se connecter</button>
+        </div>
+      </div>
+
+      <footer class="auth-footer">
+        En continuant, vous acceptez les <a href="#" style="color: var(--teal-700);">conditions d'utilisation</a> de Vulgaria.
+      </footer>
+    </div>
+  </section>
+
+</div>
+
+<script src="../../scripts/auth.js"></script>
+</body>
+</html>
