@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vulgaria — Paramètres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal-50: #E1F5EE; --teal-100: #9FE1CB; --teal-300: #5DCAA5;
+      --teal-500: #1D9E75; --teal-700: #0F6E56; --teal-900: #085041;
+      --purple-50: #EEEDFE; --purple-500: #534AB7;
+      --amber-50: #FAEEDA; --amber-500: #EF9F27; --amber-700: #854F0B;
+      --pink-50: #FBEAF0; --pink-600: #993556;
+      --sand-50: #faf9f6; --sand-100: #f4f2ec; --sand-200: #e8e3d8; --sand-300: #d4cdb8;
+      --text-primary: #111814; --text-secondary: #374740; --text-muted: #6b7c75;
+      --border: #e0dbd0; --red: #c9433a; --red-light: #fbeded;
+      --green: #1f7a55; --green-light: #e8f5ef;
+      --sidebar-w: 228px;
+    }
+    html, body { min-height: 100vh; font-family: 'DM Sans', system-ui, sans-serif; background: var(--sand-100); color: var(--text-primary); font-size: 14px; }
+    .app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; grid-template-rows: 56px 1fr; min-height: 100vh; }
+
+    /* SIDEBAR */
+    .sidebar { grid-row: 1 / -1; background: var(--sand-50); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px 10px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .logo { display: flex; align-items: center; gap: 9px; padding: 0 8px; margin-bottom: 28px; }
+    .logo-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--teal-700); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-text { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--text-primary); }
+    .nav-label { font-size: 10px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); padding: 0 10px; margin: 18px 0 5px; }
+    .nav-item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; font-size: 13px; color: var(--text-secondary); cursor: pointer; transition: background 0.12s, color 0.12s; width: 100%; text-align: left; text-decoration: none; }
+    .nav-item:hover { background: var(--sand-100); color: var(--text-primary); }
+    .nav-item.active { background: var(--teal-50); color: var(--teal-700); font-weight: 500; }
+    .nav-item i { font-size: 16px; width: 17px; text-align: center; flex-shrink: 0; }
+    .sidebar-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
+    .user-row { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; cursor: pointer; transition: background 0.12s; text-decoration: none; color: inherit; }
+    .user-row:hover { background: var(--sand-100); }
+    .ava { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; background: var(--teal-50); color: var(--teal-700); }
+    .user-info { flex: 1; min-width: 0; }
+    .user-name { font-size: 12.5px; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-plan { font-size: 11px; color: var(--text-muted); }
+
+    /* TOPBAR */
+    .topbar { grid-column: 2; background: var(--sand-50); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 14px; padding: 0 24px; }
+    .topbar-title { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .icon-btn { width: 32px; height: 32px; border-radius: 7px; border: 1px solid var(--border); background: var(--sand-50); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-secondary); font-size: 15px; transition: background 0.12s; }
+    .icon-btn:hover { background: var(--sand-100); }
+
+    /* LAYOUT */
+    .main { grid-column: 2; display: grid; grid-template-columns: 200px 1fr; min-height: calc(100vh - 56px); }
+
+    /* SETTINGS NAV */
+    .settings-nav { background: var(--sand-50); border-right: 1px solid var(--border); padding: 16px 10px; display: flex; flex-direction: column; gap: 2px; }
+    .snav-label { font-size: 10px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); padding: 0 10px; margin: 14px 0 4px; }
+    .snav-label:first-child { margin-top: 0; }
+    .snav-item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; font-size: 13px; color: var(--text-secondary); cursor: pointer; transition: background 0.12s, color 0.12s; text-decoration: none; }
+    .snav-item:hover { background: var(--sand-100); color: var(--text-primary); }
+    .snav-item.active { background: var(--teal-50); color: var(--teal-700); font-weight: 500; }
+    .snav-item i { font-size: 15px; width: 16px; flex-shrink: 0; }
+
+    /* CONTENT */
+    .settings-content { padding: 28px 32px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+
+    /* SECTION HEADER */
+    .section-header { margin-bottom: 4px; }
+    .section-header h2 { font-family: 'DM Serif Display', serif; font-size: 20px; font-weight: 400; color: var(--text-primary); margin-bottom: 4px; }
+    .section-header p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    /* PANEL */
+    .panel { background: var(--sand-50); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; border-bottom: 1px solid var(--border); }
+    .panel-title { font-size: 13px; font-weight: 500; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+    .panel-title i { font-size: 15px; color: var(--text-muted); }
+    .panel-desc { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+    /* SETTING ROW */
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-info { flex: 1; }
+    .setting-label { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 3px; }
+    .setting-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+    /* TOGGLE */
+    .toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+    .toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .toggle-track { position: absolute; inset: 0; background: var(--sand-200); border-radius: 99px; cursor: pointer; transition: background 0.2s; border: 1px solid var(--border); }
+    .toggle input:checked + .toggle-track { background: var(--teal-500); border-color: var(--teal-500); }
+    .toggle-track::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: white; top: 2px; left: 2px; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    .toggle input:checked + .toggle-track::after { transform: translateX(18px); }
+
+    /* SELECT */
+    .setting-select { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 7px 28px 7px 10px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text-primary); outline: none; cursor: pointer; transition: border-color 0.15s; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7c75' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; min-width: 160px; }
+    .setting-select:focus { border-color: var(--teal-300); box-shadow: 0 0 0 3px rgba(29,158,117,0.1); }
+
+    /* THEME CARDS */
+    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px 18px; }
+    .theme-card { border: 1.5px solid var(--border); border-radius: 9px; padding: 12px; cursor: pointer; transition: all 0.15s; text-align: center; }
+    .theme-card:hover { border-color: var(--teal-300); }
+    .theme-card.sel { border-color: var(--teal-500); background: var(--teal-50); }
+    .theme-preview { width: 100%; height: 40px; border-radius: 6px; margin-bottom: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .theme-preview .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .theme-label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+    .theme-card.sel .theme-label { color: var(--teal-700); }
+
+    /* LANGUE / NIVEAU chips */
+    .chips-wrap { padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 99px; padding: 6px 14px; font-size: 12.5px; color: var(--text-secondary); cursor: pointer; transition: all 0.12s; background: white; }
+    .chip:hover { border-color: var(--teal-300); background: var(--teal-50); color: var(--teal-700); }
+    .chip.sel { border-color: var(--teal-500); background: var(--teal-50); color: var(--teal-700); font-weight: 500; }
+
+    /* FONT SIZE SLIDER */
+    .slider-wrap { padding: 16px 18px; display: flex; align-items: center; gap: 16px; }
+    .slider-label { font-size: 12px; color: var(--text-muted); min-width: 30px; }
+    .slider-label.big { font-size: 16px; font-weight: 500; min-width: 30px; text-align: right; }
+    input[type=range] { flex: 1; accent-color: var(--teal-500); height: 4px; cursor: pointer; }
+
+    /* NOTIFICATION SECTION */
+    .notif-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--amber-50); color: var(--amber-700); border: 1px solid #FAC775; }
+
+    /* PRIVACY */
+    .privacy-row { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .privacy-row:last-child { border-bottom: none; }
+    .privacy-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .privacy-icon.ok { background: var(--green-light); color: var(--green); }
+    .privacy-icon.warn { background: var(--amber-50); color: var(--amber-700); }
+    .privacy-icon i { font-size: 17px; }
+    .privacy-info { flex: 1; }
+    .privacy-title { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+    .privacy-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+    .privacy-action { font-size: 12px; color: var(--teal-700); cursor: pointer; text-decoration: none; white-space: nowrap; align-self: center; }
+    .privacy-action:hover { text-decoration: underline; }
+
+    /* BUTTONS */
+    .btn-primary { display: inline-flex; align-items: center; gap: 7px; background: var(--teal-700); color: white; border: none; border-radius: 9px; padding: 9px 16px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s; }
+    .btn-primary:hover { background: var(--teal-900); }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 7px; background: var(--sand-50); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 9px; padding: 9px 16px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s; }
+    .btn-ghost:hover { background: var(--sand-100); }
+    .btn-danger { display: inline-flex; align-items: center; gap: 7px; background: #fbeded; color: var(--red); border: 1px solid #f5c4b3; border-radius: 9px; padding: 9px 16px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s; }
+    .btn-danger:hover { background: #f7c1c1; }
+
+    /* PANEL FOOTER */
+    .panel-footer { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .feedback { font-size: 12px; font-weight: 500; border-radius: 6px; padding: 0; }
+    .feedback.success { background: var(--green-light); color: var(--green); padding: 6px 10px; }
+    .feedback.error { background: var(--red-light); color: var(--red); padding: 6px 10px; }
+
+    /* DANGER */
+    .danger-zone { background: var(--sand-50); border: 1px solid #f5c4b3; border-radius: 10px; overflow: hidden; }
+    .danger-head { padding: 13px 18px; border-bottom: 1px solid #f5c4b3; display: flex; align-items: center; gap: 8px; }
+    .danger-head i { font-size: 15px; color: var(--red); }
+    .danger-head span { font-size: 13px; font-weight: 500; color: var(--red); }
+    .danger-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .danger-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #fde8e8; }
+    .danger-item:last-child { border-bottom: none; }
+    .danger-text p { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+    .danger-text span { font-size: 12px; color: var(--text-muted); }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--sand-300); border-radius: 99px; }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .topbar { grid-column: 1; }
+      .main { grid-column: 1; grid-template-columns: 1fr; }
+      .settings-nav { display: none; }
+      .theme-grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR PRINCIPALE -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="6.5" stroke="white" stroke-width="1.3"/>
+          <path d="M5 8h6M8 5v6" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">Vulgaria</span>
+    </div>
+    <span class="nav-label">Navigation</span>
+    <a class="nav-item" href="../dashboard/dashboard.html"><i class="ti ti-layout-dashboard"></i>Tableau de bord</a>
+    <a class="nav-item" href="../chatbot/chatbot.html"><i class="ti ti-article"></i>Articles</a>
+    <a class="nav-item" href="../chatbot/chatbot.html"><i class="ti ti-bulb"></i>Expliquer un article</a>
+    <a class="nav-item" href="../compare/compare.html"><i class="ti ti-arrows-diff"></i>Comparer</a>
+    <a class="nav-item" href="../chatbot/chatbot.html"><i class="ti ti-users"></i>Communauté</a>
+    <span class="nav-label">Personnel</span>
+    <a class="nav-item" href="../profile/profile.html"><i class="ti ti-user-circle"></i>Mon profil</a>
+    <a class="nav-item" href="#"><i class="ti ti-bookmark"></i>Sauvegardés</a>
+    <a class="nav-item active" href="./settings.html"><i class="ti ti-settings"></i>Paramètres</a>
+    <div class="sidebar-foot">
+      <a class="user-row" id="connectedUserRow" href="../profile/profile.html">
+        <div class="ava" id="connectedUserInitials">IN</div>
+        <div class="user-info">
+          <div class="user-name" id="connectedUserName">Invité</div>
+          <div class="user-plan" id="connectedUserStatus">Accès invité</div>
+        </div>
+        <i class="ti ti-chevron-right" style="font-size:13px;color:var(--text-muted)"></i>
+      </a>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <span class="topbar-title">Paramètres</span>
+    <div class="topbar-right">
+      <button class="icon-btn" title="Notifications"><i class="ti ti-bell"></i></button>
+    </div>
+  </header>
+
+  <!-- MAIN = settings nav + content -->
+  <div class="main">
+
+    <!-- SETTINGS NAV -->
+    <nav class="settings-nav">
+      <span class="snav-label">Général</span>
+      <a class="snav-item active" href="#apparence" onclick="showSection('apparence',this)"><i class="ti ti-palette"></i>Apparence</a>
+      <a class="snav-item" href="#langue" onclick="showSection('langue',this)"><i class="ti ti-language"></i>Langue & région</a>
+      <a class="snav-item" href="#accessibilite" onclick="showSection('accessibilite',this)"><i class="ti ti-accessible"></i>Accessibilité</a>
+      <span class="snav-label">Compte</span>
+      <a class="snav-item" href="#notifications" onclick="showSection('notifications',this)"><i class="ti ti-bell"></i>Notifications</a>
+      <a class="snav-item" href="#confidentialite" onclick="showSection('confidentialite',this)"><i class="ti ti-shield"></i>Confidentialité</a>
+      <a class="snav-item" href="#avance" onclick="showSection('avance',this)"><i class="ti ti-settings-2"></i>Avancé</a>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="settings-content">
+
+      <!-- APPARENCE -->
+      <div id="section-apparence">
+        <div class="section-header">
+          <h2>Apparence</h2>
+          <p>Personnalisez l'interface selon vos préférences visuelles.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title"><i class="ti ti-sun"></i>Thème</div>
+              <div class="panel-desc">Choisissez l'ambiance de votre interface</div>
+            </div>
+          </div>
+          <div class="theme-grid">
+            <div class="theme-card sel" onclick="selectTheme(this,'light')">
+              <div class="theme-preview" style="background:#faf9f6;">
+                <div class="dot" style="background:#e8e3d8;"></div>
+                <div class="dot" style="background:#0F6E56;"></div>
+                <div class="dot" style="background:#111814;"></div>
+              </div>
+              <div class="theme-label">Clair</div>
+            </div>
+            <div class="theme-card" onclick="selectTheme(this,'dark')">
+              <div class="theme-preview" style="background:#1a1f1c;">
+                <div class="dot" style="background:#2e3530;"></div>
+                <div class="dot" style="background:#5DCAA5;"></div>
+                <div class="dot" style="background:#e8e3d8;"></div>
+              </div>
+              <div class="theme-label">Sombre</div>
+            </div>
+            <div class="theme-card" onclick="selectTheme(this,'system')">
+              <div class="theme-preview" style="background:linear-gradient(90deg,#faf9f6 50%,#1a1f1c 50%);">
+                <div class="dot" style="background:#0F6E56;"></div>
+              </div>
+              <div class="theme-label">Système</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title"><i class="ti ti-text-size"></i>Taille du texte</div>
+              <div class="panel-desc">Ajustez la lisibilité selon votre confort</div>
+            </div>
+            <span id="fontSizeLabel" style="font-size:13px;font-weight:500;color:var(--text-primary);">14px</span>
+          </div>
+          <div class="slider-wrap">
+            <span class="slider-label">A</span>
+            <input type="range" id="fontSlider" min="12" max="18" value="14" step="1" oninput="updateFontSize(this.value)" />
+            <span class="slider-label big">A</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title"><i class="ti ti-layout-sidebar"></i>Affichage</div>
+              <div class="panel-desc">Options de mise en page et de densité</div>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Sidebar compacte</div>
+              <div class="setting-desc">Réduire la largeur de la barre latérale pour plus d'espace</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="toggleCompact" /><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Animations de l'interface</div>
+              <div class="setting-desc">Activer les transitions et micro-animations</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="toggleAnimations" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Afficher les scores de clarté</div>
+              <div class="setting-desc">Montrer l'indicateur de lisibilité sur chaque article</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="toggleScores" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="panel-footer">
+            <p id="appearanceFeedback" class="feedback"></p>
+            <button class="btn-primary" onclick="saveSetting('appearanceFeedback')"><i class="ti ti-check"></i>Sauvegarder</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LANGUE -->
+      <div id="section-langue" style="display:none;">
+        <div class="section-header">
+          <h2>Langue & région</h2>
+          <p>Configurez la langue d'affichage et vos préférences régionales.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title"><i class="ti ti-language"></i>Langue de l'interface</div></div></div>
+          <div class="chips-wrap">
+            <div class="chip sel" onclick="selectChip(this,'.lang-chip')">🇫🇷 Français</div>
+            <div class="chip lang-chip" onclick="selectChip(this,'.lang-chip')">🇬🇧 English</div>
+            <div class="chip lang-chip" onclick="selectChip(this,'.lang-chip')">🇪🇸 Español</div>
+            <div class="chip lang-chip" onclick="selectChip(this,'.lang-chip')">🇩🇪 Deutsch</div>
+            <div class="chip lang-chip" onclick="selectChip(this,'.lang-chip')">🇮🇹 Italiano</div>
+            <div class="chip lang-chip" onclick="selectChip(this,'.lang-chip')">🇵🇹 Português</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title"><i class="ti ti-clock"></i>Formats régionaux</div></div></div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Format de date</div>
+              <div class="setting-desc">Choisissez comment les dates s'affichent</div>
+            </div>
+            <select class="setting-select" id="dateFormat">
+              <option value="fr">JJ/MM/AAAA</option>
+              <option value="iso">AAAA-MM-JJ</option>
+              <option value="en">MM/DD/YYYY</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Fuseau horaire</div>
+              <div class="setting-desc">Utilisé pour l'affichage des dates de publication</div>
+            </div>
+            <select class="setting-select" id="timezone">
+              <option value="paris">Europe/Paris (UTC+1)</option>
+              <option value="london">Europe/London (UTC+0)</option>
+              <option value="ny">America/New_York (UTC-5)</option>
+              <option value="la">America/Los_Angeles (UTC-8)</option>
+            </select>
+          </div>
+          <div class="panel-footer">
+            <p id="langueFeedback" class="feedback"></p>
+            <button class="btn-primary" onclick="saveSetting('langueFeedback')"><i class="ti ti-check"></i>Sauvegarder</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCESSIBILITE -->
+      <div id="section-accessibilite" style="display:none;">
+        <div class="section-header">
+          <h2>Accessibilité</h2>
+          <p>Options pour améliorer votre confort de lecture et d'utilisation.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title"><i class="ti ti-eye"></i>Vision & lecture</div></div></div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Mode contraste élevé</div>
+              <div class="setting-desc">Renforcer les contrastes pour une meilleure lisibilité</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="toggleContrast" /><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Police adaptée dyslexie</div>
+              <div class="setting-desc">Utiliser une police facilitant la lecture pour les personnes dyslexiques</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="toggleDyslexia" /><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Réduire les animations</div>
+              <div class="setting-desc">Limiter les mouvements pour les personnes sensibles aux animations</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="toggleReduceMotion" /><span class="toggle-track"></span></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title"><i class="ti ti-keyboard"></i>Navigation</div></div></div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Navigation clavier</div>
+              <div class="setting-desc">Afficher les indicateurs de focus pour la navigation au clavier</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="toggleKeyboardNav" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Textes alternatifs enrichis</div>
+              <div class="setting-desc">Descriptions détaillées des images et graphiques pour les lecteurs d'écran</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="toggleAltText" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="panel-footer">
+            <p id="accessFeedback" class="feedback"></p>
+            <button class="btn-primary" onclick="saveSetting('accessFeedback')"><i class="ti ti-check"></i>Sauvegarder</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div id="section-notifications" style="display:none;">
+        <div class="section-header">
+          <h2>Notifications</h2>
+          <p>Choisissez quand et comment Vulgaria vous contacte.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><div class="panel-title"><i class="ti ti-mail"></i>E-mail</div></div>
+            <span class="notif-badge"><i class="ti ti-bell" style="font-size:11px"></i>3 actives</span>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Résumé hebdomadaire</div>
+              <div class="setting-desc">Un récapitulatif des articles tendances chaque lundi matin</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="notifWeekly" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Nouveaux articles dans mes domaines</div>
+              <div class="setting-desc">Être notifié dès qu'un article paraît dans mes centres d'intérêt</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="notifNewArticles" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Rappel de série quotidienne</div>
+              <div class="setting-desc">Rappel si je n'ai pas encore lu d'article dans la journée</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="notifStreak" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Newsletters & actualités Vulgaria</div>
+              <div class="setting-desc">Mises à jour produit, nouvelles fonctionnalités, événements</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="notifNewsletter" /><span class="toggle-track"></span></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title"><i class="ti ti-device-mobile"></i>Fréquence</div></div></div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Fréquence des e-mails</div>
+              <div class="setting-desc">À quelle fréquence souhaitez-vous recevoir des e-mails ?</div>
+            </div>
+            <select class="setting-select" id="emailFreq">
+              <option value="immediate">Immédiat</option>
+              <option value="daily" selected>Quotidien (résumé)</option>
+              <option value="weekly">Hebdomadaire</option>
+              <option value="never">Jamais</option>
+            </select>
+          </div>
+          <div class="panel-footer">
+            <p id="notifFeedback" class="feedback"></p>
+            <button class="btn-primary" onclick="saveSetting('notifFeedback')"><i class="ti ti-check"></i>Sauvegarder</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFIDENTIALITE -->
+      <div id="section-confidentialite" style="display:none;">
+        <div class="section-header">
+          <h2>Confidentialité</h2>
+          <p>Gérez vos données personnelles et vos préférences de confidentialité.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title"><i class="ti ti-shield-check"></i>Données & suivi</div></div></div>
+          <div class="privacy-row">
+            <div class="privacy-icon ok"><i class="ti ti-chart-bar"></i></div>
+            <div class="privacy-info">
+              <div class="privacy-title">Analyses d'utilisation</div>
+              <div class="privacy-desc">Données anonymisées pour améliorer l'expérience. Aucune information personnelle n'est partagée.</div>
+            </div>
+            <label class="toggle" style="flex-shrink:0"><input type="checkbox" id="privacyAnalytics" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="privacy-row">
+            <div class="privacy-icon ok"><i class="ti ti-history"></i></div>
+            <div class="privacy-info">
+              <div class="privacy-title">Historique de lecture</div>
+              <div class="privacy-desc">Conserver votre historique pour personnaliser les recommandations.</div>
+            </div>
+            <label class="toggle" style="flex-shrink:0"><input type="checkbox" id="privacyHistory" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="privacy-row">
+            <div class="privacy-icon warn"><i class="ti ti-cookie"></i></div>
+            <div class="privacy-info">
+              <div class="privacy-title">Cookies de personnalisation</div>
+              <div class="privacy-desc">Utilisés pour mémoriser vos préférences entre les sessions.</div>
+            </div>
+            <label class="toggle" style="flex-shrink:0"><input type="checkbox" id="privacyCookies" checked /><span class="toggle-track"></span></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title"><i class="ti ti-download"></i>Mes données</div></div></div>
+          <div class="privacy-row">
+            <div class="privacy-icon ok"><i class="ti ti-file-export"></i></div>
+            <div class="privacy-info">
+              <div class="privacy-title">Exporter mes données</div>
+              <div class="privacy-desc">Téléchargez une archive de toutes vos données (articles, historique, paramètres).</div>
+            </div>
+            <button class="btn-ghost" onclick="saveSetting('privacyExportFeedback')" style="flex-shrink:0"><i class="ti ti-download"></i>Exporter</button>
+          </div>
+          <div class="privacy-row">
+            <div class="privacy-icon ok"><i class="ti ti-eraser"></i></div>
+            <div class="privacy-info">
+              <div class="privacy-title">Effacer l'historique de lecture</div>
+              <div class="privacy-desc">Supprime toutes les données de navigation et de lecture enregistrées.</div>
+            </div>
+            <button class="btn-ghost" style="flex-shrink:0;color:var(--red);border-color:#f5c4b3" onclick="saveSetting('privacyExportFeedback')"><i class="ti ti-trash"></i>Effacer</button>
+          </div>
+          <div class="panel-footer">
+            <p id="privacyExportFeedback" class="feedback"></p>
+            <button class="btn-primary" onclick="saveSetting('privacyExportFeedback')"><i class="ti ti-check"></i>Sauvegarder</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AVANCE -->
+      <div id="section-avance" style="display:none;">
+        <div class="section-header">
+          <h2>Paramètres avancés</h2>
+          <p>Options pour les utilisateurs expérimentés. Modifiez avec précaution.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title"><i class="ti ti-robot"></i>Vulgo — IA</div></div></div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Mémoriser le contexte des conversations</div>
+              <div class="setting-desc">Vulgo se souvient des échanges précédents pour des réponses plus pertinentes</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="aiMemory" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Niveau de détail des réponses</div>
+              <div class="setting-desc">Vulgo adapte la longueur et la profondeur de ses réponses</div>
+            </div>
+            <select class="setting-select" id="aiDetail">
+              <option value="concis">Concis</option>
+              <option value="equilibre" selected>Équilibré</option>
+              <option value="detaille">Détaillé</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Suggestions automatiques</div>
+              <div class="setting-desc">Afficher des questions suggérées après chaque réponse de Vulgo</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="aiSuggestions" checked /><span class="toggle-track"></span></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title"><i class="ti ti-refresh"></i>Cache & performance</div></div></div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Préchargement des articles</div>
+              <div class="setting-desc">Charger les articles en avance pour un affichage plus rapide</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="preload" checked /><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Vider le cache local</div>
+              <div class="setting-desc">Libère de l'espace et résout d'éventuels problèmes d'affichage</div>
+            </div>
+            <button class="btn-ghost" onclick="clearCache()"><i class="ti ti-trash"></i>Vider le cache</button>
+          </div>
+          <div class="panel-footer">
+            <p id="advancedFeedback" class="feedback"></p>
+            <button class="btn-primary" onclick="saveSetting('advancedFeedback')"><i class="ti ti-check"></i>Sauvegarder</button>
+          </div>
+        </div>
+
+        <!-- DANGER -->
+        <div class="danger-zone">
+          <div class="danger-head"><i class="ti ti-alert-triangle"></i><span>Zone dangereuse</span></div>
+          <div class="danger-body">
+            <div class="danger-item">
+              <div class="danger-text">
+                <p>Réinitialiser tous les paramètres</p>
+                <span>Remet tous les paramètres à leurs valeurs par défaut</span>
+              </div>
+              <button class="btn-danger" onclick="resetSettings()"><i class="ti ti-refresh"></i>Réinitialiser</button>
+            </div>
+            <div class="danger-item">
+              <div class="danger-text">
+                <p>Supprimer mon compte</p>
+                <span>Action irréversible — toutes les données seront effacées</span>
+              </div>
+              <button class="btn-danger" onclick="if(confirm('Êtes-vous sûr ? Cette action est irréversible.')) window.location.href='../auth/auth.html'"><i class="ti ti-trash"></i>Supprimer</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- /settings-content -->
+  </div><!-- /main -->
+
+</div><!-- /app -->
+
+<script>
+  // Hydrate user
+  (function() {
+    try {
+      const raw = localStorage.getItem('vulgariaUser');
+      if (!raw) return;
+      const user = JSON.parse(raw);
+      if (!user) return;
+      if (user.fullName) document.getElementById('connectedUserName').textContent = user.fullName;
+      if (user.status) document.getElementById('connectedUserStatus').textContent = user.status;
+      if (user.initials) document.getElementById('connectedUserInitials').textContent = user.initials.slice(0,2).toUpperCase();
+    } catch(e) {}
+  })();
+
+  // Section switching
+  const sections = ['apparence','langue','accessibilite','notifications','confidentialite','avance'];
+  function showSection(name, el) {
+    sections.forEach(s => {
+      const sec = document.getElementById('section-' + s);
+      if (sec) sec.style.display = s === name ? '' : 'none';
+    });
+    document.querySelectorAll('.snav-item').forEach(i => i.classList.remove('active'));
+    if (el) el.classList.add('active');
+    return false;
+  }
+
+  // Theme selection
+  function selectTheme(el, theme) {
+    document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('sel'));
+    el.classList.add('sel');
+    try { localStorage.setItem('vulgariaTheme', theme); } catch(e) {}
+  }
+
+  // Chip selection
+  function selectChip(el, selector) {
+    el.closest('.chips-wrap').querySelectorAll('.chip').forEach(c => c.classList.remove('sel'));
+    el.classList.add('sel');
+  }
+
+  // Font size
+  function updateFontSize(val) {
+    document.getElementById('fontSizeLabel').textContent = val + 'px';
+  }
+
+  // Save setting feedback
+  function saveSetting(feedbackId) {
+    const el = document.getElementById(feedbackId);
+    if (!el) return;
+    el.textContent = '✓ Paramètres sauvegardés !';
+    el.className = 'feedback success';
+    setTimeout(() => { el.textContent = ''; el.className = 'feedback'; }, 3000);
+  }
+
+  // Clear cache
+  function clearCache() {
+    saveSetting('advancedFeedback');
+    document.getElementById('advancedFeedback').textContent = '✓ Cache vidé avec succès !';
+  }
+
+  // Reset settings
+  function resetSettings() {
+    if (!confirm('Réinitialiser tous les paramètres à leurs valeurs par défaut ?')) return;
+    document.querySelectorAll('input[type=checkbox]').forEach(cb => {
+      cb.checked = cb.defaultChecked;
+    });
+    document.getElementById('fontSlider').value = 14;
+    document.getElementById('fontSizeLabel').textContent = '14px';
+    saveSetting('advancedFeedback');
+    document.getElementById('advancedFeedback').textContent = '✓ Paramètres réinitialisés !';
+  }
+</script>
+</body>
+</html>
