@@ -11,6 +11,8 @@ CREATE TABLE articles (
     title TEXT NOT NULL,
     original_content TEXT,
     simplified_content TEXT,
+    tags TEXT[],
+    source_name TEXT,
     source_url TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
