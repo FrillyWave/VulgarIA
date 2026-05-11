@@ -46,6 +46,7 @@ app.use('/articles', articlesRoutes);
 app.use('/users', usersRoutes);
 app.use('/comments', commentsRoutes);
 app.use('/chatbot', chatbotRoutes);
+app.use('/articles/compare', compareRoutes);
 
 // ----- Serveur statique pour le frontend -----
 // Le frontend et la landing sont servis depuis la racine du repo
