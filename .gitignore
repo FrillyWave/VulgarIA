@@ -1,5 +1,6 @@
-*
-!.gitignore
-!frontend/
-!frontend/**
-!index.html
+
+.gitignore
+frontend/
+frontend/**
+index.html
+venv/
