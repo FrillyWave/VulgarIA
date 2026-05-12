@@ -4,370 +4,1321 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VulgarIA • La science, enfin compréhensible</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --teal-50: #e2f6ef; --teal-100: #b3e5d0; --teal-300: #52bfa0;
-      --teal-400: #2eaf8a; --teal-500: #1a9275; --teal-700: #0d6655; --teal-900: #063d33;
-      --sand-50: #faf9f6; --sand-100: #f2efe8; --sand-200: #e5e0d4;
-      --text-dark: #111814; --text-mid: #374740; --text-muted: #6b7c75;
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--sand-50); color: var(--text-dark); overflow-x: hidden; }
 
-    /* ── NAV ── */
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 18px 60px; display: flex; align-items: center; justify-content: space-between; background: rgba(250,249,246,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(229,224,212,0.7); animation: fadeDown 0.6s ease both; }
-    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .nav-logo-icon { width: 36px; height: 36px; }
-    .nav-logo-text { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text-dark); }
-    .nav-logo-sub { font-family: 'Courier Prime', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal-500); display: block; margin-top: -4px; }
-    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
-    .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: color 0.2s; position: relative; }
-    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--teal-500); transform: scaleX(0); transition: transform 0.2s; }
-    .nav-links a:not(.nav-cta):hover::after { transform: scaleX(1); }
-    .nav-links a:hover { color: var(--text-dark); }
-    .nav-cta { background: var(--teal-700) !important; color: white !important; padding: 9px 20px; border-radius: 10px; font-weight: 600 !important; transition: background 0.2s, transform 0.2s, box-shadow 0.2s !important; }
-    .nav-cta:hover { background: var(--teal-900); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(13,102,85,0.25); }
+  <style>
+    /* RESET */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    /* TOKENS */
+    :root {
+      --teal-50:  #e2f6ef;
+      --teal-100: #b3e5d0;
+      --teal-300: #52bfa0;
+      --teal-400: #2eaf8a;
+      --teal-500: #1a9275;
+      --teal-700: #0d6655;
+      --teal-900: #063d33;
+
+      --sand-50:  #faf9f6;
+      --sand-100: #f2efe8;
+      --sand-200: #e5e0d4;
+
+      --text-dark:  #111814;
+      --text-mid:   #374740;
+      --text-muted: #6b7c75;
+    }
+
+
+    /* BASE */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--sand-50);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(229, 224, 212, 0.7);
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .nav-logo-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--text-dark);
+    }
+
+    .nav-logo-sub {
+      font-family: 'Courier Prime', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal-500);
+      display: block;
+      margin-top: -4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--teal-500);
+      transform: scaleX(0);
+      transition: transform 0.2s;
+    }
+
+    .nav-links a:not(.nav-cta):hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-dark);
+    }
+
+    .nav-cta {
+      background: var(--teal-700) !important;
+      color: white !important;
+      padding: 9px 20px;
+      border-radius: 10px;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--teal-900);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(13, 102, 85, 0.25);
+    }
 
     /* Hamburger */
-    .hamburger { display: none; width: 40px; height: 40px; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; align-items: center; justify-content: center; padding: 0; }
-    .hamburger span { width: 22px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: transform 0.3s, opacity 0.3s; }
+    .hamburger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .hamburger span {
+      width: 22px;
+      height: 2px;
+      background: var(--text-dark);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
     .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
     .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    .mobile-menu { position: fixed; top: 70px; left: 0; right: 0; background: rgba(250,249,246,0.98); backdrop-filter: blur(20px); border-bottom: 1px solid var(--sand-200); padding: 24px; display: none; flex-direction: column; gap: 4px; z-index: 99; box-shadow: 0 12px 40px rgba(0,0,0,0.08); animation: slideDown 0.3s ease; }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { padding: 12px 16px; border-radius: 10px; color: var(--text-dark); text-decoration: none; font-size: 14px; font-weight: 500; transition: background 0.2s; }
-    .mobile-menu a:hover { background: var(--sand-100); }
-    .mobile-menu a.nav-cta { background: var(--teal-700); color: white; text-align: center; margin-top: 8px; }
-    @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: rgba(250, 249, 246, 0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--sand-200);
+      padding: 24px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 99;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      animation: slideDown 0.3s ease;
+    }
 
-    /* ── HERO ── */
-    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
-    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 140px 60px 80px; position: relative; z-index: 2; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--teal-50); border: 1px solid var(--teal-100); border-radius: 999px; padding: 7px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 28px; width: fit-content; animation: fadeUp 0.7s 0.1s ease both; }
-    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-400); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.85); } }
-    .hero-title { font-family: 'DM Serif Display', serif; font-size: clamp(36px, 5vw, 72px); line-height: 1.06; color: var(--text-dark); margin-bottom: 24px; animation: fadeUp 0.7s 0.2s ease both; }
-    .hero-title em { font-style: italic; color: var(--teal-500); }
-    .hero-desc { font-size: 17px; line-height: 1.7; color: var(--text-muted); max-width: 440px; margin-bottom: 44px; animation: fadeUp 0.7s 0.3s ease both; }
-    .hero-actions { display: flex; align-items: center; gap: 16px; margin-bottom: 64px; animation: fadeUp 0.7s 0.4s ease both; flex-wrap: wrap; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--teal-700); color: white; text-decoration: none; padding: 15px 28px; border-radius: 13px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600; transition: background 0.2s, transform 0.18s, box-shadow 0.2s; border: none; cursor: pointer; }
-    .btn-primary:hover { background: var(--teal-900); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(13,102,85,0.3); }
-    .btn-primary svg { width: 16px; height: 16px; }
-    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text-mid); text-decoration: none; padding: 15px 24px; border-radius: 13px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; border: 1px solid var(--sand-200); transition: background 0.2s, border-color 0.2s; cursor: pointer; }
-    .btn-ghost:hover { background: var(--sand-100); border-color: var(--teal-100); }
+    .mobile-menu.open {
+      display: flex;
+    }
 
-    .hero-stats { display: flex; gap: 36px; animation: fadeUp 0.7s 0.5s ease both; flex-wrap: wrap; }
-    .stat { display: flex; flex-direction: column; gap: 2px; }
-    .stat-number { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--text-dark); line-height: 1; }
-    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
-    .stat-divider { width: 1px; background: var(--sand-200); align-self: stretch; }
+    .mobile-menu a {
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
 
-    .hero-right { position: relative; display: flex; align-items: center; justify-content: center; padding: 120px 48px 80px 20px; }
-    .cards-scene { position: relative; width: 360px; height: 480px; }
-    .hero-right::before { content: ''; position: absolute; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(82,191,160,0.14) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
-    .card { position: absolute; background: white; border-radius: 20px; box-shadow: 0 4px 30px rgba(0,0,0,0.07); border: 1px solid var(--sand-200); padding: 24px; }
-    .card-main { width: 300px; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 3; animation: cardFloatMain 0.8s 0.5s ease both; }
-    .card-back-left { width: 260px; top: 45%; left: -10px; transform: translateY(-50%) rotate(-6deg); z-index: 1; opacity: 0.85; animation: cardFloatL 0.8s 0.6s ease both; }
-    .card-back-right { width: 240px; top: 55%; right: -10px; transform: translateY(-50%) rotate(5deg); z-index: 2; opacity: 0.7; animation: cardFloatR 0.8s 0.65s ease both; }
-    .card-top { width: 240px; top: 10%; left: 50%; transform: translateX(-50%) rotate(-2deg); z-index: 2; opacity: 0.9; animation: cardFloatT 0.8s 0.7s ease both; }
-    .card-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
-    .card-tag.bio { background: #e8f5ef; color: #1f7a55; }
-    .card-tag.phys { background: #e8eef8; color: #2a4a9e; }
-    .card-tag.chem { background: #fdf0e6; color: #b55a0a; }
+    .mobile-menu a:hover {
+      background: var(--sand-100);
+    }
+
+    .mobile-menu a.nav-cta {
+      background: var(--teal-700);
+      color: white;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 60px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 28px;
+      width: fit-content;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal-400);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1;   transform: scale(1); }
+      50%      { opacity: 0.6; transform: scale(0.85); }
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(36px, 5vw, 72px);
+      line-height: 1.06;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--teal-500);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin-bottom: 44px;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 64px;
+      animation: fadeUp 0.7s 0.4s ease both;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal-700);
+      color: white;
+      text-decoration: none;
+      padding: 15px 28px;
+      border-radius: 13px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.18s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-900);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(13, 102, 85, 0.3);
+    }
+
+    .btn-primary svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-mid);
+      text-decoration: none;
+      padding: 15px 24px;
+      border-radius: 13px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px solid var(--sand-200);
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: var(--sand-100);
+      border-color: var(--teal-100);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      animation: fadeUp 0.7s 0.5s ease both;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      color: var(--text-dark);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-divider {
+      width: 1px;
+      background: var(--sand-200);
+      align-self: stretch;
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 48px 80px 20px;
+    }
+
+    .cards-scene {
+      position: relative;
+      width: 360px;
+      height: 480px;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 191, 160, 0.14) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .card {
+      position: absolute;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.07);
+      border: 1px solid var(--sand-200);
+      padding: 24px;
+    }
+
+    .card-main {
+      width: 300px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      animation: cardFloatMain 0.8s 0.5s ease both;
+    }
+
+    .card-back-left {
+      width: 260px;
+      top: 45%;
+      left: -10px;
+      transform: translateY(-50%) rotate(-6deg);
+      z-index: 1;
+      opacity: 0.85;
+      animation: cardFloatL 0.8s 0.6s ease both;
+    }
+
+    .card-back-right {
+      width: 240px;
+      top: 55%;
+      right: -10px;
+      transform: translateY(-50%) rotate(5deg);
+      z-index: 2;
+      opacity: 0.7;
+      animation: cardFloatR 0.8s 0.65s ease both;
+    }
+
+    .card-top {
+      width: 240px;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      z-index: 2;
+      opacity: 0.9;
+      animation: cardFloatT 0.8s 0.7s ease both;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card-tag.bio   { background: #e8f5ef; color: #1f7a55; }
+    .card-tag.phys  { background: #e8eef8; color: #2a4a9e; }
+    .card-tag.chem  { background: #fdf0e6; color: #b55a0a; }
     .card-tag.neuro { background: #f2e8f8; color: #7a2a9e; }
-    .card-title { font-family: 'DM Serif Display', serif; font-size: 15px; line-height: 1.35; color: var(--text-dark); margin-bottom: 10px; }
-    .card-excerpt { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
-    .card-meta { display: flex; align-items: center; justify-content: space-between; }
-    .card-score { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--teal-700); }
-    .score-bar { height: 4px; width: 60px; background: var(--sand-100); border-radius: 99px; overflow: hidden; }
-    .score-fill { height: 100%; background: var(--teal-400); border-radius: 99px; }
-    .card-date { font-size: 10px; color: var(--text-muted); }
 
-    @keyframes cardFloatMain { from { opacity: 0; transform: translate(-50%, calc(-50% + 24px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
-    @keyframes cardFloatL { from { opacity: 0; transform: translateY(calc(-50% + 24px)) rotate(-6deg); } to { opacity: 0.85; transform: translateY(-50%) rotate(-6deg); } }
-    @keyframes cardFloatR { from { opacity: 0; transform: translateY(calc(-50% + 24px)) rotate(5deg); } to { opacity: 0.7; transform: translateY(-50%) rotate(5deg); } }
-    @keyframes cardFloatT { from { opacity: 0; transform: translateX(-50%) translateY(24px) rotate(-2deg); } to { opacity: 0.9; transform: translateX(-50%) rotate(-2deg); } }
-    .cards-scene:hover .card-main { animation: gentleFloat 4s ease-in-out infinite; }
-    @keyframes gentleFloat { 0%, 100% { transform: translate(-50%, -50%) translateY(0); } 50% { transform: translate(-50%, -50%) translateY(-8px); } }
+    .card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 15px;
+      line-height: 1.35;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
 
-    /* ── SECTIONS ── */
-    .section-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--sand-200), transparent); margin: 0 60px; }
-    .features { padding: 100px 60px; }
-    .section-label-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .section-tag { font-family: 'Courier Prime', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal-500); }
-    .section-line { flex: 1; height: 1px; background: var(--sand-200); max-width: 60px; }
-    .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(28px, 4vw, 48px); line-height: 1.1; color: var(--text-dark); max-width: 560px; margin-bottom: 16px; }
-    .section-title em { font-style: italic; color: var(--teal-500); }
-    .section-desc { font-size: 16px; color: var(--text-muted); line-height: 1.65; max-width: 460px; margin-bottom: 60px; }
+    .card-excerpt {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
 
-    .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-    .feature-card { background: white; border: 1px solid var(--sand-200); border-radius: 20px; padding: 32px 28px; transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s; position: relative; overflow: hidden; opacity: 0; transform: translateY(20px); }
-    .feature-card.revealed { opacity: 1; transform: translateY(0); transition: opacity 0.5s, transform 0.5s, box-shadow 0.22s, border-color 0.22s; }
-    .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--teal-300), var(--teal-500)); opacity: 0; transition: opacity 0.25s; }
-    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); border-color: var(--teal-100); }
-    .feature-card:hover::before { opacity: 1; }
-    .feature-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--teal-50); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; transition: transform 0.2s; }
-    .feature-card:hover .feature-icon { transform: scale(1.1); }
-    .feature-icon svg { width: 24px; height: 24px; color: var(--teal-700); }
-    .feature-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--text-dark); margin-bottom: 10px; }
-    .feature-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-    .how { padding: 100px 60px; background: var(--teal-900); position: relative; overflow: hidden; }
-    .how::before { content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(82,191,160,0.1) 0%, transparent 65%); top: -150px; right: -150px; pointer-events: none; }
-    .how .section-tag { color: var(--teal-300); }
-    .how .section-line { background: rgba(255,255,255,0.12); }
+    .card-score {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal-700);
+    }
+
+    .score-bar {
+      height: 4px;
+      width: 60px;
+      background: var(--sand-100);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .score-fill {
+      height: 100%;
+      background: var(--teal-400);
+      border-radius: 99px;
+    }
+
+    .card-date {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    @keyframes cardFloatMain {
+      from { opacity: 0; transform: translate(-50%, calc(-50% + 24px)); }
+      to   { opacity: 1; transform: translate(-50%, -50%); }
+    }
+    @keyframes cardFloatL {
+      from { opacity: 0;    transform: translateY(calc(-50% + 24px)) rotate(-6deg); }
+      to   { opacity: 0.85; transform: translateY(-50%) rotate(-6deg); }
+    }
+    @keyframes cardFloatR {
+      from { opacity: 0;   transform: translateY(calc(-50% + 24px)) rotate(5deg); }
+      to   { opacity: 0.7; transform: translateY(-50%) rotate(5deg); }
+    }
+    @keyframes cardFloatT {
+      from { opacity: 0;   transform: translateX(-50%) translateY(24px) rotate(-2deg); }
+      to   { opacity: 0.9; transform: translateX(-50%) rotate(-2deg); }
+    }
+
+    .cards-scene:hover .card-main {
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50%      { transform: translate(-50%, -50%) translateY(-8px); }
+    }
+
+
+    /* SECTIONS */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--sand-200), transparent);
+      margin: 0 60px;
+    }
+
+    .features {
+      padding: 100px 60px;
+    }
+
+    .section-label-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-tag {
+      font-family: 'Courier Prime', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal-500);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--sand-200);
+      max-width: 60px;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.1;
+      color: var(--text-dark);
+      max-width: 560px;
+      margin-bottom: 16px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--teal-500);
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 460px;
+      margin-bottom: 60px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: white;
+      border: 1px solid var(--sand-200);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .feature-card.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s, transform 0.5s, box-shadow 0.22s, border-color 0.22s;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal-300), var(--teal-500));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+      border-color: var(--teal-100);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--teal-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: transform 0.2s;
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1);
+    }
+
+    .feature-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--teal-700);
+    }
+
+    .feature-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+
+    /* HOW */
+    .how {
+      padding: 100px 60px;
+      background: var(--teal-900);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .how::before {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 191, 160, 0.1) 0%, transparent 65%);
+      top: -150px;
+      right: -150px;
+      pointer-events: none;
+    }
+
+    .how .section-tag   { color: var(--teal-300); }
+    .how .section-line  { background: rgba(255, 255, 255, 0.12); }
     .how .section-title { color: white; }
-    .how .section-desc { color: rgba(255,255,255,0.55); }
-    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; }
-    .steps::before { content: ''; position: absolute; top: 32px; left: calc(12.5% + 16px); right: calc(12.5% + 16px); height: 1px; background: repeating-linear-gradient(90deg, rgba(82,191,160,0.4) 0, rgba(82,191,160,0.4) 6px, transparent 6px, transparent 14px); }
-    .step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; }
-    .step-number { width: 64px; height: 64px; border-radius: 50%; background: rgba(82,191,160,0.12); border: 1px solid rgba(82,191,160,0.3); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--teal-300); margin-bottom: 24px; position: relative; z-index: 1; transition: background 0.2s, transform 0.2s; }
-    .step:hover .step-number { background: rgba(82,191,160,0.22); transform: scale(1.08); }
-    .step-title { font-family: 'DM Serif Display', serif; font-size: 18px; color: white; margin-bottom: 10px; }
-    .step-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+    .how .section-desc  { color: rgba(255, 255, 255, 0.55); }
 
-    .cta-section { padding: 100px 60px; text-align: center; background: white; border-top: 1px solid var(--sand-200); position: relative; overflow: hidden; }
-    .cta-section::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(82,191,160,0.06) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
-    .cta-eyebrow { font-family: 'Courier Prime', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-500); margin-bottom: 20px; }
-    .cta-title { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 5vw, 64px); line-height: 1.1; color: var(--text-dark); margin-bottom: 20px; max-width: 640px; margin-left: auto; margin-right: auto; }
-    .cta-title em { font-style: italic; color: var(--teal-500); }
-    .cta-desc { font-size: 16px; color: var(--text-muted); line-height: 1.65; max-width: 420px; margin: 0 auto 44px; }
-    .cta-actions { display: flex; align-items: center; justify-content: center; gap: 14px; position: relative; flex-wrap: wrap; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
 
-    footer { padding: 32px 60px; border-top: 1px solid var(--sand-200); display: flex; align-items: center; justify-content: space-between; background: var(--sand-50); flex-wrap: wrap; gap: 16px; }
-    .footer-brand { font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--text-dark); }
-    .footer-copy { font-size: 12px; color: var(--text-muted); }
-    .footer-links { display: flex; gap: 24px; list-style: none; }
-    .footer-links a { font-size: 12px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--text-dark); }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: calc(12.5% + 16px);
+      right: calc(12.5% + 16px);
+      height: 1px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(82, 191, 160, 0.4) 0,
+        rgba(82, 191, 160, 0.4) 6px,
+        transparent 6px,
+        transparent 14px
+      );
+    }
 
-    @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
 
+    .step-number {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(82, 191, 160, 0.12);
+      border: 1px solid rgba(82, 191, 160, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      color: var(--teal-300);
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .step:hover .step-number {
+      background: rgba(82, 191, 160, 0.22);
+      transform: scale(1.08);
+    }
+
+    .step-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.65;
+    }
+
+
+    /* CTA */
+    .cta-section {
+      padding: 100px 60px;
+      text-align: center;
+      background: white;
+      border-top: 1px solid var(--sand-200);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 191, 160, 0.06) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .cta-eyebrow {
+      font-family: 'Courier Prime', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal-500);
+      margin-bottom: 20px;
+    }
+
+    .cta-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 5vw, 64px);
+      line-height: 1.1;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-title em {
+      font-style: italic;
+      color: var(--teal-500);
+    }
+
+    .cta-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 420px;
+      margin: 0 auto 44px;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+
+    /* FOOTER */
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid var(--sand-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--sand-50);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 16px;
+      color: var(--text-dark);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-dark);
+    }
+
+
+    /* ANIMATIONS */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+
+    /* RESPONSIVE */
     @media (max-width: 900px) {
       nav { padding: 14px 20px; }
       .nav-links { display: none; }
       .hamburger { display: flex; }
-      .hero { grid-template-columns: 1fr; min-height: auto; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
       .hero-left { padding: 100px 24px 40px; }
-      .hero-right { padding: 0 24px 60px; min-height: 360px; }
-      .cards-scene { width: 280px; height: 360px; }
+      .hero-right {
+        padding: 0 24px 60px;
+        min-height: 360px;
+      }
+      .cards-scene {
+        width: 280px;
+        height: 360px;
+      }
+
       .features { padding: 60px 24px; }
-      .features-grid { grid-template-columns: 1fr; gap: 16px; }
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
       .how { padding: 60px 24px; }
-      .steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
       .steps::before { display: none; }
+
       .cta-section { padding: 70px 24px; }
-      .cta-actions { flex-direction: column; width: 100%; }
-      .cta-actions a { width: 100%; justify-content: center; }
-      footer { padding: 24px; flex-direction: column; text-align: center; }
+      .cta-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .cta-actions a {
+        width: 100%;
+        justify-content: center;
+      }
+
+      footer {
+        padding: 24px;
+        flex-direction: column;
+        text-align: center;
+      }
       .section-divider { margin: 0 24px; }
       .hero-stats { gap: 20px; }
       .stat-number { font-size: 22px; }
     }
+
     @media (max-width: 480px) {
-      .hero-actions { flex-direction: column; width: 100%; }
-      .hero-actions a { width: 100%; justify-content: center; }
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-actions a {
+        width: 100%;
+        justify-content: center;
+      }
       .steps { grid-template-columns: 1fr; }
     }
   </style>
 </head>
+
 <body>
-<nav>
-  <a href="#" class="nav-logo">
-    <svg class="nav-logo-icon" viewBox="0 0 160 200" fill="none">
-      <path d="M58 90 L30 155 C24 168 33 183 48 183 H112 C127 183 136 168 130 155 L102 90 Z" fill="#1a9275"/>
-      <rect x="58" y="40" width="44" height="55" rx="6" fill="none" stroke="#1a9275" stroke-width="8"/>
-      <rect x="50" y="36" width="60" height="10" rx="5" fill="#1a9275"/>
-      <circle cx="70" cy="145" r="9" fill="rgba(255,255,255,0.25)"/>
-      <circle cx="95" cy="160" r="6" fill="rgba(255,255,255,0.2)"/>
-      <ellipse cx="70" cy="22" rx="18" ry="10" transform="rotate(-30 70 22)" fill="#1a9275"/>
-      <ellipse cx="100" cy="14" rx="22" ry="11" transform="rotate(20 100 14)" fill="#1a9275"/>
-    </svg>
-    <div>
-      <span class="nav-logo-text">VulgarIA</span>
-      <span class="nav-logo-sub">Popularizer of Science</span>
-    </div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#features">Fonctionnalités</a></li>
-    <li><a href="#how">Comment ça marche</a></li>
-    <li><a href="frontend/pages/auth/auth.html">Se connecter</a></li>
-    <li><a href="frontend/pages/auth/auth.html" class="nav-cta">Commencer</a></li>
-  </ul>
-  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-</nav>
 
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#features">Fonctionnalités</a>
-  <a href="#how">Comment ça marche</a>
-  <a href="frontend/pages/auth/auth.html">Se connecter</a>
-  <a href="frontend/pages/auth/auth.html" class="nav-cta">Commencer gratuitement</a>
-</div>
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 160 200" fill="none">
+        <path d="M58 90 L30 155 C24 168 33 183 48 183 H112 C127 183 136 168 130 155 L102 90 Z" fill="#1a9275"/>
+        <rect x="58" y="40" width="44" height="55" rx="6" fill="none" stroke="#1a9275" stroke-width="8"/>
+        <rect x="50" y="36" width="60" height="10" rx="5" fill="#1a9275"/>
+        <circle cx="70" cy="145" r="9" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="95" cy="160" r="6" fill="rgba(255,255,255,0.2)"/>
+        <ellipse cx="70"  cy="22" rx="18" ry="10" transform="rotate(-30 70 22)" fill="#1a9275"/>
+        <ellipse cx="100" cy="14" rx="22" ry="11" transform="rotate(20 100 14)" fill="#1a9275"/>
+      </svg>
+      <div>
+        <span class="nav-logo-text">VulgarIA</span>
+        <span class="nav-logo-sub">Popularizer of Science</span>
+      </div>
+    </a>
 
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-badge"><span class="badge-dot"></span>Science accessible à tous</div>
-    <h1 class="hero-title">La science,<br><em>enfin</em><br>compréhensible.</h1>
-    <p class="hero-desc">VulgarIA transforme les articles scientifiques complexes en contenus clairs grâce à l'IA et à une communauté passionnée.</p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="frontend/pages/auth/auth.html">Commencer gratuitement <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn-ghost" href="#how">Découvrir comment</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><div class="stat-number">12k+</div><div class="stat-label">Articles vulgarisés</div></div>
-      <div class="stat-divider"></div>
-      <div class="stat"><div class="stat-number">50k+</div><div class="stat-label">Lecteurs actifs</div></div>
-      <div class="stat-divider"></div>
-      <div class="stat"><div class="stat-number">4.9/5</div><div class="stat-label">Satisfaction</div></div>
-    </div>
+    <ul class="nav-links">
+      <li><a href="#features">Fonctionnalités</a></li>
+      <li><a href="#how">Comment ça marche</a></li>
+      <li><a href="frontend/pages/auth/auth.html">Se connecter</a></li>
+      <li><a href="frontend/pages/auth/auth.html" class="nav-cta">Commencer</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Fonctionnalités</a>
+    <a href="#how">Comment ça marche</a>
+    <a href="frontend/pages/auth/auth.html">Se connecter</a>
+    <a href="frontend/pages/auth/auth.html" class="nav-cta">Commencer gratuitement</a>
   </div>
 
-  <div class="hero-right">
-    <div class="cards-scene">
-      <div class="card card-back-left">
-        <span class="card-tag chem">Chimie</span>
-        <div class="card-title">Catalyse verte : la nouvelle ère</div>
-        <div class="card-excerpt">Des réactions plus propres et économiques en énergie...</div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Science accessible à tous
       </div>
-      <div class="card card-back-right">
-        <span class="card-tag neuro">Neuro</span>
-        <div class="card-title">Neurones artificiels en silicium</div>
-        <div class="card-excerpt">La plasticité synaptique reproduite...</div>
+
+      <h1 class="hero-title">
+        La science,<br>
+        <em>enfin</em><br>
+        compréhensible.
+      </h1>
+
+      <p class="hero-desc">
+        VulgarIA transforme les articles scientifiques complexes en contenus clairs
+        grâce à l'IA et à une communauté passionnée.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="frontend/pages/auth/auth.html">
+          Commencer gratuitement
+          <svg viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="btn-ghost" href="#how">Découvrir comment</a>
       </div>
-      <div class="card card-top">
-        <span class="card-tag phys">Physique</span>
-        <div class="card-title">Le télescope Webb détecte de l'eau</div>
-      </div>
-      <div class="card card-main">
-        <span class="card-tag bio">Biologie</span>
-        <div class="card-title">CRISPR-Cas9 : éditer le génome humain avec précision</div>
-        <div class="card-excerpt">Comprenez comment cette technique révolutionnaire transforme la médecine moderne.</div>
-        <div class="card-meta">
-          <div class="card-score">
-            <div class="score-bar"><div class="score-fill" style="width:88%"></div></div>
-            <span>88%</span>
-          </div>
-          <div class="card-date">Mai 2025</div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">12k+</div>
+          <div class="stat-label">Articles vulgarisés</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-number">50k+</div>
+          <div class="stat-label">Lecteurs actifs</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-number">4.9/5</div>
+          <div class="stat-label">Satisfaction</div>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<div class="section-divider"></div>
+    <div class="hero-right">
+      <div class="cards-scene">
 
-<section id="features" class="features">
-  <div class="section-label-row">
-    <span class="section-tag">Fonctionnalités</span>
-    <span class="section-line"></span>
-  </div>
-  <h2 class="section-title">Tout ce dont vous avez besoin pour <em>comprendre</em> la science.</h2>
-  <p class="section-desc">Une plateforme complète qui rend les avancées scientifiques accessibles à tous, du curieux à l'étudiant chercheur.</p>
+        <div class="card card-back-left">
+          <span class="card-tag chem">Chimie</span>
+          <div class="card-title">Catalyse verte : la nouvelle ère</div>
+          <div class="card-excerpt">Des réactions plus propres et économiques en énergie...</div>
+        </div>
 
-  <div class="features-grid">
-    <div class="feature-card reveal-card">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h3 class="feature-title">Résumés IA intelligents</h3>
-      <p class="feature-desc">Trois niveaux de complexité (vulgarisé, intermédiaire, scientifique) pour s'adapter à votre niveau.</p>
+        <div class="card card-back-right">
+          <span class="card-tag neuro">Neuro</span>
+          <div class="card-title">Neurones artificiels en silicium</div>
+          <div class="card-excerpt">La plasticité synaptique reproduite...</div>
+        </div>
+
+        <div class="card card-top">
+          <span class="card-tag phys">Physique</span>
+          <div class="card-title">Le télescope Webb détecte de l'eau</div>
+        </div>
+
+        <div class="card card-main">
+          <span class="card-tag bio">Biologie</span>
+          <div class="card-title">CRISPR-Cas9 : éditer le génome humain avec précision</div>
+          <div class="card-excerpt">
+            Comprenez comment cette technique révolutionnaire transforme la médecine moderne.
+          </div>
+          <div class="card-meta">
+            <div class="card-score">
+              <div class="score-bar"><div class="score-fill" style="width:88%"></div></div>
+              <span>88%</span>
+            </div>
+            <div class="card-date">Mai 2025</div>
+          </div>
+        </div>
+
+      </div>
     </div>
-    <div class="feature-card reveal-card">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h3 class="feature-title">Chatbot Vulgo</h3>
-      <p class="feature-desc">Posez vos questions à un assistant IA spécialisé en vulgarisation scientifique, 24/7.</p>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <div class="section-label-row">
+      <span class="section-tag">Fonctionnalités</span>
+      <span class="section-line"></span>
     </div>
-    <div class="feature-card reveal-card">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M16 3l4 4-4 4M20 7H8M8 13l-4 4 4 4M4 17h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h3 class="feature-title">Comparaison d'articles</h3>
-      <p class="feature-desc">Comparez plusieurs études côte à côte pour comprendre les convergences et différences.</p>
+
+    <h2 class="section-title">
+      Tout ce dont vous avez besoin pour <em>comprendre</em> la science.
+    </h2>
+    <p class="section-desc">
+      Une plateforme complète qui rend les avancées scientifiques accessibles à tous,
+      du curieux à l'étudiant chercheur.
+    </p>
+
+    <div class="features-grid">
+
+      <div class="feature-card reveal-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Résumés IA intelligents</h3>
+        <p class="feature-desc">
+          Trois niveaux de complexité (vulgarisé, intermédiaire, scientifique)
+          pour s'adapter à votre niveau.
+        </p>
+      </div>
+
+      <div class="feature-card reveal-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Chatbot Vulgo</h3>
+        <p class="feature-desc">
+          Posez vos questions à un assistant IA spécialisé en vulgarisation scientifique, 24/7.
+        </p>
+      </div>
+
+      <div class="feature-card reveal-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M16 3l4 4-4 4M20 7H8M8 13l-4 4 4 4M4 17h12"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Comparaison d'articles</h3>
+        <p class="feature-desc">
+          Comparez plusieurs études côte à côte pour comprendre les convergences et différences.
+        </p>
+      </div>
+
+      <div class="feature-card reveal-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zm14 10v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Communauté active</h3>
+        <p class="feature-desc">
+          Échangez avec d'autres passionnés, posez vos questions et partagez vos découvertes.
+        </p>
+      </div>
+
+      <div class="feature-card reveal-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Sauvegarde &amp; favoris</h3>
+        <p class="feature-desc">
+          Conservez vos articles préférés et retrouvez-les facilement à tout moment.
+        </p>
+      </div>
+
+      <div class="feature-card reveal-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Mises à jour quotidiennes</h3>
+        <p class="feature-desc">
+          Chaque jour, de nouveaux articles vulgarisés issus des plus grandes revues scientifiques.
+        </p>
+      </div>
+
     </div>
-    <div class="feature-card reveal-card">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zm14 10v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h3 class="feature-title">Communauté active</h3>
-      <p class="feature-desc">Échangez avec d'autres passionnés, posez vos questions et partagez vos découvertes.</p>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="how">
+    <div class="section-label-row">
+      <span class="section-tag">Comment ça marche</span>
+      <span class="section-line"></span>
     </div>
-    <div class="feature-card reveal-card">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h3 class="feature-title">Sauvegarde & favoris</h3>
-      <p class="feature-desc">Conservez vos articles préférés et retrouvez-les facilement à tout moment.</p>
+
+    <h2 class="section-title">
+      De l'article complexe<br>
+      à la <em>compréhension</em> en 4 étapes.
+    </h2>
+    <p class="section-desc">
+      Notre processus simple vous guide vers une meilleure compréhension scientifique.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3 class="step-title">Choisissez</h3>
+        <p class="step-desc">Parcourez notre bibliothèque ou recherchez par sujet.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3 class="step-title">Lisez</h3>
+        <p class="step-desc">Trois niveaux de complexité selon votre profil.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3 class="step-title">Questionnez</h3>
+        <p class="step-desc">Vulgo répond à toutes vos interrogations.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">04</div>
+        <h3 class="step-title">Partagez</h3>
+        <p class="step-desc">Discutez avec la communauté scientifique.</p>
+      </div>
     </div>
-    <div class="feature-card reveal-card">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-      <h3 class="feature-title">Mises à jour quotidiennes</h3>
-      <p class="feature-desc">Chaque jour, de nouveaux articles vulgarisés issus des plus grandes revues scientifiques.</p>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-eyebrow">Prêt à commencer ?</div>
+    <h2 class="cta-title">
+      Comprendre la science<br>
+      <em>n'a jamais été</em> aussi simple.
+    </h2>
+    <p class="cta-desc">
+      Rejoignez 50 000 passionnés qui décodent la science chaque jour avec VulgarIA.
+    </p>
+    <div class="cta-actions">
+      <a class="btn-primary" href="frontend/pages/auth/auth.html">
+        Créer un compte gratuit
+        <svg viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a class="btn-ghost" href="frontend/pages/dashboard/dashboard.html" id="demoBtn">Voir une démo</a>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="how" class="how">
-  <div class="section-label-row">
-    <span class="section-tag">Comment ça marche</span>
-    <span class="section-line"></span>
-  </div>
-  <h2 class="section-title">De l'article complexe<br>à la <em>compréhension</em> en 4 étapes.</h2>
-  <p class="section-desc">Notre processus simple vous guide vers une meilleure compréhension scientifique.</p>
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <span class="footer-brand">VulgarIA</span>
+      <span class="footer-copy" style="margin-left:12px">© 2025 - Vulgarisateur de science</span>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#">À propos</a></li>
+      <li><a href="#">Confidentialité</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </footer>
 
-  <div class="steps">
-    <div class="step"><div class="step-number">01</div><h3 class="step-title">Choisissez</h3><p class="step-desc">Parcourez notre bibliothèque ou recherchez par sujet.</p></div>
-    <div class="step"><div class="step-number">02</div><h3 class="step-title">Lisez</h3><p class="step-desc">Trois niveaux de complexité selon votre profil.</p></div>
-    <div class="step"><div class="step-number">03</div><h3 class="step-title">Questionnez</h3><p class="step-desc">Vulgo répond à toutes vos interrogations.</p></div>
-    <div class="step"><div class="step-number">04</div><h3 class="step-title">Partagez</h3><p class="step-desc">Discutez avec la communauté scientifique.</p></div>
-  </div>
-</section>
+  <!-- SCRIPTS -->
+  <script>
+    // Hamburger
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
 
-<section class="cta-section">
-  <div class="cta-eyebrow">Prêt à commencer ?</div>
-  <h2 class="cta-title">Comprendre la science<br><em>n'a jamais été</em> aussi simple.</h2>
-  <p class="cta-desc">Rejoignez 50 000 passionnés qui décodent la science chaque jour avec VulgarIA.</p>
-  <div class="cta-actions">
-    <a class="btn-primary" href="frontend/pages/auth/auth.html">Créer un compte gratuit <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="btn-ghost" href="frontend/pages/dashboard/dashboard.html" id="demoBtn">Voir une démo</a>
-  </div>
-</section>
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
 
-<footer>
-  <div>
-    <span class="footer-brand">VulgarIA</span>
-    <span class="footer-copy" style="margin-left:12px">© 2025 - Vulgarisateur de science</span>
-  </div>
-  <ul class="footer-links">
-    <li><a href="#">À propos</a></li>
-    <li><a href="#">Confidentialité</a></li>
-    <li><a href="#">Contact</a></li>
-  </ul>
-</footer>
+    mobileMenu.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      })
+    );
 
-<script>
-  // Hamburger
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileMenu.classList.toggle('open');
-  });
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    hamburger.classList.remove('open');
-    mobileMenu.classList.remove('open');
-  }));
+    // Reveal on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('revealed');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
-  // Reveal on scroll
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); } });
-  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-  document.querySelectorAll('.reveal-card').forEach(c => observer.observe(c));
+    document.querySelectorAll('.reveal-card').forEach(c => observer.observe(c));
 
-  // Demo button - log as guest
-  document.getElementById('demoBtn').addEventListener('click', e => {
-    try {
-      localStorage.setItem('vulgariaUser', JSON.stringify({ fullName: 'Invité', initials: 'IN', status: 'Accès invité', mode: 'guest' }));
-    } catch {}
-  });
-</script>
+    // Demo button — log as guest
+    document.getElementById('demoBtn').addEventListener('click', e => {
+      try {
+        localStorage.setItem('vulgariaUser', JSON.stringify({
+          fullName: 'Invité',
+          initials: 'IN',
+          status:   'Accès invité',
+          mode:     'guest'
+        }));
+      } catch {}
+    });
+  </script>
+
 </body>
 </html>
