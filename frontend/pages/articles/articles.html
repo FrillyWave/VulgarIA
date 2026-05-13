@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VulgarIA • Articles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="../../styles/global.css" />
+  <style>
+    /* FILTERS BAR */
+    .filters-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-surface); font-size: 12px; font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+    .filter-chip:hover { border-color: var(--teal-300); color: var(--teal-700); background: var(--teal-50); }
+    .filter-chip.active { background: var(--teal-700); color: white; border-color: var(--teal-700); }
+    .filter-chip i { font-size: 13px; }
+    .search-row { display: flex; gap: 10px; align-items: center; }
+    .search-row .search { width: 280px; }
+    .view-toggle { display: flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+    .view-btn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--text-muted); cursor: pointer; background: var(--bg-surface); border: none; transition: background 0.1s, color 0.1s; }
+    .view-btn.active { background: var(--teal-700); color: white; }
+
+    /* ARTICLES GRID */
+    .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .articles-grid.list-view { grid-template-columns: 1fr; }
+
+    /* ARTICLE CARD */
+    .article-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; animation: fadeUp 0.4s ease both; text-decoration: none; color: inherit; display: block; }
+    .article-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--teal-100); }
+    .article-card-header { padding: 18px 18px 12px; }
+    .article-card-domain { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .domain-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 5px; }
+    .domain-tag.bio { background: var(--teal-50); color: var(--teal-700); }
+    .domain-tag.phy { background: var(--purple-50); color: var(--purple-500); }
+    .domain-tag.cli { background: var(--amber-50); color: var(--amber-700); }
+    .domain-tag.neu { background: var(--pink-50); color: var(--pink-600); }
+    .domain-tag.ia { background: #f0eeff; color: #5040b0; }
+    .article-save-btn { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-surface); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; color: var(--text-muted); transition: all 0.15s; flex-shrink: 0; }
+    .article-save-btn:hover, .article-save-btn.saved { color: var(--teal-700); border-color: var(--teal-300); background: var(--teal-50); }
+    .article-save-btn.saved i { font-weight: 700; }
+    .article-card-title { font-family: 'DM Serif Display', serif; font-size: 16px; line-height: 1.35; color: var(--text-primary); margin-bottom: 8px; }
+    .article-card-excerpt { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .article-card-footer { padding: 10px 18px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .article-meta-left { display: flex; align-items: center; gap: 12px; }
+    .meta-item { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-muted); }
+    .meta-item i { font-size: 12px; }
+    .complexity { display: flex; align-items: center; gap: 5px; }
+    .complexity-dots { display: flex; gap: 2px; }
+    .complexity-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sand-200); }
+    .complexity-dot.filled { background: var(--teal-500); }
+
+    /* ── LIST VIEW ── */
+    .articles-grid.list-view .article-card { border-radius: 10px; }
+    .articles-grid.list-view .article-card-header { display: flex; gap: 14px; padding: 14px 16px; }
+    .list-thumb { width: 48px; height: 48px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .list-thumb.bio { background: var(--teal-50); color: var(--teal-700); }
+    .list-thumb.phy { background: var(--purple-50); color: var(--purple-500); }
+    .list-thumb.cli { background: var(--amber-50); color: var(--amber-700); }
+    .list-thumb.neu { background: var(--pink-50); color: var(--pink-600); }
+    .list-thumb.ia  { background: #f0eeff; color: #5040b0; }
+    .articles-grid.list-view .article-card-title { font-size: 14px; margin-bottom: 4px; }
+    .articles-grid.list-view .article-card-excerpt { -webkit-line-clamp: 2; }
+
+    /* PAGINATION */
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
+    .page-btn { width: 34px; height: 34px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-surface); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; color: var(--text-secondary); transition: all 0.15s; }
+    .page-btn.active { background: var(--teal-700); color: white; border-color: var(--teal-700); }
+    .page-btn:hover:not(.active) { background: var(--sand-200); }
+
+    @media (max-width: 640px) {
+      .articles-grid { grid-template-columns: 1fr; }
+      .search-row { flex-direction: column; align-items: stretch; }
+      .search-row .search { width: 100%; }
+      .filters-bar { gap: 6px; }
+      .filter-chip { font-size: 11px; padding: 5px 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div id="layoutSidebar"></div>
+  <div id="layoutTopbar"></div>
+
+  <main class="main">
+
+    <!-- Header -->
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:4px">Articles scientifiques</h1>
+        <p style="font-size:13px;color:var(--text-muted)">Découvrez et explorez les dernières recherches vulgarisées</p>
+      </div>
+      <a href="../explain/explain.html" class="btn-primary"><i class="ti ti-bulb"></i>Expliquer un article</a>
+    </div>
+
+    <!-- Search + View toggle -->
+    <div class="search-row">
+      <div class="search" id="articleSearch">
+        <i class="ti ti-search"></i>
+        <input type="text" placeholder="Rechercher un article, auteur, revue…" id="searchInput" />
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridViewBtn" title="Grille"><i class="ti ti-layout-grid"></i></button>
+          <button class="view-btn" id="listViewBtn" title="Liste"><i class="ti ti-list"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar" id="filtersBar">
+      <div class="filter-chip active" data-filter="all"><i class="ti ti-layers"></i>Tous</div>
+      <div class="filter-chip" data-filter="bio"><i class="ti ti-dna"></i>Biologie</div>
+      <div class="filter-chip" data-filter="phy"><i class="ti ti-atom"></i>Physique</div>
+      <div class="filter-chip" data-filter="cli"><i class="ti ti-world"></i>Climat</div>
+      <div class="filter-chip" data-filter="ia"><i class="ti ti-robot"></i>IA & Tech</div>
+      <div class="filter-chip" data-filter="neu"><i class="ti ti-brain"></i>Neurosciences</div>
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="articles-grid" id="articlesGrid">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">…</button>
+      <button class="page-btn">12</button>
+      <button class="page-btn"><i class="ti ti-chevron-right"></i></button>
+    </div>
+
+  </main>
+
+  <div id="layoutBottomNav"></div>
+</div>
+
+<script src="../../scripts/core.js"></script>
+<script src="../../scripts/layout.js"></script>
+<script>
+  const { sidebarHtml, topbarHtml, bottomNavHtml } = VulgariaLayout.injectLayout({
+    pageKey: 'articles', pageTitle: 'Articles', depth: 2
+  });
+  document.getElementById('layoutSidebar').outerHTML = sidebarHtml;
+  document.getElementById('layoutTopbar').outerHTML = topbarHtml;
+  document.getElementById('layoutBottomNav').outerHTML = bottomNavHtml;
+
+  // ── Article data ──
+  const ARTICLES = [
+    { id: 'a1', domain: 'bio', icon: 'ti-dna', title: 'Comment CRISPR-Cas9 permet d\'éditer le génome humain avec précision', excerpt: 'Les scientifiques utilisent désormais CRISPR-Cas9 pour corriger des mutations génétiques responsables de maladies rares avec une précision inégalée, ouvrant la voie à de nouvelles thérapies.', time: '5 min', source: 'Nature, 2025', complexity: 2, badge: 'Nouveau' },
+    { id: 'a2', domain: 'phy', icon: 'ti-atom', title: 'L\'ordinateur quantique de Google dépasse le million de qubits logiques', excerpt: 'Google a annoncé une avancée majeure dans l\'informatique quantique avec une machine dépassant le seuil du million de qubits logiques, rendant certains calculs impossibles pour les supercalculateurs classiques.', time: '8 min', source: 'Science, 2025', complexity: 3, badge: 'Quantique' },
+    { id: 'a3', domain: 'cli', icon: 'ti-world', title: 'Les océans atteignent un seuil de saturation en carbone', excerpt: 'Une étude mondiale publiée dans Cell montre que les océans, absorbant jusqu\'ici 30% du CO₂ atmosphérique, atteignent leur limite, risquant d\'accélérer le réchauffement climatique.', time: '6 min', source: 'Cell, 2025', complexity: 2, badge: 'Urgent' },
+    { id: 'a4', domain: 'neu', icon: 'ti-brain', title: 'Plasticité synaptique reproduite avec des neurones artificiels en silicium', excerpt: 'Des chercheurs ont réussi à reproduire la plasticité synaptique du cerveau humain dans des puces de silicium, une avancée clé pour les neurosciences computationnelles et l\'IA.', time: '7 min', source: 'PNAS, 2025', complexity: 3 },
+    { id: 'a5', domain: 'ia', icon: 'ti-robot', title: 'Les LLM multimodaux repoussent les limites de la compréhension contextuelle', excerpt: 'Les nouveaux modèles de langage multimodaux intègrent texte, image et audio pour une compréhension du contexte bien plus riche, transformant les assistants IA professionnels.', time: '10 min', source: 'ArXiv, 2025', complexity: 2, badge: 'IA' },
+    { id: 'a6', domain: 'bio', icon: 'ti-microscope', title: 'Découverte d\'une bactérie produisant de l\'électricité dans les sédiments marins', excerpt: 'Une équipe internationale a identifié une nouvelle espèce de bactérie capable de transférer des électrons sur de longues distances dans les sédiments, ouvrant des perspectives pour les biocombustibles.', time: '4 min', source: 'Nature Microbiology, 2025', complexity: 1 },
+    { id: 'a7', domain: 'phy', icon: 'ti-flame', title: 'Fusion nucléaire : record mondial d\'énergie produite à nouveau battu', excerpt: 'Le réacteur ITER a franchi un nouveau palier en produisant 10 fois plus d\'énergie qu\'il n\'en consomme, dans ce qui représente l\'avancée la plus significative depuis 30 ans pour l\'énergie de fusion.', time: '5 min', source: 'Physical Review Letters, 2025', complexity: 2 },
+    { id: 'a8', domain: 'neu', icon: 'ti-activity', title: 'Microplastiques retrouvés dans le tissu cérébral pour la première fois', excerpt: 'Une étude post-mortem a détecté des concentrations significatives de microplastiques dans le cortex préfrontal humain, soulevant des questions urgentes sur les effets neurologiques à long terme.', time: '6 min', source: 'Nature Neuroscience, 2025', complexity: 2, badge: 'Alerte' },
+    { id: 'a9', domain: 'cli', icon: 'ti-temperature-sun', title: 'L\'Antarctique perd des glaces à un rythme record en 2025', excerpt: 'Les mesures satellitaires révèlent une perte de glace de mer antarctique sans précédent, dépassant de 30% les précédents records historiques et menaçant les courants océaniques mondiaux.', time: '7 min', source: 'Science Advances, 2025', complexity: 1 },
+    { id: 'a10', domain: 'ia', icon: 'ti-cpu', title: 'L\'IA diagnostique le cancer du sein avec 99% de précision', excerpt: 'Un nouveau modèle d\'intelligence artificielle dépasse les radiologues humains dans la détection précoce du cancer du sein par mammographie, avec un taux de faux positifs réduit de 60%.', time: '8 min', source: 'The Lancet, 2025', complexity: 2, badge: 'Médical' },
+    { id: 'a11', domain: 'bio', icon: 'ti-pill', title: 'Vaccin ARNm universel contre la grippe en essai clinique de phase III', excerpt: 'Le vaccin ARNm ciblant une partie conservée du virus influenza progresse en phase III avec des résultats préliminaires très encourageants, potentiellement applicable à toutes les souches.', time: '9 min', source: 'NEJM, 2025', complexity: 2 },
+    { id: 'a12', domain: 'phy', icon: 'ti-telescope', title: 'Le James Webb détecte de l\'eau liquide sur une exoplanète dans la zone habitable', excerpt: 'Pour la première fois, le télescope spatial James Webb a identifié des signatures spectrales compatibles avec la présence d\'eau liquide en surface d\'une exoplanète de type terrestre.', time: '6 min', source: 'Astronomy & Astrophysics, 2025', complexity: 2, badge: 'Historique' },
+  ];
+
+  let currentFilter = 'all';
+  let currentView = 'grid';
+  let searchQuery = '';
+
+  function getDomainClass(domain) {
+    return domain;
+  }
+
+  function getComplexityLabel(n) {
+    return ['Accessible', 'Intermédiaire', 'Avancé'][n - 1] || 'Accessible';
+  }
+
+  function renderArticleCard(art) {
+    const saved = Vulgaria.Saved.isSaved(art.id);
+    const badgeHtml = art.badge ? `<span class="badge badge-${art.domain}" style="margin-left:6px">${art.badge}</span>` : '';
+    const complexityDots = [1,2,3].map(i => `<div class="complexity-dot${i <= art.complexity ? ' filled' : ''}"></div>`).join('');
+
+    if (currentView === 'list') {
+      return `
+        <a class="article-card" href="../explain/explain.html?id=${art.id}">
+          <div class="article-card-header">
+            <div class="list-thumb ${art.domain}"><i class="ti ${art.icon}"></i></div>
+            <div style="flex:1;min-width:0">
+              <div class="article-card-domain">
+                <span class="domain-tag ${art.domain}">${{ bio:'Biologie',phy:'Physique',cli:'Climat',neu:'Neurosciences',ia:'IA & Tech'}[art.domain]||art.domain}${badgeHtml}</span>
+                <button class="article-save-btn ${saved?'saved':''}" onclick="event.preventDefault();toggleSave('${art.id}',this)" aria-label="${saved?'Retirer':'Sauvegarder'}">
+                  <i class="ti ${saved?'ti-bookmark-filled':'ti-bookmark'}"></i>
+                </button>
+              </div>
+              <div class="article-card-title">${art.title}</div>
+              <div class="article-card-excerpt">${art.excerpt}</div>
+            </div>
+          </div>
+          <div class="article-card-footer">
+            <div class="article-meta-left">
+              <div class="meta-item"><i class="ti ti-clock"></i>${art.time}</div>
+              <div class="meta-item"><i class="ti ti-source-code"></i>${art.source}</div>
+            </div>
+            <div class="complexity"><div class="complexity-dots">${complexityDots}</div><span style="font-size:10px;color:var(--text-muted)">${getComplexityLabel(art.complexity)}</span></div>
+          </div>
+        </a>`;
+    }
+
+    return `
+      <a class="article-card" href="../explain/explain.html?id=${art.id}">
+        <div class="article-card-header">
+          <div class="article-card-domain">
+            <span class="domain-tag ${art.domain}">${{ bio:'Biologie',phy:'Physique',cli:'Climat',neu:'Neurosciences',ia:'IA & Tech'}[art.domain]||art.domain}${badgeHtml}</span>
+            <button class="article-save-btn ${saved?'saved':''}" onclick="event.preventDefault();toggleSave('${art.id}',this)" aria-label="${saved?'Retirer':'Sauvegarder'}">
+              <i class="ti ${saved?'ti-bookmark-filled':'ti-bookmark'}"></i>
+            </button>
+          </div>
+          <div class="article-card-title">${art.title}</div>
+          <div class="article-card-excerpt">${art.excerpt}</div>
+        </div>
+        <div class="article-card-footer">
+          <div class="article-meta-left">
+            <div class="meta-item"><i class="ti ti-clock"></i>${art.time}</div>
+            <div class="meta-item"><i class="ti ti-source-code"></i>${art.source}</div>
+          </div>
+          <div class="complexity"><div class="complexity-dots">${complexityDots}</div></div>
+        </div>
+      </a>`;
+  }
+
+  function renderArticles() {
+    const grid = document.getElementById('articlesGrid');
+    grid.className = `articles-grid${currentView === 'list' ? ' list-view' : ''}`;
+    let filtered = ARTICLES.filter(a => {
+      const matchDomain = currentFilter === 'all' || a.domain === currentFilter;
+      const q = searchQuery.toLowerCase();
+      const matchSearch = !q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q) || a.source.toLowerCase().includes(q);
+      return matchDomain && matchSearch;
+    });
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon"><i class="ti ti-search-off"></i></div><h3>Aucun résultat</h3><p>Essayez de modifier vos filtres ou votre recherche.</p></div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map((a, i) => {
+      const html = renderArticleCard(a);
+      return html.replace('<a class="article-card"', `<a class="article-card" style="animation-delay:${i * 0.04}s"`);
+    }).join('');
+  }
+
+  function toggleSave(id, btn) {
+    const article = ARTICLES.find(a => a.id === id);
+    if (!article) return;
+    const added = Vulgaria.Saved.toggle(article);
+    if (added === false && Vulgaria.Auth.isGuest()) return; // guest modal shown
+    btn.className = `article-save-btn${added ? ' saved' : ''}`;
+    btn.innerHTML = `<i class="ti ${added ? 'ti-bookmark-filled' : 'ti-bookmark'}"></i>`;
+    Vulgaria.Toast[added ? 'success' : 'info'](added ? 'Article sauvegardé !' : 'Article retiré des favoris');
+  }
+
+  // ── Filters ──
+  document.getElementById('filtersBar').addEventListener('click', e => {
+    const chip = e.target.closest('.filter-chip');
+    if (!chip) return;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    currentFilter = chip.dataset.filter;
+    renderArticles();
+  });
+
+  // Search 
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    renderArticles();
+  });
+
+  // View toggle
+  document.getElementById('gridViewBtn').addEventListener('click', () => {
+    currentView = 'grid';
+    document.getElementById('gridViewBtn').classList.add('active');
+    document.getElementById('listViewBtn').classList.remove('active');
+    renderArticles();
+  });
+  document.getElementById('listViewBtn').addEventListener('click', () => {
+    currentView = 'list';
+    document.getElementById('listViewBtn').classList.add('active');
+    document.getElementById('gridViewBtn').classList.remove('active');
+    renderArticles();
+  });
+
+  renderArticles();
+</script>
+</body>
+</html>
