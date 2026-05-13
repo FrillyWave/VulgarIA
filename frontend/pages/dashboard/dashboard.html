@@ -1,318 +1,1106 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vulgaria - Tableau de bord</title>
+  <title>VulgarIA • Tableau de bord</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="../../styles/global.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --teal-50: #E1F5EE; --teal-100: #9FE1CB; --teal-300: #5DCAA5;
-      --teal-500: #1D9E75; --teal-700: #0F6E56; --teal-900: #085041;
-      --purple-50: #EEEDFE; --purple-500: #534AB7;
-      --amber-50: #FAEEDA; --amber-700: #854F0B;
-      --pink-50: #FBEAF0; --pink-600: #993556;
-      --sand-50: #faf9f6; --sand-100: #f4f2ec; --sand-200: #e8e3d8; --sand-300: #d4cdb8;
-      --text-primary: #111814; --text-secondary: #374740; --text-muted: #6b7c75;
-      --border: #e0dbd0; --sidebar-w: 228px;
+    /* ────────────────────────────────────────────────────────────
+       EDITORIAL DASHBOARD - magazine-inspired layout
+    ──────────────────────────────────────────────────────────── */
+    .main { background: var(--bg-app); padding: var(--space-6) var(--space-8); gap: var(--space-8); }
+
+    /* ── DATE/EYEBROW STRIP ── */
+    .editorial-eyebrow {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.45s var(--t-med) both;
     }
-    html, body { min-height: 100vh; font-family: 'DM Sans', system-ui, sans-serif; background: var(--sand-100); color: var(--text-primary); font-size: 14px; }
-    .app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; grid-template-rows: 56px 1fr; min-height: 100vh; }
+    .editorial-eyebrow-left {
+      font-size: var(--fs-xs);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex; align-items: center; gap: var(--space-3);
+    }
+    .editorial-eyebrow-left .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-500); animation: pulse 2s ease-in-out infinite; }
+    .editorial-eyebrow-greet {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--fs-md);
+      color: var(--text-secondary);
+    }
+    .editorial-eyebrow-greet em { color: var(--teal-700); font-style: normal; font-weight: 500; }
 
-    /* SIDEBAR */
-    .sidebar { grid-row: 1 / -1; background: var(--sand-50); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px 10px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-    .logo { display: flex; align-items: center; gap: 9px; padding: 0 8px; margin-bottom: 28px; }
-    .logo-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--teal-700); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .logo-text { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--text-primary); }
-    .nav-label { font-size: 10px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); padding: 0 10px; margin: 18px 0 5px; }
-    .nav-item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 400; color: var(--text-secondary); cursor: pointer; transition: background 0.12s, color 0.12s; width: 100%; text-align: left; text-decoration: none; }
-    .nav-item:hover { background: var(--sand-100); color: var(--text-primary); }
-    .nav-item.active { background: var(--teal-50); color: var(--teal-700); font-weight: 500; }
-    .nav-item i { font-size: 16px; width: 17px; text-align: center; flex-shrink: 0; }
-    .sidebar-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
-    .user-row { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; cursor: pointer; transition: background 0.12s; text-decoration: none; color: inherit; }
-    .user-row:hover { background: var(--sand-100); }
-    .ava { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; background: var(--teal-50); color: var(--teal-700); }
-    .user-info { flex: 1; min-width: 0; }
-    .user-name { font-size: 12.5px; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .user-plan { font-size: 11px; color: var(--text-muted); }
+    /* ── HERO FEATURED ── */
+    .featured {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--space-8);
+      align-items: center;
+      padding: var(--space-6) 0 var(--space-8);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      animation: fadeUp 0.6s var(--t-med) both;
+    }
+    .featured-text { display: flex; flex-direction: column; gap: var(--space-4); }
+    .featured-tag {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      font-size: calc(0.6875rem * var(--scale));
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      font-weight: 700;
+      width: max-content;
+    }
+    .featured-tag::before { content: ''; width: 24px; height: 1px; background: var(--teal-700); }
+    .featured-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, calc(3.25rem * var(--scale)), 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+    .featured-title em { font-style: italic; color: var(--teal-700); }
+    .featured-deck {
+      font-size: var(--fs-md);
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 560px;
+      font-weight: 400;
+    }
+    .featured-meta {
+      display: flex; align-items: center; gap: var(--space-4);
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      padding-top: var(--space-2);
+    }
+    .featured-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .featured-meta-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); opacity: 0.5; }
+    .featured-actions { display: flex; gap: var(--space-2); padding-top: var(--space-2); }
+    .featured-actions .btn-primary { background: var(--text-primary); color: var(--bg-surface); padding: 12px 22px; }
+    .featured-actions .btn-primary:hover { background: var(--teal-700); }
+    [data-theme="dark"] .featured-actions .btn-primary { background: var(--teal-700); color: white; }
 
-    /* TOPBAR */
-    .topbar { grid-column: 2; background: var(--sand-50); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 14px; padding: 0 24px; }
-    .topbar-title { font-size: 14px; font-weight: 500; color: var(--text-primary); }
-    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-    .search { display: flex; align-items: center; gap: 7px; background: var(--sand-100); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; width: 220px; transition: border-color 0.15s, box-shadow 0.15s; }
-    .search:focus-within { border-color: var(--teal-300); box-shadow: 0 0 0 3px rgba(29,158,117,0.1); background: white; }
-    .search i { font-size: 14px; color: var(--text-muted); }
-    .search input { border: none; background: none; outline: none; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text-primary); width: 100%; }
-    .search input::placeholder { color: var(--text-muted); }
-    .icon-btn { width: 32px; height: 32px; border-radius: 7px; border: 1px solid var(--border); background: var(--sand-50); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-secondary); font-size: 15px; transition: background 0.12s; }
-    .icon-btn:hover { background: var(--sand-100); }
+    /* ── ILLUSTRATION ── */
+    .featured-illustration {
+      aspect-ratio: 1 / 1;
+      max-width: 460px;
+      margin-left: auto;
+      position: relative;
+    }
+    .illus-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 30%, var(--teal-50), transparent 60%),
+                  radial-gradient(circle at 70% 70%, var(--amber-50), transparent 60%);
+      border-radius: 50%;
+      filter: blur(20px);
+      opacity: 0.8;
+    }
+    .illus-svg { position: relative; width: 100%; height: 100%; }
+    .illus-shape { transform-origin: center; }
+    .illus-shape.s1 { animation: float 6s ease-in-out infinite; }
+    .illus-shape.s2 { animation: float 8s ease-in-out infinite reverse; }
+    .illus-shape.s3 { animation: float 7s ease-in-out infinite; animation-delay: -2s; }
+    .illus-shape.s4 { animation: spin 30s linear infinite; }
 
-    /* MAIN */
-    .main { grid-column: 2; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+    /* ── STAT STRIP ── */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: var(--space-5) 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.5s var(--t-med) 0.1s both;
+    }
+    .stat-strip-item {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 0 var(--space-5);
+      border-right: 1px solid var(--border);
+      transition: transform var(--t-fast);
+    }
+    .stat-strip-item:hover { transform: translateY(-2px); }
+    .stat-strip-item:first-child { padding-left: 0; }
+    .stat-strip-item:last-child { border-right: none; padding-right: 0; }
+    .stat-strip-num {
+      font-family: var(--font-serif);
+      font-size: calc(2.5rem * var(--scale));
+      line-height: 1;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      display: flex; align-items: baseline; gap: 4px;
+    }
+    .stat-strip-num .unit { font-family: var(--font-sans); font-size: calc(1rem * var(--scale)); color: var(--text-muted); font-weight: 500; }
+    .stat-strip-lbl {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .stat-strip-lbl i { font-size: calc(0.875rem * var(--scale)); }
 
-    /* Greeting */
-    .greeting { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-900) 100%); border-radius: 12px; color: white; }
-    .greeting-text h2 { font-family: 'DM Serif Display', serif; font-size: 20px; font-weight: 400; margin-bottom: 4px; }
-    .greeting-text p { font-size: 13px; opacity: 0.7; }
-    .greeting-badge { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 500; }
-    .greeting-badge i { font-size: 14px; }
+    /* ── SECTION TITLES (editorial) ── */
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: var(--space-5);
+      gap: var(--space-4);
+    }
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: calc(1.625rem * var(--scale));
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+    .section-head p {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .section-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: var(--fs-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--text-primary);
+      transition: color var(--t-fast), border-color var(--t-fast);
+      white-space: nowrap;
+    }
+    .section-link:hover { color: var(--teal-700); border-color: var(--teal-700); }
 
-    /* KPI */
-    .kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
-    .kpi { background: var(--sand-50); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; transition: box-shadow 0.15s; }
-    .kpi:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
-    .kpi-label { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
-    .kpi-label i { font-size: 13px; }
-    .kpi-val { font-size: 24px; font-weight: 500; color: var(--text-primary); line-height: 1; margin-bottom: 5px; font-family: 'DM Serif Display', serif; }
-    .kpi-sub { font-size: 11px; color: var(--text-muted); }
-    .kpi-pos { color: var(--teal-700); font-weight: 500; }
+    /* ── CONTINUE READING - horizontal scroll ── */
+    .continue {
+      animation: fadeUp 0.5s var(--t-med) 0.15s both;
+    }
+    .continue-scroll {
+      display: flex;
+      gap: var(--space-4);
+      overflow-x: auto;
+      padding: 4px 4px 16px;
+      margin: -4px -4px 0;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+    .continue-scroll::-webkit-scrollbar { height: 6px; }
+    .continue-card {
+      flex: 0 0 280px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: all var(--t-med);
+      scroll-snap-align: start;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-xs);
+    }
+    .continue-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: transparent; }
+    .continue-cover {
+      height: 130px;
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .continue-cover-icon {
+      width: 64px; height: 64px;
+      border-radius: var(--r-md);
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: calc(1.75rem * var(--scale));
+      transition: transform var(--t-spring);
+      z-index: 1;
+    }
+    .continue-card:hover .continue-cover-icon { transform: scale(1.1) rotate(-4deg); }
+    .continue-cover.bio { background: linear-gradient(135deg, var(--teal-50), #c8efde); }
+    .continue-cover.bio .continue-cover-icon { color: var(--teal-700); }
+    .continue-cover.phy { background: linear-gradient(135deg, var(--purple-50), #d6d2f4); }
+    .continue-cover.phy .continue-cover-icon { color: var(--purple-500); }
+    .continue-cover.cli { background: linear-gradient(135deg, var(--amber-50), #f5dcb0); }
+    .continue-cover.cli .continue-cover-icon { color: var(--amber-700); }
+    .continue-cover.neu { background: linear-gradient(135deg, var(--pink-50), #f0c8d6); }
+    .continue-cover.neu .continue-cover-icon { color: var(--pink-600); }
+    .continue-cover.ia  { background: linear-gradient(135deg, #f0eeff, #d8d2f5); }
+    .continue-cover.ia  .continue-cover-icon { color: #5040b0; }
+    .continue-cover::after {
+      content: ''; position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 0%, rgba(255,255,255,0.4), transparent 50%);
+      pointer-events: none;
+    }
+    .continue-progress-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 6px 14px 10px;
+      background: linear-gradient(to top, rgba(0,0,0,0.45), transparent);
+      z-index: 2;
+    }
+    .continue-progress-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.3);
+      border-radius: var(--r-full);
+      overflow: hidden;
+    }
+    .continue-progress-fill {
+      height: 100%;
+      background: white;
+      border-radius: var(--r-full);
+      transition: width 1s var(--t-med);
+    }
+    .continue-progress-num {
+      position: absolute;
+      top: 10px; right: 12px;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      color: white;
+      font-size: calc(0.625rem * var(--scale));
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--r-full);
+      letter-spacing: 0.04em;
+    }
+    .continue-info { padding: var(--space-3) var(--space-4) var(--space-4); flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .continue-domain {
+      font-size: calc(0.625rem * var(--scale));
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .continue-title {
+      font-family: var(--font-serif);
+      font-size: var(--fs-md);
+      line-height: 1.25;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      letter-spacing: -0.005em;
+    }
+    .continue-meta {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      margin-top: auto;
+      display: flex; align-items: center; gap: 5px;
+    }
 
-    /* Quick actions */
-    .quick-actions { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
-    .quick-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--sand-50); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: var(--text-secondary); text-decoration: none; font-size: 12.5px; font-weight: 500; transition: background 0.12s, border-color 0.12s, color 0.12s; }
-    .quick-btn:hover { background: var(--teal-50); border-color: var(--teal-300); color: var(--teal-700); }
-    .quick-btn i { font-size: 15px; }
+    /* ── HEATMAP + TOPICS grid ── */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--space-8);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.5s var(--t-med) 0.2s both;
+    }
 
-    /* Two col */
-    .two-col { display: grid; grid-template-columns: 1fr 260px; gap: 14px; }
-    .panel { background: var(--sand-50); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-    .panel-title { font-size: 13px; font-weight: 500; color: var(--text-primary); }
-    .panel-link { font-size: 12px; color: var(--teal-700); cursor: pointer; text-decoration: none; }
-    .panel-link:hover { text-decoration: underline; }
-    .art-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.1s; text-decoration: none; color: inherit; }
-    .art-item:last-child { border-bottom: none; }
-    .art-item:hover { background: var(--sand-100); }
-    .art-thumb { width: 46px; height: 46px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .art-thumb i { font-size: 20px; }
-    .art-thumb.bio { background: var(--teal-50); } .art-thumb.bio i { color: var(--teal-700); }
-    .art-thumb.phy { background: var(--purple-50); } .art-thumb.phy i { color: var(--purple-500); }
-    .art-thumb.cli { background: var(--amber-50); } .art-thumb.cli i { color: var(--amber-700); }
-    .art-thumb.neu { background: var(--pink-50); } .art-thumb.neu i { color: var(--pink-600); }
-    .art-info { flex: 1; min-width: 0; }
-    .art-domain { font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; display: flex; align-items: center; gap: 7px; }
-    .art-title { font-size: 13px; font-weight: 500; color: var(--text-primary); line-height: 1.35; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .art-meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 10px; }
-    .badge { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.04em; }
-    .badge-new { background: var(--teal-50); color: var(--teal-700); }
-    .badge-phy { background: var(--purple-50); color: var(--purple-500); }
-    .badge-cli { background: var(--amber-50); color: var(--amber-700); }
-    .trend-item { padding: 11px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.1s; text-decoration: none; color: inherit; display: block; }
-    .trend-item:last-child { border-bottom: none; }
-    .trend-item:hover { background: var(--sand-100); }
-    .trend-num { font-size: 10px; font-weight: 600; color: var(--text-muted); margin-bottom: 3px; letter-spacing: 0.05em; }
-    .trend-title { font-size: 12.5px; font-weight: 500; color: var(--text-primary); line-height: 1.35; margin-bottom: 7px; }
-    .trend-heat { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
-    .trend-heat i { font-size: 12px; color: var(--teal-500); }
-    .trend-count { color: var(--teal-700); font-weight: 500; }
-    .heat-track { height: 3px; background: var(--sand-200); border-radius: 2px; overflow: hidden; }
-    .heat-fill { height: 3px; border-radius: 2px; background: var(--teal-500); }
+    /* ── HEATMAP (GitHub-style) ── */
+    .heatmap-wrap { overflow-x: auto; padding: var(--space-2) 0 var(--space-3); }
+    .heatmap {
+      display: grid;
+      grid-template-rows: repeat(7, 16px);
+      grid-template-columns: repeat(12, 16px);
+      grid-auto-flow: column;
+      gap: 4px;
+      min-width: 250px;
+    }
+    .heatmap-cell {
+      border-radius: 4px;
+      transition: transform var(--t-fast), background var(--t-fast);
+      cursor: pointer;
+    }
+    .heatmap-cell:hover { transform: scale(1.4); z-index: 1; }
+    .heatmap-cell.l0 { background: var(--sand-200); }
+    .heatmap-cell.l1 { background: #c2e8d4; }
+    .heatmap-cell.l2 { background: #80c7a4; }
+    .heatmap-cell.l3 { background: var(--teal-500); }
+    .heatmap-cell.l4 { background: var(--teal-700); }
+    [data-theme="dark"] .heatmap-cell.l0 { background: var(--sand-300); }
+    [data-theme="dark"] .heatmap-cell.l1 { background: #1a4030; }
+    [data-theme="dark"] .heatmap-cell.l2 { background: #2eaa83; }
+    [data-theme="dark"] .heatmap-cell.l3 { background: #4dc99a; }
+    [data-theme="dark"] .heatmap-cell.l4 { background: #8fe0c0; }
 
-    /* Bottom */
-    .bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .dom-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; padding: 14px 16px; }
-    .dom-chip { border: 1px solid var(--border); border-radius: 8px; padding: 11px 8px; text-align: center; cursor: pointer; transition: border-color 0.12s, background 0.12s; }
-    .dom-chip:hover, .dom-chip.sel { border-color: var(--teal-500); background: var(--teal-50); }
-    .dom-chip i { font-size: 18px; color: var(--text-muted); }
-    .dom-chip:hover i, .dom-chip.sel i { color: var(--teal-700); }
-    .dom-name { font-size: 10.5px; font-weight: 500; color: var(--text-secondary); margin-top: 5px; }
-    .dom-chip:hover .dom-name, .dom-chip.sel .dom-name { color: var(--teal-700); }
-    .dom-count { font-size: 10px; color: var(--text-muted); }
-    .progress-wrap { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
-    .prog-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-    .prog-label { font-size: 12px; color: var(--text-secondary); }
-    .prog-val { font-size: 12px; font-weight: 500; color: var(--text-primary); }
-    .prog-track { height: 4px; background: var(--sand-200); border-radius: 2px; overflow: hidden; border-radius: 99px; }
-    .prog-bar { height: 4px; border-radius: 99px; background: var(--teal-500); width: 0%; transition: width 0.9s cubic-bezier(.4,0,.2,1); }
-    .prog-bar.v { background: var(--purple-500); }
-    .prog-bar.c { background: #BA7517; }
+    .heatmap-legend {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: var(--space-3);
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+    .heatmap-legend-scale { display: flex; gap: 3px; }
+    .heatmap-legend-scale > div { width: 12px; height: 12px; border-radius: 3px; }
+    .heatmap-summary {
+      display: flex; gap: var(--space-6);
+      padding-top: var(--space-4);
+      margin-top: var(--space-3);
+      border-top: 1px solid var(--border);
+    }
+    .heatmap-summary-item .num {
+      font-family: var(--font-serif);
+      font-size: calc(1.5rem * var(--scale));
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .heatmap-summary-item .lbl {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
 
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--sand-300); border-radius: 99px; }
+    /* ── TOPICS CONSTELLATION ── */
+    .topics-wrap {
+      position: relative;
+      height: 280px;
+      padding: var(--space-3) 0;
+    }
+    .topic-bubble {
+      position: absolute;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all var(--t-spring);
+      text-decoration: none;
+      color: inherit;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      text-align: center;
+      padding: 8px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      border: 1px solid transparent;
+      animation: floatTopic 6s ease-in-out infinite;
+    }
+    @keyframes floatTopic {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .topic-bubble:hover { transform: scale(1.08) translateY(-2px); z-index: 10; box-shadow: var(--shadow-md); }
+    .topic-bubble.t-bio { background: var(--teal-50); color: var(--teal-700); }
+    .topic-bubble.t-bio:hover { background: var(--teal-700); color: white; }
+    .topic-bubble.t-phy { background: var(--purple-50); color: var(--purple-500); }
+    .topic-bubble.t-phy:hover { background: var(--purple-500); color: white; }
+    .topic-bubble.t-cli { background: var(--amber-50); color: var(--amber-700); }
+    .topic-bubble.t-cli:hover { background: var(--amber-700); color: white; }
+    .topic-bubble.t-neu { background: var(--pink-50); color: var(--pink-600); }
+    .topic-bubble.t-neu:hover { background: var(--pink-600); color: white; }
+    .topic-bubble.t-ia { background: #f0eeff; color: #5040b0; }
+    .topic-bubble.t-ia:hover { background: #5040b0; color: white; }
+    .topic-bubble .topic-name { font-size: var(--fs-xs); }
+    .topic-bubble.size-xl .topic-name { font-size: var(--fs-md); }
+    .topic-bubble.size-lg .topic-name { font-size: var(--fs-base); }
+    .topic-bubble.size-md .topic-name { font-size: var(--fs-sm); }
+    .topic-bubble.size-sm .topic-name { font-size: var(--fs-xs); }
+    .topic-bubble .topic-count {
+      font-size: calc(0.5625rem * var(--scale));
+      opacity: 0.7;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
 
+    /* ── RECENT + DISCOVER grid ── */
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.5s var(--t-med) 0.25s both;
+    }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 0; }
+    .timeline-item {
+      display: flex; gap: var(--space-4);
+      padding: var(--space-3) 0;
+      position: relative;
+    }
+    .timeline-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 9px; top: 36px;
+      width: 1px;
+      bottom: -2px;
+      background: var(--border);
+    }
+    .timeline-dot {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 2px solid var(--text-muted);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--t-fast);
+      position: relative;
+      z-index: 1;
+    }
+    .timeline-dot i { font-size: calc(0.625rem * var(--scale)); color: var(--text-muted); }
+    .timeline-dot.read { border-color: var(--teal-500); background: var(--teal-50); }
+    .timeline-dot.read i { color: var(--teal-700); }
+    .timeline-dot.saved { border-color: var(--purple-500); background: var(--purple-50); }
+    .timeline-dot.saved i { color: var(--purple-500); }
+    .timeline-dot.compared { border-color: var(--amber-500); background: var(--amber-50); }
+    .timeline-dot.compared i { color: var(--amber-700); }
+    .timeline-content { flex: 1; min-width: 0; }
+    .timeline-action {
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .timeline-action strong { color: var(--text-primary); font-weight: 600; }
+    .timeline-time {
+      font-size: calc(0.6875rem * var(--scale));
+      color: var(--text-muted);
+      margin-top: 3px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Discover editorial picks */
+    .discover-list { display: flex; flex-direction: column; }
+    .discover-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: transform var(--t-fast);
+      align-items: center;
+    }
+    .discover-item:last-child { border-bottom: none; }
+    .discover-item:hover { transform: translateX(4px); }
+    .discover-thumb {
+      width: 80px; height: 80px;
+      border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: calc(1.5rem * var(--scale));
+      transition: transform var(--t-spring);
+      position: relative;
+      overflow: hidden;
+    }
+    .discover-item:hover .discover-thumb { transform: scale(1.05) rotate(-3deg); }
+    .discover-thumb::after {
+      content: ''; position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.5), transparent 60%);
+      pointer-events: none;
+    }
+    .discover-thumb.bio { background: linear-gradient(135deg, var(--teal-50), #c8efde); color: var(--teal-700); }
+    .discover-thumb.phy { background: linear-gradient(135deg, var(--purple-50), #d6d2f4); color: var(--purple-500); }
+    .discover-thumb.cli { background: linear-gradient(135deg, var(--amber-50), #f5dcb0); color: var(--amber-700); }
+    .discover-thumb.neu { background: linear-gradient(135deg, var(--pink-50), #f0c8d6); color: var(--pink-600); }
+    .discover-thumb.ia  { background: linear-gradient(135deg, #f0eeff, #d8d2f5); color: #5040b0; }
+    .discover-info { flex: 1; min-width: 0; }
+    .discover-eyebrow {
+      display: flex; align-items: center; gap: var(--space-2);
+      font-size: calc(0.625rem * var(--scale));
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .discover-eyebrow .pill {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.06em;
+    }
+    [data-theme="dark"] .discover-eyebrow .pill { background: var(--teal-700); color: white; }
+    .discover-title {
+      font-family: var(--font-serif);
+      font-size: calc(1.0625rem * var(--scale));
+      line-height: 1.25;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      transition: color var(--t-fast);
+    }
+    .discover-item:hover .discover-title { color: var(--teal-700); }
+
+    /* ── GUEST BANNER ── */
+    .guest-banner {
+      display: flex; align-items: center; gap: var(--space-4);
+      padding: var(--space-4) var(--space-5);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal-700);
+      border-radius: var(--r-sm);
+    }
+    .guest-banner.hidden { display: none; }
+    .guest-banner-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--teal-50);
+      color: var(--teal-700);
+      display: flex; align-items: center; justify-content: center;
+      font-size: calc(1.125rem * var(--scale));
+      flex-shrink: 0;
+    }
+    .guest-banner-text { flex: 1; min-width: 0; }
+    .guest-banner-title { font-size: var(--fs-sm); font-weight: 600; color: var(--text-primary); }
+    .guest-banner-desc { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 2px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1080px) {
+      .insight-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+      .closing-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+    }
     @media (max-width: 860px) {
-      .app { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
-      .topbar, .main { grid-column: 1; }
-      .kpi-row { grid-template-columns: repeat(2,1fr); }
-      .quick-actions { grid-template-columns: 1fr; }
-      .two-col, .bottom-row { grid-template-columns: 1fr; }
-      .dom-grid { grid-template-columns: repeat(3,1fr); }
-      .greeting { flex-direction: column; gap: 12px; align-items: flex-start; }
+      .main { padding: var(--space-4); gap: var(--space-6); }
+      .featured { grid-template-columns: 1fr; gap: var(--space-5); padding: var(--space-5) 0; }
+      .featured-illustration { max-width: 280px; margin: 0 auto; order: -1; }
+      .featured-title { font-size: clamp(1.75rem, calc(2.5rem * var(--scale)), 3rem); }
+      .stat-strip { grid-template-columns: 1fr 1fr; gap: var(--space-3) 0; padding: var(--space-4) 0; }
+      .stat-strip-item { padding: var(--space-2) var(--space-3); border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-strip-item:nth-child(2) { padding-right: 0; }
+      .stat-strip-item:nth-child(odd) { padding-left: 0; }
+      .stat-strip-item:nth-last-child(-n+2) { border-bottom: none; }
+      .stat-strip-num { font-size: calc(2rem * var(--scale)); }
+      .editorial-eyebrow { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+      .topics-wrap { height: 240px; }
+      .discover-item { grid-template-columns: 60px 1fr; }
+      .discover-thumb { width: 60px; height: 60px; }
     }
   </style>
 </head>
 <body>
 <div class="app">
-
-  <aside class="sidebar">
-    <div class="logo">
-      <div class="logo-mark">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <circle cx="8" cy="8" r="6.5" stroke="white" stroke-width="1.3"/>
-          <path d="M5 8h6M8 5v6" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <span class="logo-text">Vulgaria</span>
-    </div>
-
-    <span class="nav-label">Navigation</span>
-    <a class="nav-item active" href="./dashboard.html" aria-current="page"><i class="ti ti-layout-dashboard"></i>Tableau de bord</a>
-    <a class="nav-item" href=""><i class="ti ti-article"></i>Articles</a>
-    <a class="nav-item" href=""><i class="ti ti-bulb"></i>Expliquer un article</a>
-    <a class="nav-item" href=""><i class="ti ti-arrows-diff"></i>Comparer</a>
-    <a class="nav-item" href=""><i class="ti ti-users"></i>Communauté</a>
-    <a class="nav-item" href="../chatbot/chatbot.html"><i class="ti ti-robot"></i>Chatbot</a>
-
-    <span class="nav-label">Personnel</span>
-    <a class="nav-item" href="../profile/profile.html"><i class="ti ti-user-circle"></i>Mon profil</a>
-    <a class="nav-item" href="#sauvegardes"><i class="ti ti-bookmark"></i>Sauvegardés</a>
-    <a class="nav-item" href="../settings/settings.html"><i class="ti ti-settings"></i>Paramètres</a>
-
-    <div class="sidebar-foot">
-      <a class="user-row" id="connectedUserRow" href="../profile/profile.html" aria-label="Voir le profil de l'utilisateur connecté">
-        <div class="ava" id="connectedUserInitials">IN</div>
-        <div class="user-info">
-          <div class="user-name" id="connectedUserName">Invité</div>
-          <div class="user-plan" id="connectedUserStatus">Accès invité</div>
-        </div>
-        <i class="ti ti-chevron-right" style="font-size:13px;color:var(--text-muted)"></i>
-      </a>
-    </div>
-  </aside>
-
-  <header class="topbar">
-    <span class="topbar-title">Tableau de bord</span>
-    <div class="topbar-right">
-      <div class="search">
-        <i class="ti ti-search"></i>
-        <input type="text" placeholder="Rechercher un article…" />
-      </div>
-      <button class="icon-btn" title="Notifications" aria-label="Voir les notifications"><i class="ti ti-bell"></i></button>
-      <button class="icon-btn" title="Paramètres" aria-label="Ouvrir les paramètres"><i class="ti ti-adjustments-horizontal"></i></button>
-    </div>
-  </header>
+  <div id="layoutSidebar"></div>
+  <div id="layoutTopbar"></div>
 
   <main class="main">
 
-    <div class="greeting">
-      <div class="greeting-text">
-        <h2>Bonjour, <span id="greetingName">Explorer</span> 👋</h2>
-        <p>Votre fil de science vous attend. 4 nouveaux articles depuis hier.</p>
+    <!-- ── EDITORIAL EYEBROW (date + greeting) ── -->
+    <div class="editorial-eyebrow">
+      <div class="editorial-eyebrow-left">
+        <span class="dot"></span>
+        <span id="todayLabel">-</span>
       </div>
-      <div class="greeting-badge"><i class="ti ti-flame"></i>7 jours de suite !</div>
-    </div>
-
-    <div class="kpi-row">
-      <div class="kpi"><div class="kpi-label"><i class="ti ti-book-2"></i>Articles lus</div><div class="kpi-val">24</div><div class="kpi-sub"><span class="kpi-pos">+4</span> cette semaine</div></div>
-      <div class="kpi"><div class="kpi-label"><i class="ti ti-bookmark"></i>Sauvegardés</div><div class="kpi-val">8</div><div class="kpi-sub">3 non lus</div></div>
-      <div class="kpi"><div class="kpi-label"><i class="ti ti-arrows-diff"></i>Comparaisons</div><div class="kpi-val">3</div><div class="kpi-sub">1 en cours</div></div>
-      <div class="kpi"><div class="kpi-label"><i class="ti ti-flame"></i>Série active</div><div class="kpi-val">7 j.</div><div class="kpi-sub" style="color:var(--teal-700);font-weight:500">Meilleure série</div></div>
-    </div>
-
-    <div class="quick-actions">
-      <a class="quick-btn" href="../chatbot/chatbot.html"><i class="ti ti-message-chatbot"></i>Poser une question à Vulgo</a>
-      <a class="quick-btn" href="#tendances"><i class="ti ti-trending-up"></i>Voir les tendances</a>
-      <a class="quick-btn" href="../compare/compare.html"><i class="ti ti-arrows-diff"></i>Comparer des articles</a>
-    </div>
-
-    <div class="two-col" id="recommandes">
-      <div class="panel">
-        <div class="panel-head"><span class="panel-title">Recommandés pour vous</span><a class="panel-link" href="#">Voir plus</a></div>
-        <a class="art-item" href="#" aria-label="Lire l'article CRISPR-Cas9">
-          <div class="art-thumb bio"><i class="ti ti-dna"></i></div>
-          <div class="art-info"><div class="art-domain">Biologie <span class="badge badge-new">Nouveau</span></div><div class="art-title">Comment CRISPR-Cas9 permet d'éditer le génome humain avec précision</div><div class="art-meta"><span>5 min</span><span>Nature, 2025</span></div></div>
-        </a>
-        <a class="art-item" href="#" aria-label="Lire l'article sur l'ordinateur quantique">
-          <div class="art-thumb phy"><i class="ti ti-atom"></i></div>
-          <div class="art-info"><div class="art-domain">Physique <span class="badge badge-phy">Quantique</span></div><div class="art-title">L'ordinateur quantique de Google dépasse le million de qubits logiques</div><div class="art-meta"><span>8 min</span><span>Science, 2025</span></div></div>
-        </a>
-        <a class="art-item" href="#" aria-label="Lire l'article sur les océans et le carbone">
-          <div class="art-thumb cli"><i class="ti ti-world"></i></div>
-          <div class="art-info"><div class="art-domain">Climat <span class="badge badge-cli">Urgent</span></div><div class="art-title">Les océans atteignent un seuil de saturation en carbone, selon une étude mondiale</div><div class="art-meta"><span>6 min</span><span>Cell, 2025</span></div></div>
-        </a>
-        <a class="art-item" href="#" aria-label="Lire l'article en neurosciences">
-          <div class="art-thumb neu"><i class="ti ti-brain"></i></div>
-          <div class="art-info"><div class="art-domain">Neurosciences</div><div class="art-title">Plasticité synaptique reproduite avec des neurones artificiels en silicium</div><div class="art-meta"><span>7 min</span><span>PNAS, 2025</span></div></div>
-        </a>
-      </div>
-
-      <div class="panel" id="tendances">
-        <div class="panel-head"><span class="panel-title">Tendances</span><a class="panel-link" href="#">Tout voir</a></div>
-        <a class="trend-item" href="#"><div class="trend-num">01</div><div class="trend-title">Le télescope Webb détecte de l'eau sur une exoplanète habitable</div><div class="trend-heat"><i class="ti ti-trending-up"></i><span class="trend-count">2 400</span> lectures</div><div class="heat-track"><div class="heat-fill" style="width:92%"></div></div></a>
-        <a class="trend-item" href="#"><div class="trend-num">02</div><div class="trend-title">Vaccin ARNm contre le cancer du poumon en phase III</div><div class="trend-heat"><i class="ti ti-trending-up"></i><span class="trend-count">1 800</span> lectures</div><div class="heat-track"><div class="heat-fill" style="width:74%"></div></div></a>
-        <a class="trend-item" href="#"><div class="trend-num">03</div><div class="trend-title">Fusion nucléaire : record d'énergie produite à nouveau battu</div><div class="trend-heat"><i class="ti ti-trending-up"></i><span class="trend-count">1 500</span> lectures</div><div class="heat-track"><div class="heat-fill" style="width:61%"></div></div></a>
-        <a class="trend-item" href="#"><div class="trend-num">04</div><div class="trend-title">Microplastiques retrouvés dans le cerveau pour la première fois</div><div class="trend-heat"><i class="ti ti-trending-up"></i><span class="trend-count">980</span> lectures</div><div class="heat-track"><div class="heat-fill" style="width:40%"></div></div></a>
+      <div class="editorial-eyebrow-greet">
+        <span id="greetingTxt">Bonjour</span>, <em data-user-greeting>Explorer</em>
       </div>
     </div>
 
-    <div class="bottom-row">
-      <div class="panel" id="sauvegardes">
-        <div class="panel-head"><span class="panel-title">Explorer par domaine</span></div>
-        <div class="dom-grid">
-          <div class="dom-chip sel" onclick="selectDom(this)"><i class="ti ti-dna"></i><div class="dom-name">Biologie</div><div class="dom-count">342</div></div>
-          <div class="dom-chip" onclick="selectDom(this)"><i class="ti ti-atom"></i><div class="dom-name">Physique</div><div class="dom-count">218</div></div>
-          <div class="dom-chip" onclick="selectDom(this)"><i class="ti ti-world"></i><div class="dom-name">Climat</div><div class="dom-count">189</div></div>
-          <div class="dom-chip" onclick="selectDom(this)"><i class="ti ti-robot"></i><div class="dom-name">IA & Tech</div><div class="dom-count">156</div></div>
-          <div class="dom-chip" onclick="selectDom(this)"><i class="ti ti-brain"></i><div class="dom-name">Neuro.</div><div class="dom-count">104</div></div>
+    <!-- ── GUEST BANNER (conditional) ── -->
+    <div class="guest-banner hidden" id="guestBanner">
+      <div class="guest-banner-icon"><i class="ti ti-info-circle"></i></div>
+      <div class="guest-banner-text">
+        <div class="guest-banner-title" data-i18n="dash.cta.guest.title">Vous explorez en mode invité</div>
+        <div class="guest-banner-desc" data-i18n="dash.cta.guest.desc">Créez un compte pour sauvegarder vos articles et personnaliser votre expérience.</div>
+      </div>
+      <a href="../auth/auth.html" class="btn-ghost"><span data-i18n="dash.cta.guest.btn">Créer un compte</span><i class="ti ti-arrow-right"></i></a>
+    </div>
+
+    <!-- ── FEATURED ARTICLE (editorial hero) ── -->
+    <article class="featured">
+      <div class="featured-text">
+        <div class="featured-tag" data-i18n="dash.featured.eyebrow">Histoire du jour</div>
+        <h1 class="featured-title">Comment CRISPR-Cas9 <em>redessine</em> notre rapport au vivant</h1>
+        <p class="featured-deck">Cette avancée majeure en édition génomique permet désormais de corriger des mutations responsables de maladies génétiques avec un taux de succès supérieur à 95%. Une révolution scientifique aux implications éthiques considérables.</p>
+        <div class="featured-meta">
+          <span><i class="ti ti-clock"></i>5 <span data-i18n="common.minutes">min</span></span>
+          <span class="featured-meta-sep"></span>
+          <span><i class="ti ti-source-code"></i>Nature, 2025</span>
+          <span class="featured-meta-sep"></span>
+          <span><i class="ti ti-dna"></i><span data-i18n="domain.bio">Biologie</span></span>
+        </div>
+        <div class="featured-actions">
+          <a href="../explain/explain.html?id=a1" class="btn-primary">
+            <span data-i18n="dash.featured.read">Lire l'article</span>
+            <i class="ti ti-arrow-right"></i>
+          </a>
+          <button class="btn-ghost" data-guest-lock onclick="bookmarkFeatured(event)">
+            <i class="ti ti-bookmark"></i>
+            <span data-i18n="dash.featured.bookmark">Sauvegarder</span>
+          </button>
+        </div>
+      </div>
+      <div class="featured-illustration">
+        <div class="illus-bg"></div>
+        <svg class="illus-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1D9E75" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#0F6E56" stop-opacity="0.6"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#EF9F27" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#854F0B" stop-opacity="0.5"/>
+            </linearGradient>
+            <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#534AB7" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#534AB7" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+          <!-- Main organic blob -->
+          <g class="illus-shape s1">
+            <path d="M 200,80 Q 280,100 300,180 Q 320,260 240,290 Q 160,320 110,250 Q 60,180 110,120 Q 150,70 200,80 Z" fill="url(#g1)" opacity="0.92"/>
+          </g>
+          <!-- Secondary blob -->
+          <g class="illus-shape s2">
+            <circle cx="280" cy="130" r="55" fill="url(#g2)" opacity="0.75"/>
+          </g>
+          <!-- Tertiary blob -->
+          <g class="illus-shape s3">
+            <ellipse cx="130" cy="300" rx="50" ry="38" fill="url(#g3)" opacity="0.8"/>
+          </g>
+          <!-- Rotating ring -->
+          <g class="illus-shape s4" style="transform-origin: 200px 200px">
+            <circle cx="200" cy="200" r="145" fill="none" stroke="#1D9E75" stroke-width="1" stroke-dasharray="3 8" opacity="0.4"/>
+            <circle cx="345" cy="200" r="4" fill="#1D9E75" opacity="0.6"/>
+            <circle cx="55" cy="200" r="3" fill="#EF9F27" opacity="0.6"/>
+          </g>
+          <!-- Floating particles -->
+          <circle cx="80" cy="100" r="3" fill="#0F6E56" opacity="0.7">
+            <animate attributeName="cy" values="100;90;100" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="350" cy="280" r="2.5" fill="#534AB7" opacity="0.6">
+            <animate attributeName="cy" values="280;270;280" dur="4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="320" cy="80" r="2" fill="#EF9F27" opacity="0.7">
+            <animate attributeName="cy" values="80;70;80" dur="3.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="70" cy="280" r="2.5" fill="#1D9E75" opacity="0.5">
+            <animate attributeName="cy" values="280;270;280" dur="3s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </article>
+
+    <!-- ── STAT STRIP (subtle, inline) ── -->
+    <section class="stat-strip">
+      <div class="stat-strip-item">
+        <div class="stat-strip-num">24</div>
+        <div class="stat-strip-lbl"><i class="ti ti-book-2"></i><span data-i18n="dash.stats.thisweek">lus cette semaine</span></div>
+      </div>
+      <div class="stat-strip-item">
+        <div class="stat-strip-num">3</div>
+        <div class="stat-strip-lbl"><i class="ti ti-progress"></i><span data-i18n="dash.stats.inprogress">en cours</span></div>
+      </div>
+      <div class="stat-strip-item">
+        <div class="stat-strip-num" id="bookmarkCount">0</div>
+        <div class="stat-strip-lbl"><i class="ti ti-bookmark"></i><span data-i18n="dash.stats.bookmarks">favoris</span></div>
+      </div>
+      <div class="stat-strip-item">
+        <div class="stat-strip-num">7<span class="unit">j</span></div>
+        <div class="stat-strip-lbl"><i class="ti ti-flame"></i><span data-i18n="dash.stats.streak">jours de série</span></div>
+      </div>
+    </section>
+
+    <!-- ── CONTINUE READING (horizontal scroll) ── -->
+    <section class="continue">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="dash.continue.title">Reprendre la lecture</h2>
+          <p data-i18n="dash.continue.subtitle">Vous étiez en plein milieu de ces articles</p>
+        </div>
+        <a href="../articles/articles.html" class="section-link">
+          <span data-i18n="dash.viewall">Tout voir</span>
+          <i class="ti ti-arrow-right"></i>
+        </a>
+      </div>
+      <div class="continue-scroll">
+        <a class="continue-card" href="../explain/explain.html?id=a1">
+          <div class="continue-cover bio">
+            <div class="continue-cover-icon"><i class="ti ti-dna"></i></div>
+            <div class="continue-progress-num">65%</div>
+            <div class="continue-progress-overlay">
+              <div class="continue-progress-bar"><div class="continue-progress-fill" data-w="65"></div></div>
+            </div>
+          </div>
+          <div class="continue-info">
+            <div class="continue-domain" data-i18n="domain.bio">Biologie</div>
+            <div class="continue-title">CRISPR-Cas9 édite le génome humain avec précision</div>
+            <div class="continue-meta"><i class="ti ti-clock"></i>5 <span data-i18n="common.minutes">min</span></div>
+          </div>
+        </a>
+        <a class="continue-card" href="../explain/explain.html?id=a2">
+          <div class="continue-cover phy">
+            <div class="continue-cover-icon"><i class="ti ti-atom"></i></div>
+            <div class="continue-progress-num">30%</div>
+            <div class="continue-progress-overlay">
+              <div class="continue-progress-bar"><div class="continue-progress-fill" data-w="30"></div></div>
+            </div>
+          </div>
+          <div class="continue-info">
+            <div class="continue-domain" data-i18n="domain.phy">Physique</div>
+            <div class="continue-title">L'ordinateur quantique au million de qubits</div>
+            <div class="continue-meta"><i class="ti ti-clock"></i>8 <span data-i18n="common.minutes">min</span></div>
+          </div>
+        </a>
+        <a class="continue-card" href="../explain/explain.html?id=a3">
+          <div class="continue-cover cli">
+            <div class="continue-cover-icon"><i class="ti ti-world"></i></div>
+            <div class="continue-progress-num">82%</div>
+            <div class="continue-progress-overlay">
+              <div class="continue-progress-bar"><div class="continue-progress-fill" data-w="82"></div></div>
+            </div>
+          </div>
+          <div class="continue-info">
+            <div class="continue-domain" data-i18n="domain.cli">Climat</div>
+            <div class="continue-title">Saturation océanique en carbone</div>
+            <div class="continue-meta"><i class="ti ti-clock"></i>6 <span data-i18n="common.minutes">min</span></div>
+          </div>
+        </a>
+        <a class="continue-card" href="../explain/explain.html?id=a5">
+          <div class="continue-cover ia">
+            <div class="continue-cover-icon"><i class="ti ti-robot"></i></div>
+            <div class="continue-progress-num">15%</div>
+            <div class="continue-progress-overlay">
+              <div class="continue-progress-bar"><div class="continue-progress-fill" data-w="15"></div></div>
+            </div>
+          </div>
+          <div class="continue-info">
+            <div class="continue-domain" data-i18n="domain.ia">IA & Tech</div>
+            <div class="continue-title">LLM multimodaux : compréhension contextuelle</div>
+            <div class="continue-meta"><i class="ti ti-clock"></i>10 <span data-i18n="common.minutes">min</span></div>
+          </div>
+        </a>
+        <a class="continue-card" href="../explain/explain.html?id=a4">
+          <div class="continue-cover neu">
+            <div class="continue-cover-icon"><i class="ti ti-brain"></i></div>
+            <div class="continue-progress-num">48%</div>
+            <div class="continue-progress-overlay">
+              <div class="continue-progress-bar"><div class="continue-progress-fill" data-w="48"></div></div>
+            </div>
+          </div>
+          <div class="continue-info">
+            <div class="continue-domain" data-i18n="domain.neu">Neurosciences</div>
+            <div class="continue-title">Neurones artificiels en silicium</div>
+            <div class="continue-meta"><i class="ti ti-clock"></i>7 <span data-i18n="common.minutes">min</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── HEATMAP + TOPICS ── -->
+    <section class="insight-grid">
+
+      <!-- HEATMAP -->
+      <div>
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="dash.heatmap.title">Votre rythme de lecture</h2>
+            <p data-i18n="dash.heatmap.subtitle">Activité des 12 dernières semaines</p>
+          </div>
+        </div>
+        <div class="heatmap-wrap">
+          <div class="heatmap" id="heatmap"></div>
+        </div>
+        <div class="heatmap-legend">
+          <span data-i18n="dash.heatmap.less">Moins</span>
+          <div class="heatmap-legend-scale">
+            <div class="heatmap-cell l0"></div>
+            <div class="heatmap-cell l1"></div>
+            <div class="heatmap-cell l2"></div>
+            <div class="heatmap-cell l3"></div>
+            <div class="heatmap-cell l4"></div>
+          </div>
+          <span data-i18n="dash.heatmap.more">Plus</span>
+        </div>
+        <div class="heatmap-summary">
+          <div class="heatmap-summary-item">
+            <div class="num" id="heatmapTotal">156</div>
+            <div class="lbl" data-i18n="dash.heatmap.total">lectures totales</div>
+          </div>
+          <div class="heatmap-summary-item">
+            <div class="num">84</div>
+            <div class="lbl" data-i18n="dash.heatmap.subtitle">12 dernières semaines</div>
+          </div>
+          <div class="heatmap-summary-item">
+            <div class="num">3.4</div>
+            <div class="lbl">moy. quotidienne</div>
+          </div>
         </div>
       </div>
 
-      <div class="panel">
-        <div class="panel-head"><span class="panel-title">Progression par domaine</span></div>
-        <div class="progress-wrap">
-          <div class="prog-item"><div class="prog-row"><span class="prog-label">Biologie</span><span class="prog-val">68%</span></div><div class="prog-track"><div class="prog-bar" data-w="68"></div></div></div>
-          <div class="prog-item"><div class="prog-row"><span class="prog-label">Physique</span><span class="prog-val">41%</span></div><div class="prog-track"><div class="prog-bar v" data-w="41"></div></div></div>
-          <div class="prog-item"><div class="prog-row"><span class="prog-label">Climat</span><span class="prog-val">55%</span></div><div class="prog-track"><div class="prog-bar c" data-w="55"></div></div></div>
-          <div class="prog-item"><div class="prog-row"><span class="prog-label">IA & Tech</span><span class="prog-val">29%</span></div><div class="prog-track"><div class="prog-bar v" data-w="29"></div></div></div>
-          <div class="prog-item"><div class="prog-row"><span class="prog-label">Neurosciences</span><span class="prog-val">17%</span></div><div class="prog-track"><div class="prog-bar" data-w="17"></div></div></div>
+      <!-- TOPICS CONSTELLATION -->
+      <div>
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="dash.topics.title">Centres d'intérêt</h2>
+            <p data-i18n="dash.topics.subtitle">Vos sujets de prédilection</p>
+          </div>
+        </div>
+        <div class="topics-wrap" id="topicsWrap">
+          <!-- Topic bubbles injected via JS -->
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- ── RECENT + DISCOVER ── -->
+    <section class="closing-grid">
+
+      <!-- TIMELINE -->
+      <div>
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="dash.recent.title">Activité récente</h2>
+            <p data-i18n="dash.recent.subtitle">Ce que vous avez fait dernièrement</p>
+          </div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+
+      <!-- DISCOVER -->
+      <div>
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="dash.discover.title">À découvrir</h2>
+            <p data-i18n="dash.discover.subtitle">Sélection éditoriale du jour</p>
+          </div>
+          <a href="../articles/articles.html" class="section-link">
+            <span data-i18n="dash.viewall">Tout voir</span>
+            <i class="ti ti-arrow-right"></i>
+          </a>
+        </div>
+        <div class="discover-list">
+          <a class="discover-item" href="../explain/explain.html?id=a7">
+            <div class="discover-thumb phy"><i class="ti ti-flame"></i></div>
+            <div class="discover-info">
+              <div class="discover-eyebrow"><span class="pill">À LA UNE</span><span data-i18n="domain.phy">Physique</span></div>
+              <div class="discover-title">Fusion nucléaire : ITER franchit un nouveau palier énergétique</div>
+            </div>
+          </a>
+          <a class="discover-item" href="../explain/explain.html?id=a8">
+            <div class="discover-thumb neu"><i class="ti ti-activity"></i></div>
+            <div class="discover-info">
+              <div class="discover-eyebrow"><span data-i18n="domain.neu">Neurosciences</span><span>·</span><span>2025</span></div>
+              <div class="discover-title">Microplastiques détectés pour la première fois dans le tissu cérébral humain</div>
+            </div>
+          </a>
+          <a class="discover-item" href="../explain/explain.html?id=a6">
+            <div class="discover-thumb bio"><i class="ti ti-microscope"></i></div>
+            <div class="discover-info">
+              <div class="discover-eyebrow"><span data-i18n="domain.bio">Biologie</span><span>·</span><span>Nature</span></div>
+              <div class="discover-title">Découverte d'une bactérie productrice d'électricité dans les sédiments</div>
+            </div>
+          </a>
+          <a class="discover-item" href="../explain/explain.html?id=a3">
+            <div class="discover-thumb cli"><i class="ti ti-world"></i></div>
+            <div class="discover-info">
+              <div class="discover-eyebrow"><span data-i18n="domain.cli">Climat</span><span>·</span><span>Cell</span></div>
+              <div class="discover-title">Les océans atteignent leur seuil de saturation en CO₂</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
 
   </main>
+
+  <div id="layoutBottomNav"></div>
 </div>
 
+<script src="../../scripts/core.js"></script>
+<script src="../../scripts/layout.js"></script>
 <script>
-  function selectDom(el) {
-    document.querySelectorAll('.dom-chip').forEach(c => c.classList.remove('sel'));
-    el.classList.add('sel');
+  // ── Inject layout ──
+  const { sidebarHtml, topbarHtml, bottomNavHtml } = VulgariaLayout.injectLayout({
+    pageKey: 'dashboard', pageTitleKey: 'nav.dashboard', depth: 2
+  });
+  document.getElementById('layoutSidebar').outerHTML = sidebarHtml;
+  document.getElementById('layoutTopbar').outerHTML = topbarHtml;
+  document.getElementById('layoutBottomNav').outerHTML = bottomNavHtml;
+
+  // Apply translations to entire DOM
+  Vulgaria.applyTranslations();
+
+  // ── Greeting + date ──
+  function updateHeader() {
+    const hour = new Date().getHours();
+    let key = 'dash.greeting.morning';
+    if (hour >= 12 && hour < 18) key = 'dash.greeting.afternoon';
+    else if (hour >= 18 || hour < 5) key = 'dash.greeting.evening';
+    document.getElementById('greetingTxt').textContent = Vulgaria.t(key);
+
+    const lang = Vulgaria.Settings.load().lang;
+    const localeMap = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', de: 'de-DE' };
+    try {
+      const formatted = new Date().toLocaleDateString(localeMap[lang] || 'fr-FR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      document.getElementById('todayLabel').textContent = formatted.toUpperCase();
+    } catch {
+      document.getElementById('todayLabel').textContent = new Date().toLocaleDateString();
+    }
+  }
+  updateHeader();
+
+  // ── Bookmark count ──
+  document.getElementById('bookmarkCount').textContent = Vulgaria.Saved.getAll().length;
+
+  // ── Guest banner ──
+  if (Vulgaria.Auth.isGuest()) {
+    document.getElementById('guestBanner').classList.remove('hidden');
   }
 
-  document.querySelectorAll('.prog-bar').forEach(bar => {
-    const w = bar.dataset.w;
-    requestAnimationFrame(() => {
-      setTimeout(() => { bar.style.width = w + '%'; }, 200);
-    });
-  });
+  // ── Featured bookmark ──
+  window.bookmarkFeatured = function(e) {
+    e.preventDefault();
+    if (Vulgaria.Auth.isGuest()) { Vulgaria.showGuestModal(); return; }
+    const article = {
+      id: 'a1', domain: 'bio', icon: 'ti-dna',
+      title: 'Comment CRISPR-Cas9 redessine notre rapport au vivant',
+      source: 'Nature', year: 2025, time: '5 min'
+    };
+    const added = Vulgaria.Saved.toggle(article);
+    Vulgaria.Toast.success(added ? 'Ajouté aux favoris' : 'Retiré des favoris');
+    document.getElementById('bookmarkCount').textContent = Vulgaria.Saved.getAll().length;
+  };
 
-  (function hydrateConnectedUser() {
-    const nameEl = document.getElementById('connectedUserName');
-    const statusEl = document.getElementById('connectedUserStatus');
-    const initialsEl = document.getElementById('connectedUserInitials');
-    const greetingEl = document.getElementById('greetingName');
-    try {
-      const raw = localStorage.getItem('vulgariaUser');
-      if (!raw) return;
-      const user = JSON.parse(raw);
-      if (user && typeof user === 'object') {
-        const displayName = user.fullName || 'Invité';
-        if (nameEl) nameEl.textContent = displayName;
-        if (statusEl && user.status) statusEl.textContent = user.status;
-        if (initialsEl && user.initials) initialsEl.textContent = String(user.initials).slice(0,2).toUpperCase();
-        if (greetingEl) greetingEl.textContent = displayName.split(' ')[0] || 'Explorer';
-      }
-    } catch (e) {
-      console.warn('Session invalide');
+  // ── Animate progress bars ──
+  setTimeout(() => {
+    document.querySelectorAll('.continue-progress-fill[data-w]').forEach(b => {
+      b.style.width = b.dataset.w + '%';
+    });
+  }, 400);
+
+  // ── HEATMAP (12 weeks × 7 days, GitHub-style) ──
+  function renderHeatmap() {
+    const heatmap = document.getElementById('heatmap');
+    // Pseudo-random but stable pattern
+    const seed = 42;
+    function rand(i) {
+      const x = Math.sin(seed + i * 13.7) * 10000;
+      return x - Math.floor(x);
     }
-  })();
+    let total = 0;
+    let html = '';
+    for (let col = 0; col < 12; col++) {
+      for (let row = 0; row < 7; row++) {
+        const idx = col * 7 + row;
+        const r = rand(idx);
+        // Bias more recent weeks to higher activity
+        const recencyBoost = col >= 9 ? 0.3 : (col >= 6 ? 0.15 : 0);
+        const weekendDamp = (row === 5 || row === 6) ? 0.7 : 1;
+        const score = (r + recencyBoost) * weekendDamp;
+        let level = 0;
+        if (score > 0.85) level = 4;
+        else if (score > 0.7) level = 3;
+        else if (score > 0.5) level = 2;
+        else if (score > 0.3) level = 1;
+        total += level;
+        const reads = level === 0 ? 0 : level * Math.floor(rand(idx + 100) * 2 + 1);
+        html += `<div class="heatmap-cell l${level}" title="${reads} lectures"></div>`;
+      }
+    }
+    heatmap.innerHTML = html;
+    // Total reads - derived from pattern
+    document.getElementById('heatmapTotal').textContent = 156;
+    // Stagger reveal
+    requestAnimationFrame(() => {
+      heatmap.querySelectorAll('.heatmap-cell').forEach((cell, i) => {
+        cell.style.opacity = 0;
+        cell.style.transform = 'scale(0.5)';
+        cell.style.transition = 'opacity 0.3s, transform 0.3s';
+        setTimeout(() => {
+          cell.style.opacity = 1;
+          cell.style.transform = 'scale(1)';
+        }, i * 8);
+      });
+    });
+  }
+  renderHeatmap();
+
+  // ── TOPICS CONSTELLATION ──
+  function renderTopics() {
+    const wrap = document.getElementById('topicsWrap');
+    const topics = [
+      { key: 'bio', i18n: 'domain.bio', count: 42, size: 'xl' },
+      { key: 'ia',  i18n: 'domain.ia',  count: 28, size: 'lg' },
+      { key: 'phy', i18n: 'domain.phy', count: 19, size: 'lg' },
+      { key: 'cli', i18n: 'domain.cli', count: 14, size: 'md' },
+      { key: 'neu', i18n: 'domain.neu', count: 8,  size: 'sm' },
+    ];
+    const positions = [
+      { x: 28, y: 35, w: 130 },
+      { x: 58, y: 50, w: 110 },
+      { x: 12, y: 65, w: 100 },
+      { x: 70, y: 18, w: 88  },
+      { x: 50, y: 78, w: 75  },
+    ];
+    wrap.innerHTML = topics.map((t, i) => {
+      const p = positions[i];
+      const delay = i * 0.4;
+      return `
+        <a href="../articles/articles.html" class="topic-bubble t-${t.key} size-${t.size}"
+           style="left:${p.x}%;top:${p.y}%;width:${p.w}px;height:${p.w}px;transform:translate(-50%,-50%);animation-delay:${delay}s">
+          <div>
+            <div class="topic-name" data-i18n="${t.i18n}">${Vulgaria.t(t.i18n)}</div>
+            <div class="topic-count">${t.count} articles</div>
+          </div>
+        </a>`;
+    }).join('');
+    Vulgaria.applyTranslations(wrap);
+  }
+  renderTopics();
+
+  // ── TIMELINE ──
+  function timeAgo(date) {
+    const diff = Math.floor((Date.now() - date.getTime()) / 1000);
+    if (diff < 60) return Vulgaria.t('dash.recent.ago.now');
+    const mins = Math.floor(diff / 60);
+    if (mins < 60) return Vulgaria.t('dash.recent.ago.minutes').replace('{n}', mins);
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return Vulgaria.t('dash.recent.ago.hours').replace('{n}', hours);
+    if (hours < 48) return Vulgaria.t('dash.recent.ago.yesterday');
+    const days = Math.floor(hours / 24);
+    return Vulgaria.t('dash.recent.ago.days').replace('{n}', days);
+  }
+
+  function renderTimeline() {
+    const tl = document.getElementById('timeline');
+    const now = Date.now();
+    const events = [
+      { type: 'read', icon: 'ti-book-2', target: 'CRISPR-Cas9 édite le génome humain', when: now - 2 * 3600 * 1000 },
+      { type: 'saved', icon: 'ti-bookmark', target: 'L\'ordinateur quantique au million de qubits', when: now - 5 * 3600 * 1000 },
+      { type: 'compared', icon: 'ti-arrows-diff', target: 'CRISPR vs Bactérie électrique', when: now - 28 * 3600 * 1000 },
+      { type: 'read', icon: 'ti-book-2', target: 'Saturation océanique en carbone', when: now - 2 * 86400 * 1000 },
+      { type: 'saved', icon: 'ti-bookmark', target: 'Fusion nucléaire à ITER', when: now - 3 * 86400 * 1000 },
+    ];
+    tl.innerHTML = events.map(e => `
+      <div class="timeline-item">
+        <div class="timeline-dot ${e.type}"><i class="ti ${e.icon}"></i></div>
+        <div class="timeline-content">
+          <div class="timeline-action">
+            <span data-user-name>-</span> <span style="color:var(--text-muted)">${Vulgaria.t('dash.recent.' + e.type)}</span> <strong>${e.target}</strong>
+          </div>
+          <div class="timeline-time">${timeAgo(new Date(e.when))}</div>
+        </div>
+      </div>
+    `).join('');
+    // Re-hydrate user name in timeline
+    const session = Vulgaria.Auth.getSession();
+    if (session) {
+      tl.querySelectorAll('[data-user-name]').forEach(el => { el.textContent = session.fullName || 'Vous'; });
+    }
+  }
+  renderTimeline();
+
+  // Re-render on lang change
+  document.addEventListener('vulgaria:settings-changed', e => {
+    if (e.detail.patch.lang) {
+      updateHeader();
+      renderTimeline();
+      renderTopics();
+    }
+  });
 </script>
 </body>
 </html>
