@@ -1,528 +1,293 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vulgaria — Mon profil</title>
+  <title>VulgarIA • Mon profil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="../../styles/global.css" />
+  <input type="file" id="avatarInput" accept="image/*" style="display:none" />
+  <input type="file" id="bannerInput" accept="image/*" style="display:none" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --teal-50: #E1F5EE; --teal-100: #9FE1CB; --teal-300: #5DCAA5;
-      --teal-500: #1D9E75; --teal-700: #0F6E56; --teal-900: #085041;
-      --purple-50: #EEEDFE; --purple-500: #534AB7;
-      --amber-50: #FAEEDA; --amber-700: #854F0B;
-      --pink-50: #FBEAF0; --pink-600: #993556;
-      --sand-50: #faf9f6; --sand-100: #f4f2ec; --sand-200: #e8e3d8; --sand-300: #d4cdb8;
-      --text-primary: #111814; --text-secondary: #374740; --text-muted: #6b7c75;
-      --border: #e0dbd0; --red: #c9433a; --red-light: #fbeded;
-      --green: #1f7a55; --green-light: #e8f5ef;
-      --sidebar-w: 228px;
-    }
-    html, body { min-height: 100vh; font-family: 'DM Sans', system-ui, sans-serif; background: var(--sand-100); color: var(--text-primary); font-size: 14px; }
-
-    .app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; grid-template-rows: 56px 1fr; min-height: 100vh; }
-
-    /* SIDEBAR */
-    .sidebar { grid-row: 1 / -1; background: var(--sand-50); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px 10px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-    .logo { display: flex; align-items: center; gap: 9px; padding: 0 8px; margin-bottom: 28px; }
-    .logo-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--teal-700); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .logo-text { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--text-primary); }
-    .nav-label { font-size: 10px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); padding: 0 10px; margin: 18px 0 5px; }
-    .nav-item { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; font-size: 13px; color: var(--text-secondary); cursor: pointer; transition: background 0.12s, color 0.12s; width: 100%; text-align: left; text-decoration: none; }
-    .nav-item:hover { background: var(--sand-100); color: var(--text-primary); }
-    .nav-item.active { background: var(--teal-50); color: var(--teal-700); font-weight: 500; }
-    .nav-item i { font-size: 16px; width: 17px; text-align: center; flex-shrink: 0; }
-    .sidebar-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
-    .user-row { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; cursor: pointer; transition: background 0.12s; text-decoration: none; color: inherit; }
-    .user-row:hover { background: var(--sand-100); }
-    .ava { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; background: var(--teal-50); color: var(--teal-700); }
-    .user-info { flex: 1; min-width: 0; }
-    .user-name { font-size: 12.5px; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .user-plan { font-size: 11px; color: var(--text-muted); }
-
-    /* TOPBAR */
-    .topbar { grid-column: 2; background: var(--sand-50); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 14px; padding: 0 24px; }
-    .topbar-title { font-size: 14px; font-weight: 500; color: var(--text-primary); }
-    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-    .icon-btn { width: 32px; height: 32px; border-radius: 7px; border: 1px solid var(--border); background: var(--sand-50); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-secondary); font-size: 15px; transition: background 0.12s; }
-    .icon-btn:hover { background: var(--sand-100); }
-
-    /* MAIN */
-    .main { grid-column: 2; padding: 28px 32px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
-
-    /* PROFILE HERO */
-    .profile-hero {
-      background: var(--sand-50);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .profile-banner {
-      height: 100px;
-      background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-900) 100%);
-      position: relative;
-    }
-    .profile-banner-edit {
-      position: absolute; top: 12px; right: 12px;
-      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 7px; padding: 6px 10px;
-      font-size: 12px; color: white; cursor: pointer;
-      display: flex; align-items: center; gap: 5px;
-      transition: background 0.15s;
-    }
-    .profile-banner-edit:hover { background: rgba(255,255,255,0.25); }
-    .profile-banner-edit i { font-size: 13px; }
+    .profile-hero { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .profile-banner { height: 140px; position: relative; cursor: pointer; background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-900) 100%); background-size: cover; background-position: center; transition: filter 0.2s; }
+    .profile-banner:hover .banner-hover { opacity: 1; }
+    .banner-hover { position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; gap: 8px; color: white; font-size: 13px; font-weight: 500; opacity: 0; transition: opacity 0.2s; }
     .profile-info { padding: 0 24px 22px; display: flex; align-items: flex-end; gap: 18px; }
-    .profile-avatar-wrap { margin-top: -28px; position: relative; flex-shrink: 0; }
-    .profile-avatar {
-      width: 72px; height: 72px; border-radius: 50%;
-      background: var(--teal-700);
-      border: 3px solid var(--sand-50);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'DM Serif Display', serif;
-      font-size: 26px; color: white;
-    }
-    .avatar-edit-btn {
-      position: absolute; bottom: 2px; right: 0;
-      width: 22px; height: 22px; border-radius: 50%;
-      background: var(--sand-50); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 11px; color: var(--text-secondary);
-      transition: background 0.12s;
-    }
-    .avatar-edit-btn:hover { background: var(--sand-100); }
-    .profile-meta { flex: 1; padding-top: 14px; }
-    .profile-name { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text-primary); margin-bottom: 3px; }
-    .profile-handle { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
-    .profile-badges { display: flex; gap: 7px; flex-wrap: wrap; }
-    .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; }
-    .badge-member { background: var(--teal-50); color: var(--teal-700); border: 1px solid var(--teal-100); }
-    .badge-streak { background: var(--amber-50); color: var(--amber-700); border: 1px solid #FAC775; }
-    .badge-domain { background: var(--purple-50); color: var(--purple-500); border: 1px solid #CECBF6; }
-    .profile-actions { display: flex; gap: 8px; padding-top: 14px; align-self: center; margin-left: auto; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 7px; background: var(--teal-700); color: white; border: none; border-radius: 9px; padding: 9px 16px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s; }
-    .btn-primary:hover { background: var(--teal-900); }
-    .btn-ghost { display: inline-flex; align-items: center; gap: 7px; background: var(--sand-50); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 9px; padding: 9px 16px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s; }
-    .btn-ghost:hover { background: var(--sand-100); }
+    .profile-avatar-wrap { margin-top: -38px; position: relative; flex-shrink: 0; }
+    .profile-avatar { width: 84px; height: 84px; border-radius: 50%; background: var(--teal-700); border: 4px solid var(--bg-surface); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 30px; color: white; overflow: hidden; cursor: pointer; position: relative; transition: transform 0.2s; }
+    .profile-avatar:hover { transform: scale(1.04); }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .profile-text { flex: 1; padding-bottom: 6px; }
+    .profile-text h1 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text-primary); }
+    .profile-text p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
 
-    /* STATS ROW */
-    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .stat-card { background: var(--sand-50); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
-    .stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
-    .stat-label i { font-size: 13px; }
-    .stat-val { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--text-primary); line-height: 1; margin-bottom: 4px; }
-    .stat-sub { font-size: 11px; color: var(--text-muted); }
-    .stat-pos { color: var(--teal-700); font-weight: 500; }
+    .profile-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 24px 22px; border-top: 1px solid var(--border); padding-top: 18px; }
+    .stat-item { text-align: center; padding: 10px; }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text-primary); }
+    .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    /* TWO COL */
-    .two-col { display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .profile-section { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .profile-section h2 { font-family: 'DM Serif Display', serif; font-size: 17px; margin-bottom: 14px; color: var(--text-primary); }
+    .profile-form { display: flex; flex-direction: column; gap: 12px; }
 
-    /* PANEL */
-    .panel { background: var(--sand-50); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--border); }
-    .panel-title { font-size: 13px; font-weight: 500; color: var(--text-primary); }
-    .panel-link { font-size: 12px; color: var(--teal-700); text-decoration: none; cursor: pointer; }
-    .panel-link:hover { text-decoration: underline; }
+    .interest-chip { padding: 6px 12px; border: 1px solid var(--border); border-radius: 99px; font-size: 12px; cursor: pointer; transition: all 0.15s; background: var(--sand-100); color: var(--text-secondary); }
+    .interest-chip.selected { background: var(--teal-700); color: white; border-color: var(--teal-700); }
+    .interest-chip:hover { border-color: var(--teal-300); }
 
-    /* FORM */
-    .form-body { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.01em; }
-    .field input, .field textarea, .field select {
-      width: 100%; background: white; border: 1px solid var(--border);
-      border-radius: 9px; padding: 10px 12px;
-      font-family: 'DM Sans', sans-serif; font-size: 13.5px;
-      color: var(--text-primary); outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .field input:focus, .field textarea:focus, .field select:focus {
-      border-color: var(--teal-300); box-shadow: 0 0 0 3px rgba(29,158,117,0.1);
-    }
-    .field input::placeholder, .field textarea::placeholder { color: #bcc5c0; }
-    .field textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
-    .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7c75' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
-    .section-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding-top: 4px; }
-    .form-footer { padding: 13px 18px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
-    .feedback { font-size: 12.5px; font-weight: 500; border-radius: 7px; padding: 0; min-height: 0; transition: all 0.2s; }
-    .feedback.success { background: var(--green-light); color: var(--green); padding: 8px 12px; }
-    .feedback.error { background: var(--red-light); color: var(--red); padding: 8px 12px; }
-
-    /* INTERESTS */
-    .interests-wrap { padding: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .interest-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 99px; padding: 6px 13px; font-size: 12.5px; color: var(--text-secondary); cursor: pointer; transition: all 0.12s; background: white; }
-    .interest-chip i { font-size: 14px; }
-    .interest-chip:hover { border-color: var(--teal-300); background: var(--teal-50); color: var(--teal-700); }
-    .interest-chip.sel { border-color: var(--teal-500); background: var(--teal-50); color: var(--teal-700); font-weight: 500; }
-    .interest-chip.sel i { color: var(--teal-500); }
-
-    /* RECENT ACTIVITY */
-    .activity-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-    .activity-item:last-child { border-bottom: none; }
-    .activity-icon { width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .activity-icon.read { background: var(--teal-50); color: var(--teal-700); }
-    .activity-icon.saved { background: var(--purple-50); color: var(--purple-500); }
-    .activity-icon.chat { background: var(--amber-50); color: var(--amber-700); }
-    .activity-icon i { font-size: 16px; }
-    .activity-info { flex: 1; min-width: 0; }
-    .activity-text { font-size: 12.5px; color: var(--text-primary); line-height: 1.4; margin-bottom: 3px; }
-    .activity-text strong { font-weight: 500; }
-    .activity-time { font-size: 11px; color: var(--text-muted); }
-
-    /* PASSWORD */
-    .pwd-field { position: relative; }
-    .pwd-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 15px; padding: 0; transition: color 0.12s; }
-    .pwd-toggle:hover { color: var(--text-primary); }
-    .pwd-field input { padding-right: 38px; }
-
-    /* DANGER ZONE */
-    .danger-zone { background: var(--sand-50); border: 1px solid #f5c4b3; border-radius: 10px; overflow: hidden; }
-    .danger-head { padding: 13px 16px; border-bottom: 1px solid #f5c4b3; display: flex; align-items: center; gap: 8px; }
-    .danger-head i { font-size: 15px; color: var(--red); }
-    .danger-head span { font-size: 13px; font-weight: 500; color: var(--red); }
-    .danger-body { padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .danger-body p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; max-width: 380px; }
-    .btn-danger { display: inline-flex; align-items: center; gap: 7px; background: #fbeded; color: var(--red); border: 1px solid #f5c4b3; border-radius: 9px; padding: 9px 16px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s; white-space: nowrap; }
-    .btn-danger:hover { background: #f7c1c1; }
-
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--sand-300); border-radius: 99px; }
-
-    @media (max-width: 860px) {
-      .app { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
-      .topbar, .main { grid-column: 1; }
-      .stats-row { grid-template-columns: repeat(2,1fr); }
-      .two-col { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .profile-actions { display: none; }
-      .danger-body { flex-direction: column; align-items: flex-start; }
+    @media (max-width: 760px) {
+      .profile-grid { grid-template-columns: 1fr; }
+      .profile-stats { grid-template-columns: repeat(2, 1fr); }
+      .profile-info { flex-direction: column; align-items: flex-start; padding: 0 16px 18px; }
+      .profile-avatar-wrap { margin-top: -38px; }
     }
   </style>
 </head>
 <body>
 <div class="app">
+  <div id="layoutSidebar"></div>
+  <div id="layoutTopbar"></div>
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="logo">
-      <div class="logo-mark">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <circle cx="8" cy="8" r="6.5" stroke="white" stroke-width="1.3"/>
-          <path d="M5 8h6M8 5v6" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <span class="logo-text">Vulgaria</span>
-    </div>
-
-    <span class="nav-label">Navigation</span>
-    <a class="nav-item" href="../dashboard/dashboard.html"><i class="ti ti-layout-dashboard"></i>Tableau de bord</a>
-    <a class="nav-item" href="../chatbot/chatbot.html"><i class="ti ti-article"></i>Articles</a>
-    <a class="nav-item" href="../chatbot/chatbot.html"><i class="ti ti-bulb"></i>Expliquer un article</a>
-    <a class="nav-item" href="../compare/compare.html"><i class="ti ti-arrows-diff"></i>Comparer</a>
-    <a class="nav-item" href="../chatbot/chatbot.html"><i class="ti ti-users"></i>Communauté</a>
-
-    <span class="nav-label">Personnel</span>
-    <a class="nav-item active" href="./profile.html"><i class="ti ti-user-circle"></i>Mon profil</a>
-    <a class="nav-item" href="#"><i class="ti ti-bookmark"></i>Sauvegardés</a>
-    <a class="nav-item" href="../settings/settings.html"><i class="ti ti-settings"></i>Paramètres</a>
-
-    <div class="sidebar-foot">
-      <a class="user-row" id="connectedUserRow" href="./profile.html">
-        <div class="ava" id="connectedUserInitials">IN</div>
-        <div class="user-info">
-          <div class="user-name" id="connectedUserName">Invité</div>
-          <div class="user-plan" id="connectedUserStatus">Accès invité</div>
-        </div>
-        <i class="ti ti-chevron-right" style="font-size:13px;color:var(--text-muted)"></i>
-      </a>
-    </div>
-  </aside>
-
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <span class="topbar-title">Mon profil</span>
-    <div class="topbar-right">
-      <button class="icon-btn" title="Notifications"><i class="ti ti-bell"></i></button>
-      <button class="icon-btn" title="Paramètres"><i class="ti ti-settings"></i></button>
-    </div>
-  </header>
-
-  <!-- MAIN -->
   <main class="main">
-
-    <!-- HERO -->
-    <div class="profile-hero">
-      <div class="profile-banner">
-        <button class="profile-banner-edit"><i class="ti ti-camera"></i>Modifier la bannière</button>
+    <div class="profile-hero animate-fade-up">
+      <div class="profile-banner" id="profileBanner">
+        <div class="banner-hover" id="bannerHover"><i class="ti ti-camera"></i>Modifier la bannière</div>
       </div>
       <div class="profile-info">
         <div class="profile-avatar-wrap">
-          <div class="profile-avatar" id="profileAvatar">IN</div>
-          <button class="avatar-edit-btn" title="Modifier la photo"><i class="ti ti-camera"></i></button>
-        </div>
-        <div class="profile-meta">
-          <h1 class="profile-name" id="profileName">Invité</h1>
-          <p class="profile-handle" id="profileHandle">@invite · Membre depuis mai 2025</p>
-          <div class="profile-badges">
-            <span class="badge badge-member"><i class="ti ti-star" style="font-size:11px"></i>Membre actif</span>
-            <span class="badge badge-streak"><i class="ti ti-flame" style="font-size:11px"></i>7 jours de suite</span>
-            <span class="badge badge-domain"><i class="ti ti-dna" style="font-size:11px"></i>Biologie</span>
+          <div class="profile-avatar" id="profileAvatar">
+            <span data-user-initials>IN</span>
           </div>
         </div>
-        <div class="profile-actions">
-          <button class="btn-ghost" onclick="document.getElementById('editForm').scrollIntoView({behavior:'smooth'})"><i class="ti ti-edit"></i>Modifier</button>
-          <a class="btn-primary" href="../auth/auth.html"><i class="ti ti-logout"></i>Déconnexion</a>
+        <div class="profile-text">
+          <h1 data-user-name>Chargement…</h1>
+          <p data-user-status>-</p>
+        </div>
+      </div>
+      <div class="profile-stats">
+        <div class="stat-item"><div class="stat-num" id="statRead">24</div><div class="stat-lbl">Articles lus</div></div>
+        <div class="stat-item"><div class="stat-num" id="statSaved">0</div><div class="stat-lbl">Sauvegardés</div></div>
+        <div class="stat-item"><div class="stat-num">7</div><div class="stat-lbl">Jours de suite</div></div>
+        <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">Comparaisons</div></div>
+      </div>
+    </div>
+
+    <div id="guestProfileNotice" style="display:none"></div>
+
+    <div class="profile-grid">
+      <div class="profile-section">
+        <h2><i class="ti ti-user" style="margin-right:6px"></i>Informations personnelles</h2>
+        <form class="profile-form" id="profileForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="field">
+              <label for="pfFirstName">Prénom</label>
+              <input id="pfFirstName" type="text" />
+            </div>
+            <div class="field">
+              <label for="pfLastName">Nom</label>
+              <input id="pfLastName" type="text" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="pfEmail">E-mail</label>
+            <input id="pfEmail" type="email" disabled style="opacity:0.7" />
+          </div>
+          <div class="field">
+            <label for="pfPhone">Téléphone</label>
+            <input id="pfPhone" type="tel" />
+          </div>
+          <div class="field">
+            <label for="pfBio">Bio</label>
+            <textarea id="pfBio" placeholder="Parlez de vous, vos passions scientifiques…" style="background:var(--sand-100);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-primary);outline:none;resize:vertical;min-height:80px;"></textarea>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px">
+            <button type="submit" class="btn-primary"><i class="ti ti-device-floppy"></i>Enregistrer</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="profile-section">
+        <h2><i class="ti ti-heart" style="margin-right:6px"></i>Centres d'intérêt</h2>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px">Sélectionnez les domaines qui vous passionnent pour personnaliser vos recommandations.</p>
+        <div id="interestsContainer" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+
+        <h2 style="margin-top:24px"><i class="ti ti-trophy" style="margin-right:6px"></i>Récompenses</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px">
+          <div style="background:var(--teal-50);border-radius:10px;padding:14px;text-align:center"><i class="ti ti-flame" style="font-size:24px;color:var(--teal-700)"></i><div style="font-size:11px;color:var(--text-secondary);margin-top:4px;font-weight:600">Série 7 jours</div></div>
+          <div style="background:var(--amber-50);border-radius:10px;padding:14px;text-align:center"><i class="ti ti-book-2" style="font-size:24px;color:var(--amber-700)"></i><div style="font-size:11px;color:var(--text-secondary);margin-top:4px;font-weight:600">20 articles</div></div>
+          <div style="background:var(--purple-50);border-radius:10px;padding:14px;text-align:center;opacity:0.5"><i class="ti ti-medal" style="font-size:24px;color:var(--purple-500)"></i><div style="font-size:11px;color:var(--text-secondary);margin-top:4px;font-weight:600">Niveau Pro</div></div>
         </div>
       </div>
     </div>
 
-    <!-- STATS -->
-    <div class="stats-row">
-      <div class="stat-card"><div class="stat-label"><i class="ti ti-book-2"></i>Articles lus</div><div class="stat-val">24</div><div class="stat-sub"><span class="stat-pos">+4</span> cette semaine</div></div>
-      <div class="stat-card"><div class="stat-label"><i class="ti ti-bookmark"></i>Sauvegardés</div><div class="stat-val">8</div><div class="stat-sub">3 non lus</div></div>
-      <div class="stat-card"><div class="stat-label"><i class="ti ti-flame"></i>Série active</div><div class="stat-val">7 j.</div><div class="stat-sub" style="color:var(--teal-700);font-weight:500">Meilleure série !</div></div>
-      <div class="stat-card"><div class="stat-label"><i class="ti ti-message-chatbot"></i>Questions Vulgo</div><div class="stat-val">12</div><div class="stat-sub">Cette semaine</div></div>
-    </div>
-
-    <div class="two-col">
-      <div style="display:flex;flex-direction:column;gap:16px;">
-
-        <!-- EDIT FORM -->
-        <div class="panel" id="editForm">
-          <div class="panel-head"><span class="panel-title">Informations personnelles</span></div>
-          <div class="form-body">
-            <div class="form-row">
-              <div class="field">
-                <label for="firstName">Prénom</label>
-                <input id="firstName" type="text" placeholder="Marie" />
-              </div>
-              <div class="field">
-                <label for="lastName">Nom</label>
-                <input id="lastName" type="text" placeholder="Curie" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="email">Adresse e-mail</label>
-              <input id="email" type="email" placeholder="votre.email@exemple.com" />
-            </div>
-            <div class="field">
-              <label for="phone">Téléphone</label>
-              <input id="phone" type="tel" placeholder="+33 6 00 00 00 00" />
-            </div>
-            <div class="field">
-              <label for="bio">Biographie</label>
-              <textarea id="bio" placeholder="Parlez-nous de vous, de vos centres d'intérêt scientifiques…"></textarea>
-            </div>
-            <div class="field">
-              <label for="level">Niveau scientifique</label>
-              <select id="level">
-                <option value="">Choisir votre niveau…</option>
-                <option value="debutant">Débutant — Je découvre la science</option>
-                <option value="intermediaire">Intermédiaire — J'ai quelques bases</option>
-                <option value="avance">Avancé — Étudiant ou passionné</option>
-                <option value="expert">Expert — Chercheur / Professionnel</option>
-              </select>
-            </div>
-            <p id="infoFeedback" class="feedback"></p>
-          </div>
-          <div class="form-footer">
-            <button class="btn-ghost" type="button" id="cancelInfoBtn">Annuler</button>
-            <button class="btn-primary" type="button" id="saveInfoBtn"><i class="ti ti-check"></i>Sauvegarder</button>
-          </div>
-        </div>
-
-        <!-- PASSWORD -->
-        <div class="panel">
-          <div class="panel-head"><span class="panel-title">Mot de passe</span></div>
-          <div class="form-body">
-            <div class="field">
-              <label for="currentPwd">Mot de passe actuel</label>
-              <div class="pwd-field">
-                <input id="currentPwd" type="password" placeholder="••••••••" />
-                <button class="pwd-toggle" type="button" onclick="togglePwd('currentPwd', this)"><i class="ti ti-eye"></i></button>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="newPwd">Nouveau mot de passe</label>
-                <div class="pwd-field">
-                  <input id="newPwd" type="password" placeholder="••••••••" />
-                  <button class="pwd-toggle" type="button" onclick="togglePwd('newPwd', this)"><i class="ti ti-eye"></i></button>
-                </div>
-              </div>
-              <div class="field">
-                <label for="confirmPwd">Confirmer</label>
-                <div class="pwd-field">
-                  <input id="confirmPwd" type="password" placeholder="••••••••" />
-                  <button class="pwd-toggle" type="button" onclick="togglePwd('confirmPwd', this)"><i class="ti ti-eye"></i></button>
-                </div>
-              </div>
-            </div>
-            <p id="pwdFeedback" class="feedback"></p>
-          </div>
-          <div class="form-footer">
-            <button class="btn-primary" type="button" id="savePwdBtn"><i class="ti ti-lock"></i>Mettre à jour</button>
-          </div>
-        </div>
-
-        <!-- DANGER ZONE -->
-        <div class="danger-zone">
-          <div class="danger-head"><i class="ti ti-alert-triangle"></i><span>Zone dangereuse</span></div>
-          <div class="danger-body">
-            <p>La suppression de votre compte est irréversible. Toutes vos données, sauvegardes et historique seront définitivement effacés.</p>
-            <button class="btn-danger"><i class="ti ti-trash"></i>Supprimer mon compte</button>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- RIGHT COL -->
-      <div style="display:flex;flex-direction:column;gap:16px;">
-
-        <!-- INTERESTS -->
-        <div class="panel">
-          <div class="panel-head"><span class="panel-title">Centres d'intérêt</span><span class="panel-link" id="saveInterests">Sauvegarder</span></div>
-          <div class="interests-wrap">
-            <div class="interest-chip sel" onclick="toggleChip(this)"><i class="ti ti-dna"></i>Biologie</div>
-            <div class="interest-chip" onclick="toggleChip(this)"><i class="ti ti-atom"></i>Physique</div>
-            <div class="interest-chip" onclick="toggleChip(this)"><i class="ti ti-world"></i>Climat</div>
-            <div class="interest-chip" onclick="toggleChip(this)"><i class="ti ti-robot"></i>IA & Tech</div>
-            <div class="interest-chip sel" onclick="toggleChip(this)"><i class="ti ti-brain"></i>Neurosciences</div>
-            <div class="interest-chip" onclick="toggleChip(this)"><i class="ti ti-flask"></i>Chimie</div>
-            <div class="interest-chip" onclick="toggleChip(this)"><i class="ti ti-planet"></i>Astronomie</div>
-            <div class="interest-chip" onclick="toggleChip(this)"><i class="ti ti-heartbeat"></i>Médecine</div>
-            <div class="interest-chip" onclick="toggleChip(this)"><i class="ti ti-math"></i>Maths</div>
-            <div class="interest-chip" onclick="toggleChip(this)"><i class="ti ti-vaccine"></i>Immunologie</div>
-          </div>
-        </div>
-
-        <!-- RECENT ACTIVITY -->
-        <div class="panel">
-          <div class="panel-head"><span class="panel-title">Activité récente</span><a class="panel-link" href="#">Tout voir</a></div>
-          <div class="activity-item">
-            <div class="activity-icon read"><i class="ti ti-book-2"></i></div>
-            <div class="activity-info">
-              <p class="activity-text">Lu <strong>CRISPR-Cas9 : édition génomique</strong></p>
-              <span class="activity-time">Il y a 2 heures</span>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-icon saved"><i class="ti ti-bookmark"></i></div>
-            <div class="activity-info">
-              <p class="activity-text">Sauvegardé <strong>Ordinateur quantique : 1M qubits</strong></p>
-              <span class="activity-time">Hier à 18h42</span>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-icon chat"><i class="ti ti-message-chatbot"></i></div>
-            <div class="activity-info">
-              <p class="activity-text">Question à <strong>Vulgo</strong> sur la plasticité synaptique</p>
-              <span class="activity-time">Hier à 15h10</span>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="activity-icon read"><i class="ti ti-book-2"></i></div>
-            <div class="activity-info">
-              <p class="activity-text">Lu <strong>Microplastiques dans le cerveau</strong></p>
-              <span class="activity-time">Il y a 2 jours</span>
-            </div>
-          </div>
-        </div>
-
+    <div class="profile-section" style="margin-top:14px">
+      <h2><i class="ti ti-shield" style="margin-right:6px"></i>Sécurité</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-ghost" id="changePasswordBtn"><i class="ti ti-key"></i>Changer le mot de passe</button>
+        <button class="btn-danger" data-action="logout"><i class="ti ti-logout"></i>Déconnexion</button>
+        <button class="btn-danger" id="deleteAccountBtn" style="margin-left:auto"><i class="ti ti-trash"></i>Supprimer le compte</button>
       </div>
     </div>
-
   </main>
+
+  <div id="layoutBottomNav"></div>
 </div>
 
+<script src="../../scripts/core.js"></script>
+<script src="../../scripts/layout.js"></script>
 <script>
-  function togglePwd(id, btn) {
-    const input = document.getElementById(id);
-    const isText = input.type === 'text';
-    input.type = isText ? 'password' : 'text';
-    btn.innerHTML = isText ? '<i class="ti ti-eye"></i>' : '<i class="ti ti-eye-off"></i>';
+  const { sidebarHtml, topbarHtml, bottomNavHtml } = VulgariaLayout.injectLayout({
+    pageKey: 'profile', pageTitle: 'Mon profil', depth: 2
+  });
+  document.getElementById('layoutSidebar').outerHTML = sidebarHtml;
+  document.getElementById('layoutTopbar').outerHTML = topbarHtml;
+  document.getElementById('layoutBottomNav').outerHTML = bottomNavHtml;
+
+  const session = Vulgaria.Auth.getSession();
+  const isGuest = Vulgaria.Auth.isGuest();
+  Vulgaria.hydrateUserUI(session);
+
+  // Disable form for guests
+  if (isGuest) {
+    const notice = document.getElementById('guestProfileNotice');
+    notice.style.display = 'block';
+    notice.innerHTML = `
+      <div class="guest-lock">
+        <div class="guest-lock-icon"><i class="ti ti-lock"></i></div>
+        <h3>Modification du profil bloquée</h3>
+        <p>Vous êtes en mode invité. Créez un compte pour personnaliser votre profil.</p>
+        <a class="btn-primary" href="../auth/auth.html"><i class="ti ti-login"></i>Créer un compte</a>
+      </div>`;
+    document.querySelectorAll('#profileForm input, #profileForm textarea, #profileForm button').forEach(el => el.disabled = true);
+    document.getElementById('profileForm').style.opacity = '0.5';
+    document.getElementById('profileForm').style.pointerEvents = 'none';
+    document.getElementById('changePasswordBtn').disabled = true;
+    document.getElementById('deleteAccountBtn').disabled = true;
+    document.getElementById('profileBanner').style.cursor = 'default';
+    document.getElementById('bannerHover').style.display = 'none';
+    document.getElementById('profileAvatar').style.cursor = 'default';
   }
 
-  function toggleChip(el) {
-    el.classList.toggle('sel');
+  // Load user data into form
+  if (!isGuest && session?.email) {
+    const users = JSON.parse(localStorage.getItem('vulgariaUsers') || '{}');
+    const user = users[session.email];
+    if (user) {
+      document.getElementById('pfFirstName').value = user.firstName || '';
+      document.getElementById('pfLastName').value = user.lastName || '';
+      document.getElementById('pfEmail').value = user.email || '';
+      document.getElementById('pfPhone').value = user.phone || '';
+      document.getElementById('pfBio').value = user.bio || '';
+
+      if (user.banner) document.getElementById('profileBanner').style.backgroundImage = `url(${user.banner})`;
+      if (user.avatar) {
+        const avatarEl = document.getElementById('profileAvatar');
+        avatarEl.innerHTML = `<img src="${user.avatar}" alt="Avatar" />`;
+      }
+    }
   }
 
-  function setFeedback(id, msg, type) {
-    const el = document.getElementById(id);
-    el.textContent = msg;
-    el.className = 'feedback ' + type;
-    setTimeout(() => { el.textContent = ''; el.className = 'feedback'; }, 3000);
-  }
+  document.getElementById('statSaved').textContent = Vulgaria.Saved.getAll().length;
 
-  // Hydrate from localStorage
-  (function hydrate() {
-    try {
-      const raw = localStorage.getItem('vulgariaUser');
-      if (!raw) return;
-      const user = JSON.parse(raw);
-      if (!user) return;
-      const name = user.fullName || 'Invité';
-      const initials = user.initials || 'IN';
-      document.getElementById('profileName').textContent = name;
-      document.getElementById('profileAvatar').textContent = initials.slice(0,2).toUpperCase();
-      document.getElementById('profileHandle').textContent = '@' + name.toLowerCase().replace(/\s+/g, '_') + ' · Membre depuis mai 2025';
-      document.getElementById('connectedUserName').textContent = name;
-      document.getElementById('connectedUserInitials').textContent = initials.slice(0,2).toUpperCase();
-      if (user.status) document.getElementById('connectedUserStatus').textContent = user.status;
-
-      const parts = name.split(' ');
-      if (parts[0]) document.getElementById('firstName').value = parts[0];
-      if (parts[1]) document.getElementById('lastName').value = parts[1];
-    } catch(e) {}
-  })();
-
-  // Save info
-  document.getElementById('saveInfoBtn').addEventListener('click', () => {
-    const first = document.getElementById('firstName').value.trim();
-    const last = document.getElementById('lastName').value.trim();
-    if (!first) { setFeedback('infoFeedback', 'Le prénom est requis.', 'error'); return; }
-    const fullName = [first, last].filter(Boolean).join(' ');
-    const initials = (first.charAt(0) + (last.charAt(0) || '')).toUpperCase();
-    try {
-      const raw = localStorage.getItem('vulgariaUser');
-      const user = raw ? JSON.parse(raw) : {};
-      user.fullName = fullName;
-      user.initials = initials;
-      localStorage.setItem('vulgariaUser', JSON.stringify(user));
-      document.getElementById('profileName').textContent = fullName;
-      document.getElementById('profileAvatar').textContent = initials;
-      document.getElementById('connectedUserName').textContent = fullName;
-      document.getElementById('connectedUserInitials').textContent = initials;
-    } catch(e) {}
-    setFeedback('infoFeedback', '✓ Profil mis à jour avec succès !', 'success');
+  // Avatar upload
+  const avatarInput = document.getElementById('avatarInput');
+  document.getElementById('profileAvatar').addEventListener('click', () => { if (!isGuest) avatarInput.click(); });
+  avatarInput.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const dataUrl = ev.target.result;
+      Vulgaria.Auth.updateUserData({ avatar: dataUrl });
+      document.getElementById('profileAvatar').innerHTML = `<img src="${dataUrl}" alt="Avatar" />`;
+      Vulgaria.Toast.success('Photo mise à jour');
+    };
+    reader.readAsDataURL(file);
   });
 
-  document.getElementById('cancelInfoBtn').addEventListener('click', () => {
-    document.getElementById('firstName').value = '';
-    document.getElementById('lastName').value = '';
-    document.getElementById('email').value = '';
-    document.getElementById('phone').value = '';
-    document.getElementById('bio').value = '';
+  // Banner upload
+  const bannerInput = document.getElementById('bannerInput');
+  document.getElementById('profileBanner').addEventListener('click', () => { if (!isGuest) bannerInput.click(); });
+  bannerInput.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const dataUrl = ev.target.result;
+      Vulgaria.Auth.updateUserData({ banner: dataUrl });
+      document.getElementById('profileBanner').style.backgroundImage = `url(${dataUrl})`;
+      Vulgaria.Toast.success('Bannière mise à jour');
+    };
+    reader.readAsDataURL(file);
   });
 
-  // Save password
-  document.getElementById('savePwdBtn').addEventListener('click', () => {
-    const current = document.getElementById('currentPwd').value.trim();
-    const newPwd = document.getElementById('newPwd').value.trim();
-    const confirm = document.getElementById('confirmPwd').value.trim();
-    if (!current || !newPwd || !confirm) { setFeedback('pwdFeedback', 'Veuillez remplir tous les champs.', 'error'); return; }
-    if (!/^(?=.*\d).{8,}$/.test(newPwd)) { setFeedback('pwdFeedback', 'Le mot de passe doit contenir 8 caractères minimum dont un chiffre.', 'error'); return; }
-    if (newPwd !== confirm) { setFeedback('pwdFeedback', 'Les mots de passe ne correspondent pas.', 'error'); return; }
-    document.getElementById('currentPwd').value = '';
-    document.getElementById('newPwd').value = '';
-    document.getElementById('confirmPwd').value = '';
-    setFeedback('pwdFeedback', '✓ Mot de passe mis à jour !', 'success');
+  // Save profile
+  document.getElementById('profileForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (isGuest) return;
+    const patch = {
+      firstName: document.getElementById('pfFirstName').value.trim(),
+      lastName:  document.getElementById('pfLastName').value.trim(),
+      phone:     document.getElementById('pfPhone').value.trim(),
+      bio:       document.getElementById('pfBio').value.trim(),
+    };
+    Vulgaria.Auth.updateUserData(patch);
+    Vulgaria.Toast.success('Profil mis à jour avec succès');
+    Vulgaria.hydrateUserUI(Vulgaria.Auth.getSession());
+  });
+
+  // Interests
+  const INTERESTS = ['Biologie', 'Physique', 'Climat', 'IA & Tech', 'Neurosciences', 'Astronomie', 'Médecine', 'Chimie', 'Mathématiques', 'Écologie', 'Génétique', 'Archéologie'];
+  const KEY_INT = 'vulgariaInterests';
+  function getInterests() { try { return JSON.parse(localStorage.getItem(KEY_INT)) || ['Biologie', 'Physique']; } catch { return []; } }
+  function saveInterests(list) { try { localStorage.setItem(KEY_INT, JSON.stringify(list)); } catch {} }
+  function renderInterests() {
+    const selected = getInterests();
+    document.getElementById('interestsContainer').innerHTML = INTERESTS.map(i => `
+      <div class="interest-chip ${selected.includes(i)?'selected':''}" onclick="toggleInterest('${i}')">${i}</div>
+    `).join('');
+  }
+  window.toggleInterest = function(i) {
+    if (isGuest) { Vulgaria.showGuestModal(); return; }
+    let list = getInterests();
+    if (list.includes(i)) list = list.filter(x => x !== i);
+    else list.push(i);
+    saveInterests(list);
+    renderInterests();
+  };
+  renderInterests();
+
+  // Change password
+  document.getElementById('changePasswordBtn').addEventListener('click', () => {
+    if (isGuest) { Vulgaria.showGuestModal(); return; }
+    const oldPwd = prompt('Mot de passe actuel :');
+    if (!oldPwd) return;
+    const users = JSON.parse(localStorage.getItem('vulgariaUsers') || '{}');
+    const user = users[session.email];
+    if (!user || user.password !== oldPwd) { Vulgaria.Toast.error('Mot de passe actuel incorrect'); return; }
+    const newPwd = prompt('Nouveau mot de passe (min. 8 caractères + 1 chiffre) :');
+    if (!newPwd) return;
+    if (!/^(?=.*\d).{8,}$/.test(newPwd)) { Vulgaria.Toast.error('Mot de passe trop faible'); return; }
+    user.password = newPwd;
+    users[session.email] = user;
+    localStorage.setItem('vulgariaUsers', JSON.stringify(users));
+    Vulgaria.Toast.success('Mot de passe changé');
+  });
+
+  // Delete account
+  document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+    if (isGuest) { Vulgaria.showGuestModal(); return; }
+    if (!confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.')) return;
+    const users = JSON.parse(localStorage.getItem('vulgariaUsers') || '{}');
+    delete users[session.email];
+    localStorage.setItem('vulgariaUsers', JSON.stringify(users));
+    Vulgaria.Auth.logout();
+    Vulgaria.Toast.success('Compte supprimé');
+    setTimeout(() => { window.location.href = '../auth/auth.html'; }, 800);
   });
 </script>
 </body>
