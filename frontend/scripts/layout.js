@@ -32,6 +32,11 @@ function getRelPath(depth) {
   return '../'.repeat(depth);
 }
 
+function getLogoPath(depth) {
+  if (depth <= 0) return 'frontend/assets/Vulgaria.png';
+  return `${'../'.repeat(depth)}assets/Vulgaria.png`;
+}
+
 function withHref(items, rel) {
   return items.map((item) => ({ ...item, href: `${rel}pages/${item.path}` }));
 }
@@ -65,11 +70,7 @@ function injectLayout(opts = {}) {
 <aside class="sidebar" id="appSidebar">
   <a href="${rel}pages/dashboard/dashboard.html" class="logo">
     <div class="logo-mark">
-      <svg width="18" height="22" viewBox="0 0 16 20" fill="none">
-        <path d="M5.5 9 L3 15.5 C2 18 3.5 19.5 6 19.5 H10 C12.5 19.5 14 18 13 15.5 L10.5 9 Z" fill="white"/>
-        <rect x="5.5" y="4" width="5" height="5.5" rx="1" fill="none" stroke="white" stroke-width="1.2"/>
-        <rect x="4.8" y="3" width="6.5" height="1.5" rx="0.75" fill="white"/>
-      </svg>
+      <img src="${getLogoPath(depth)}" alt="Logo Vulgaria" />
     </div>
     <span class="logo-text">Vulgaria</span>
   </a>
