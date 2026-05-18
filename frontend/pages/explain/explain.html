@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VulgarIA • Consensus scientifique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles/global.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <style>
+    .article-page { display: grid; gap: 26px; max-width: 960px; margin: 0 auto; padding: 28px 24px; }
+    .top-banner { display: grid; gap: 16px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: var(--teal-50); color: var(--teal-700); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .article-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; margin: 0; }
+    .article-meta { display: flex; flex-wrap: wrap; gap: 12px; color: var(--text-muted); font-size: 13px; }
+    .article-body { display: grid; gap: 18px; font-size: 16px; line-height: 1.8; color: var(--text-primary); }
+    .article-body p { margin: 0; }
+    .article-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .article-tag { padding: 8px 12px; border-radius: 999px; background: var(--sand-100); color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+    .consensus-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); }
+    .consensus-card h2 { margin: 0.25rem 0 0; font-size: 1.5rem; }
+    .consensus-card p { margin: 16px 0; color: var(--text-muted); }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .section-label { color: var(--teal-700); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+    .consensus-score { display: inline-flex; align-items: center; justify-content: center; min-width: 72px; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; color: white; background: var(--teal-700); }
+    .consensus-score.positif { background: #209d66; }
+    .consensus-score.mixte { background: #f2a530; }
+    .consensus-score.négatif { background: #b2314a; }
+    .consensus-details { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .consensus-details h3 { margin-bottom: 10px; font-size: 0.95rem; color: var(--text-primary); }
+    .consensus-details ul { margin: 0; padding-left: 18px; color: var(--text-secondary); }
+    .comment-section { display: grid; gap: 16px; }
+    .comments-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .comments-header h2 { margin: 0; }
+    .comment-stats { font-size: 13px; color: var(--text-muted); }
+    .comment-card { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--bg-surface); }
+    .comment-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--text-muted); font-size: 13px; }
+    .comment-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .comment-body { color: var(--text-primary); line-height: 1.75; }
+    .comment-empty { padding: 26px; border: 1px dashed var(--border); border-radius: 18px; color: var(--text-muted); background: var(--sand-50); }
+    .comment-promo { padding: 18px 20px; border-radius: 18px; background: var(--teal-50); color: var(--text-primary); font-size: 14px; }
+
+    @media (max-width: 900px) {
+      .consensus-details { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .article-page { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="layoutSidebar"></div>
+    <div id="layoutTopbar"></div>
+
+    <main class="main">
+      <section class="article-page">
+        <div class="top-banner">
+          <span class="eyebrow">Page article</span>
+          <h1 class="article-title" id="articleTitle">Chargement...</h1>
+          <div class="article-meta" id="articleMeta"></div>
+          <div class="article-tags" id="articleTags"></div>
+        </div>
+
+        <article class="article-body" id="articleContent">
+          <p>Récupération du contenu de l’article…</p>
+        </article>
+
+        <section class="consensus-card" id="consensusCard">
+          <div class="card-header">
+            <div>
+              <span class="section-label">Consensus scientifique</span>
+              <h2 id="consensusLabel">Analyse en cours</h2>
+            </div>
+            <span class="consensus-score mixte" id="consensusScore">0.00</span>
+          </div>
+          <p id="consensusText">La section Consensus scientifique compare les avis des sources scientifiques, les retours de la communauté et l’analyse des commentaires.</p>
+          <div class="consensus-details">
+            <div>
+              <h3>Sources scientifiques</h3>
+              <ul id="consensusSources"><li>Chargement des sources...</li></ul>
+            </div>
+            <div>
+              <h3>Points clés du consensus</h3>
+              <ul id="consensusHighlights"><li>Analyse en cours...</li></ul>
+            </div>
+          </div>
+          <div class="comment-stats" id="consensusFooter"></div>
+        </section>
+
+        <section class="comment-section">
+          <div class="comments-header">
+            <h2>Commentaires</h2>
+            <div class="comment-stats" id="commentStats">Chargement des commentaires…</div>
+          </div>
+          <div id="commentList">
+            <div class="comment-empty">Chargement des commentaires…</div>
+          </div>
+          <div class="comment-promo">Connectez-vous pour commenter et faire évoluer le consensus scientifique.</div>
+        </section>
+      </section>
+    </main>
+
+    <div id="layoutBottomNav"></div>
+  </div>
+
+  <script src="../../scripts/core.js"></script>
+  <script src="../../scripts/layout.js"></script>
+  <script>
+    const ARTICLE_DETAILS = {
+      a1: {
+        domain: 'Biologie',
+        title: "Comment CRISPR-Cas9 permet d'éditer le génome humain avec précision",
+        source: 'Nature, 2025',
+        time: '5 min',
+        content: [
+          "CRISPR-Cas9 est une technique d'édition génétique qui permet aux chercheurs de couper l'ADN à des endroits très précis. Cette technologie est utilisée pour corriger des mutations responsables de maladies rares.",
+          "Les équipes médicales et biotechnologiques travaillent sur des protocoles de sécurité afin de limiter les effets hors cible et de rendre l'approche applicable aux patients dans des conditions contrôlées.",
+        ],
+      },
+      a2: {
+        domain: 'Physique',
+        title: "L'ordinateur quantique de Google dépasse le million de qubits logiques",
+        source: 'Science, 2025',
+        time: '8 min',
+        content: [
+          "Google a annoncé un prototype de calcul quantique capable de maintenir plus d'un million de qubits logiques, un pas important pour rendre ces machines plus fiables.",
+          "Les scientifiques rappellent que ce type de progrès technique ouvre la voie à de nouveaux algorithmes, mais que l'utilité concrète reste à démontrer dans des applications réelles.",
+        ],
+      },
+      a3: {
+        domain: 'Climat',
+        title: 'Les océans atteignent un seuil de saturation en carbone',
+        source: 'Cell, 2025',
+        time: '6 min',
+        content: [
+          "Les océans absorbent une grande partie du CO₂ émis par l'activité humaine, mais leur capacité de stockage diminue, ce qui augmente la concentration de gaz à effet de serre dans l'atmosphère.",
+          "Les chercheurs évaluent les conséquences sur les écosystèmes marins et le climat global, et appellent à des actions pour réduire les émissions et protéger les puits de carbone naturels.",
+        ],
+      },
+      a4: {
+        domain: 'Neurosciences',
+        title: 'Plasticité synaptique reproduite avec des neurones artificiels en silicium',
+        source: 'PNAS, 2025',
+        time: '7 min',
+        content: [
+          "Une équipe a reproduit des comportements de plasticité synaptique avec des circuits en silicium, rapprochant l'IA des mécanismes d'apprentissage du cerveau humain.",
+          "Ce type de technologie pourrait permettre de développer des interfaces homme-machine plus adaptatives, mais les chercheurs soulignent qu'il reste des différences fondamentales avec le vivant.",
+        ],
+      },
+      a5: {
+        domain: 'IA',
+        title: 'Les LLM multimodaux repoussent les limites de la compréhension contextuelle',
+        source: 'ArXiv, 2025',
+        time: '10 min',
+        content: [
+          "Les modèles de langage multimodaux intègrent le texte, les images et parfois l'audio pour mieux comprendre le contexte d'une requête.",
+          "Les experts estiment que ces systèmes deviennent plus utiles pour des assistants conversationnels, mais que la robustesse et l'éthique doivent rester des priorités.",
+        ],
+      },
+      a6: {
+        domain: 'Biologie',
+        title: "Découverte d'une bactérie produisant de l'électricité dans les sédiments marins",
+        source: 'Nature Microbiology, 2025',
+        time: '4 min',
+        content: [
+          "Une bactérie capable de transférer des électrons sur de longues distances a été identifiée dans les sédiments marins, ce qui ouvre des perspectives innovantes en bioénergie.",
+          "Les scientifiques examinent maintenant comment exploiter ce mécanisme pour des applications durables, tout en mesurant l'impact sur les écosystèmes marins.",
+        ],
+      },
+      a7: {
+        domain: 'Physique',
+        title: "Fusion nucléaire : record mondial d'énergie produite à nouveau battu",
+        source: 'Physical Review Letters, 2025',
+        time: '5 min',
+        content: [
+          "Un réacteur de fusion a produit dix fois plus d'énergie qu'il n'en consommait pendant un cycle, une performance rare qui marque une avancée technique majeure.",
+          "La recherche se concentre désormais sur la continuité de la production et la réduction des coûts pour faire de la fusion une source d'énergie viable.",
+        ],
+      },
+      a8: {
+        domain: 'Neurosciences',
+        title: 'Microplastiques retrouvés dans le tissu cérébral pour la première fois',
+        source: 'Nature Neuroscience, 2025',
+        time: '6 min',
+        content: [
+          "Des microplastiques ont été détectés dans des tissus cérébraux humains, une découverte qui soulève des questions sur leurs effets potentiels sur la santé cognitive.",
+          "Les expertises se concentrent maintenant sur les mécanismes de transport des particules et les conséquences à long terme sur le système nerveux.",
+        ],
+      },
+      a9: {
+        domain: 'Climat',
+        title: "L'Antarctique perd des glaces à un rythme record en 2025",
+        source: 'Science Advances, 2025',
+        time: '7 min',
+        content: [
+          "Les dernières mesures satellitaires montrent une fonte de glace antarctique sans précédent, avec des implications directes pour le niveau de la mer.",
+          "Les climatologues mettent en garde contre les effets cascade qui peuvent bouleverser les courants marins et les conditions climatiques mondiales.",
+        ],
+      },
+      a10: {
+        domain: 'IA',
+        title: "L'IA diagnostique le cancer du sein avec 99% de précision",
+        source: 'The Lancet, 2025',
+        time: '8 min',
+        content: [
+          "Un modèle d'IA fonctionnant sur des mammographies atteint désormais 99% de précision, surpassant certains radiologues dans la détection précoce.",
+          "Les chercheurs insistent sur l'importance d'une validation clinique continue et de la supervision médicale pour éviter les faux positifs et l'automatisation aveugle.",
+        ],
+      },
+      a11: {
+        domain: 'Biologie',
+        title: 'Vaccin ARNm universel contre la grippe en essai clinique de phase III',
+        source: 'NEJM, 2025',
+        time: '9 min',
+        content: [
+          "Un vaccin ARNm ciblant des éléments conservés du virus de la grippe entre en phase III, avec l'objectif d'offrir une protection plus large contre les variants.",
+          "La communauté scientifique suit avec attention l’efficacité et la durée de protection, en particulier pour les populations les plus fragiles.",
+        ],
+      },
+      a12: {
+        domain: 'Physique',
+        title: "Le James Webb détecte de l'eau liquide sur une exoplanète dans la zone habitable",
+        source: 'Astronomy & Astrophysics, 2025',
+        time: '6 min',
+        content: [
+          "Des signatures spectrales compatibles avec de l'eau liquide ont été observées sur une exoplanète située dans la zone habitable de son étoile.",
+          "Les astronomes restent prudents : il faut des données supplémentaires pour confirmer les conditions exactes en surface et la stabilité de l'environnement.",
+        ],
+      },
+    };
+
+    function getApiBase() {
+      const origin = window.location.origin;
+      if (origin === 'null' || origin === 'file://') {
+        return 'http://localhost:3000';
+      }
+      return origin;
+    }
+
+    function setContent(selector, value) {
+      document.getElementById(selector).textContent = value;
+    }
+
+    function renderArticle(article) {
+      setContent('articleTitle', article.title);
+      setContent('articleMeta', `${article.domain} · ${article.source} · ${article.time}`);
+      const tags = document.getElementById('articleTags');
+      tags.innerHTML = `<span class="article-tag">${article.domain}</span><span class="article-tag">Consensus scientifique</span>`;
+      document.getElementById('articleContent').innerHTML = article.content.map((paragraph) => `<p>${paragraph}</p>`).join('');
+    }
+
+    function renderConsensus(consensus) {
+      setContent('consensusLabel', consensus.label);
+      setContent('consensusText', consensus.detailText);
+      const scoreButton = document.getElementById('consensusScore');
+      scoreButton.textContent = `${consensus.score}`;
+      scoreButton.className = `consensus-score ${consensus.tone}`;
+
+      const sources = document.getElementById('consensusSources');
+      sources.innerHTML = consensus.sources.map((source) => `<li>${source}</li>`).join('');
+
+      const highlights = document.getElementById('consensusHighlights');
+      highlights.innerHTML = consensus.highlights.length
+        ? consensus.highlights.map((item) => `<li>${item}</li>`).join('')
+        : '<li>Aucun point clé disponible.</li>';
+
+      setContent('consensusFooter', `Analyse de ${consensus.commentSummary.total} commentaire(s) • ${consensus.commentSummary.positiveCount} positifs • ${consensus.commentSummary.neutralCount} neutres • ${consensus.commentSummary.negativeCount} critiques`);
+    }
+
+    function renderComments(comments) {
+      const container = document.getElementById('commentList');
+      if (!comments || !comments.length) {
+        container.innerHTML = '<div class="comment-empty">Aucun commentaire disponible pour le moment. Soyez le premier à en ajouter un après connexion.</div>';
+        setContent('commentStats', '0 commentaire');
+        return;
+      }
+
+      container.innerHTML = comments.map((comment) => {
+        const date = new Date(comment.created_at).toLocaleString('fr-FR', {
+          year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+        });
+        return `
+          <div class="comment-card">
+            <div class="comment-meta">
+              <span>Utilisateur #${comment.user_id || 'anonyme'}</span>
+              <span>•</span>
+              <span>${date}</span>
+            </div>
+            <div class="comment-body">${comment.content}</div>
+          </div>
+        `;
+      }).join('');
+
+      setContent('commentStats', `${comments.length} commentaire(s)`);
+    }
+
+    async function loadConsensus(articleId) {
+      const url = `${getApiBase()}/articles/${articleId}/consensus`;
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Erreur de chargement du consensus');
+        const consensus = await response.json();
+        renderConsensus(consensus);
+      } catch (error) {
+        console.warn(error);
+        renderConsensus({
+          label: 'Données limitées',
+          detailText: 'Impossible de récupérer les données de consensus pour le moment. Le résumé scientifique est généré localement.',
+          score: 'N/A',
+          tone: 'mixte',
+          sources: ['Source non disponible'],
+          highlights: ['Connexion au serveur impossible.'],
+          commentSummary: { total: 0, positiveCount: 0, neutralCount: 0, negativeCount: 0 },
+        });
+      }
+    }
+
+    async function loadComments(articleId) {
+      const url = `${getApiBase()}/comments/${articleId}`;
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Erreur de chargement des commentaires');
+        const comments = await response.json();
+        renderComments(comments);
+      } catch (error) {
+        console.warn(error);
+        document.getElementById('commentList').innerHTML = '<div class="comment-empty">Impossible de charger les commentaires actuellement.</div>';
+        setContent('commentStats', 'Erreur de chargement');
+      }
+    }
+
+    function getArticleIdFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('id') || 'a1';
+    }
+
+    const articleId = getArticleIdFromUrl();
+    const article = ARTICLE_DETAILS[articleId];
+
+    if (!article) {
+      setContent('articleTitle', 'Article introuvable');
+      document.getElementById('articleContent').innerHTML = '<p>Le contenu demandé n’existe pas ou a été déplacé.</p>';
+      setContent('commentStats', '0 commentaire');
+      return;
+    }
+
+    renderArticle(article);
+    loadConsensus(articleId);
+    loadComments(articleId);
+
+    const { sidebarHtml, topbarHtml, bottomNavHtml } = VulgariaLayout.injectLayout({ pageKey: 'explain', pageTitle: 'Consensus scientifique', depth: 2 });
+    document.getElementById('layoutSidebar').outerHTML = sidebarHtml;
+    document.getElementById('layoutTopbar').outerHTML = topbarHtml;
+    document.getElementById('layoutBottomNav').outerHTML = bottomNavHtml;
+  });
+  </script>
+</body>
+</html>
