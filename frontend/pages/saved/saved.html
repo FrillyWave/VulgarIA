@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VulgarIA • Sauvegardés</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="../../styles/global.css" />
+  <style>
+    .saved-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .saved-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; animation: fadeUp 0.4s ease both; position: relative; }
+    .saved-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--teal-100); }
+    .saved-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .saved-card-thumb { width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 19px; }
+    .saved-card-thumb.bio { background: var(--teal-50); color: var(--teal-700); }
+    .saved-card-thumb.phy { background: var(--purple-50); color: var(--purple-500); }
+    .saved-card-thumb.cli { background: var(--amber-50); color: var(--amber-700); }
+    .saved-card-thumb.neu { background: var(--pink-50); color: var(--pink-600); }
+    .saved-card-thumb.ia  { background: #f0eeff; color: #5040b0; }
+    .saved-remove { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border); background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); transition: all 0.15s; }
+    .saved-remove:hover { color: var(--red); border-color: var(--red); background: var(--red-light); }
+    .saved-card-title { font-family: 'DM Serif Display', serif; font-size: 15px; line-height: 1.35; color: var(--text-primary); margin-bottom: 8px; text-decoration: none; display: block; }
+    .saved-card-meta { display: flex; gap: 12px; font-size: 11px; color: var(--text-muted); padding-top: 10px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div id="layoutSidebar"></div>
+  <div id="layoutTopbar"></div>
+
+  <main class="main">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:4px">Mes sauvegardes</h1>
+        <p style="font-size:13px;color:var(--text-muted)">Tous vos articles favoris à portée de main.</p>
+      </div>
+      <button class="btn-ghost" id="clearAllBtn"><i class="ti ti-trash"></i>Tout supprimer</button>
+    </div>
+
+    <div id="savedContainer"></div>
+  </main>
+
+  <div id="layoutBottomNav"></div>
+</div>
+
+<script src="../../scripts/core.js"></script>
+<script src="../../scripts/layout.js"></script>
+<script>
+  const { sidebarHtml, topbarHtml, bottomNavHtml } = VulgariaLayout.injectLayout({
+    pageKey: 'saved', pageTitle: 'Sauvegardés', depth: 2
+  });
+  document.getElementById('layoutSidebar').outerHTML = sidebarHtml;
+  document.getElementById('layoutTopbar').outerHTML = topbarHtml;
+  document.getElementById('layoutBottomNav').outerHTML = bottomNavHtml;
+
+  function render() {
+    const container = document.getElementById('savedContainer');
+    const all = Vulgaria.Saved.getAll();
+    if (Vulgaria.Auth.isGuest() && !all.length) {
+      container.innerHTML = `
+        <div class="guest-lock">
+          <div class="guest-lock-icon"><i class="ti ti-bookmark"></i></div>
+          <h3>Sauvegardez vos articles préférés</h3>
+          <p>Créez un compte pour conserver et retrouver vos articles entre les sessions.</p>
+          <a class="btn-primary" href="../auth/auth.html"><i class="ti ti-login"></i>Se connecter</a>
+        </div>`;
+      return;
+    }
+    if (!all.length) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon"><i class="ti ti-bookmark-off"></i></div>
+          <h3>Aucun article sauvegardé</h3>
+          <p>Cliquez sur l'icône de marque-page sur les articles pour les ajouter ici.</p>
+          <a class="btn-primary" href="../articles/articles.html" style="margin-top:8px"><i class="ti ti-article"></i>Découvrir des articles</a>
+        </div>`;
+      return;
+    }
+    container.innerHTML = `<div class="saved-grid">${all.map((a, i) => {
+      const dom = a.domain || 'bio';
+      const domName = { bio:'Biologie', phy:'Physique', cli:'Climat', neu:'Neurosciences', ia:'IA & Tech' }[dom] || dom;
+      const date = a.savedAt ? new Date(a.savedAt).toLocaleDateString('fr-FR') : '-';
+      return `
+        <div class="saved-card" style="animation-delay:${i*0.04}s">
+          <div class="saved-card-head">
+            <div class="saved-card-thumb ${dom}"><i class="ti ${a.icon || 'ti-article'}"></i></div>
+            <button class="saved-remove" onclick="removeSaved('${a.id}')" title="Retirer"><i class="ti ti-x"></i></button>
+          </div>
+          <a href="../explain/explain.html?id=${a.id}" class="saved-card-title">${a.title}</a>
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:4px">${domName}</div>
+          <div class="saved-card-meta">
+            <div><i class="ti ti-clock" style="margin-right:3px"></i>${a.time || '-'}</div>
+            <div><i class="ti ti-calendar" style="margin-right:3px"></i>${date}</div>
+          </div>
+        </div>`;
+    }).join('')}</div>`;
+  }
+
+  window.removeSaved = function(id) {
+    Vulgaria.Saved.remove(id);
+    Vulgaria.Toast.info('Retiré des favoris');
+    render();
+  };
+
+  document.getElementById('clearAllBtn').addEventListener('click', () => {
+    if (!Vulgaria.Saved.getAll().length) return;
+    if (confirm('Supprimer toutes les sauvegardes ?')) {
+      try { localStorage.removeItem('vulgariaSaved'); } catch {}
+      Vulgaria.Toast.success('Sauvegardes supprimées');
+      render();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>

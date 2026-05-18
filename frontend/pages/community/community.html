@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VulgarIA • Communauté</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="../../styles/global.css" />
+  <style>
+    .community-layout { display: grid; grid-template-columns: 1fr 280px; gap: 18px; }
+    .post { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; transition: border-color 0.2s; animation: fadeUp 0.4s ease both; }
+    .post:hover { border-color: var(--teal-100); }
+    .post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .post-ava { width: 38px; height: 38px; border-radius: 50%; background: var(--teal-700); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .post-author-info { flex: 1; }
+    .post-author { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+    .post-time { font-size: 11px; color: var(--text-muted); }
+    .post-tag { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 5px; background: var(--teal-50); color: var(--teal-700); text-transform: uppercase; letter-spacing: 0.06em; }
+    .post-content { font-size: 14px; line-height: 1.65; color: var(--text-secondary); margin-bottom: 12px; }
+    .post-attachment { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--sand-100); border-radius: 8px; margin-bottom: 12px; text-decoration: none; color: inherit; transition: background 0.15s; }
+    .post-attachment:hover { background: var(--sand-200); }
+    .post-attachment-icon { width: 36px; height: 36px; border-radius: 7px; background: var(--teal-50); color: var(--teal-700); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .post-attachment-info { flex: 1; min-width: 0; }
+    .post-attachment-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .post-attachment-meta { font-size: 11px; color: var(--text-muted); }
+    .post-actions { display: flex; gap: 6px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .post-action { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border-radius: 7px; background: transparent; border: none; cursor: pointer; font-size: 12px; color: var(--text-muted); transition: background 0.15s, color 0.15s; }
+    .post-action:hover { background: var(--sand-200); color: var(--text-primary); }
+    .post-action.active { color: var(--teal-700); }
+
+    .new-post-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .new-post-input { width: 100%; min-height: 60px; resize: vertical; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-family: 'DM Sans', sans-serif; font-size: 13.5px; background: var(--sand-100); color: var(--text-primary); outline: none; }
+    .new-post-input:focus { border-color: var(--teal-300); }
+    .new-post-actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+
+    .members-list { padding: 14px 16px; }
+    .member-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+    .member-ava { width: 32px; height: 32px; border-radius: 50%; background: var(--teal-50); color: var(--teal-700); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+    .member-name { font-size: 12.5px; font-weight: 500; color: var(--text-primary); }
+    .member-role { font-size: 10.5px; color: var(--text-muted); }
+    .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #5DCAA5; margin-left: auto; }
+
+    @media (max-width: 980px) {
+      .community-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div id="layoutSidebar"></div>
+  <div id="layoutTopbar"></div>
+
+  <main class="main">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:4px">Communauté Vulgaria</h1>
+        <p style="font-size:13px;color:var(--text-muted)">Discussions, partages et débats scientifiques.</p>
+      </div>
+    </div>
+
+    <div class="community-layout">
+      <div>
+        <!-- Filters -->
+        <div class="filters-bar" id="topicFilters" style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <div class="filter-chip active" data-topic="all"><i class="ti ti-flame"></i>Tendances</div>
+          <div class="filter-chip" data-topic="recent"><i class="ti ti-clock"></i>Récents</div>
+          <div class="filter-chip" data-topic="bio"><i class="ti ti-dna"></i>Biologie</div>
+          <div class="filter-chip" data-topic="phy"><i class="ti ti-atom"></i>Physique</div>
+          <div class="filter-chip" data-topic="cli"><i class="ti ti-world"></i>Climat</div>
+          <div class="filter-chip" data-topic="ia"><i class="ti ti-robot"></i>IA & Tech</div>
+        </div>
+
+        <!-- New post -->
+        <div id="newPostContainer"></div>
+
+        <!-- Posts -->
+        <div id="postsList"></div>
+      </div>
+
+      <!-- Right sidebar -->
+      <aside style="display:flex;flex-direction:column;gap:14px">
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title"><i class="ti ti-trending-up" style="margin-right:6px"></i>Sujets chauds</span></div>
+          <div style="padding:8px 16px 14px">
+            <div style="padding:8px 0;font-size:12px"><span style="color:var(--teal-700);font-weight:600">#CRISPR</span> <span style="color:var(--text-muted);float:right">142 posts</span></div>
+            <div style="padding:8px 0;font-size:12px"><span style="color:var(--teal-700);font-weight:600">#ClimatUrgence</span> <span style="color:var(--text-muted);float:right">98 posts</span></div>
+            <div style="padding:8px 0;font-size:12px"><span style="color:var(--teal-700);font-weight:600">#IAEthique</span> <span style="color:var(--text-muted);float:right">76 posts</span></div>
+            <div style="padding:8px 0;font-size:12px"><span style="color:var(--teal-700);font-weight:600">#ExoplanetesEau</span> <span style="color:var(--text-muted);float:right">54 posts</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title"><i class="ti ti-users" style="margin-right:6px"></i>Membres actifs</span></div>
+          <div class="members-list">
+            <div class="member-item"><div class="member-ava">SM</div><div><div class="member-name">Sophie M.</div><div class="member-role">Biologiste</div></div><div class="online-dot"></div></div>
+            <div class="member-item"><div class="member-ava">AD</div><div><div class="member-name">Antoine D.</div><div class="member-role">Physicien</div></div><div class="online-dot"></div></div>
+            <div class="member-item"><div class="member-ava">LR</div><div><div class="member-name">Léa R.</div><div class="member-role">Étudiante</div></div></div>
+            <div class="member-item"><div class="member-ava">JK</div><div><div class="member-name">Julien K.</div><div class="member-role">Curieux</div></div><div class="online-dot"></div></div>
+            <div class="member-item"><div class="member-ava">NP</div><div><div class="member-name">Nadia P.</div><div class="member-role">Climatologue</div></div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="layoutBottomNav"></div>
+</div>
+
+<script src="../../scripts/core.js"></script>
+<script src="../../scripts/layout.js"></script>
+<script>
+  const { sidebarHtml, topbarHtml, bottomNavHtml } = VulgariaLayout.injectLayout({
+    pageKey: 'community', pageTitle: 'Communauté', depth: 2
+  });
+  document.getElementById('layoutSidebar').outerHTML = sidebarHtml;
+  document.getElementById('layoutTopbar').outerHTML = topbarHtml;
+  document.getElementById('layoutBottomNav').outerHTML = bottomNavHtml;
+
+  const POSTS_KEY = 'vulgariaPosts';
+  const DEFAULT_POSTS = [
+    { id: 1, author: 'Sophie M.', initials: 'SM', topic: 'bio', tag: 'Biologie', time: 'Il y a 1 h', content: 'Article fascinant sur CRISPR-Cas9 ! La précision atteinte par les nouvelles thérapies est impressionnante. Quelqu\'un connaît les essais cliniques en cours en Europe ?', attachment: { title: 'CRISPR-Cas9 édite le génome humain', source: 'Nature, 2025', icon: 'ti-dna' }, likes: 28, comments: 12, liked: false },
+    { id: 2, author: 'Antoine D.', initials: 'AD', topic: 'phy', tag: 'Physique', time: 'Il y a 3 h', content: 'Le seuil du million de qubits logiques est franchi. Honnêtement, c\'est un tournant historique pour la cryptographie. Il va falloir repenser tous nos systèmes de sécurité dans les 5 prochaines années.', likes: 47, comments: 23, liked: false },
+    { id: 3, author: 'Nadia P.', initials: 'NP', topic: 'cli', tag: 'Climat', time: 'Il y a 5 h', content: 'L\'étude sur la saturation océanique en carbone est alarmante. Si les océans cessent d\'absorber du CO₂, on risque une accélération brutale du réchauffement. Il faut agir maintenant.', attachment: { title: 'Saturation océanique en carbone', source: 'Cell, 2025', icon: 'ti-world' }, likes: 89, comments: 34, liked: false },
+    { id: 4, author: 'Julien K.', initials: 'JK', topic: 'ia', tag: 'IA & Tech', time: 'Hier', content: 'Question peut-être naïve : est-ce que les LLM multimodaux comprennent VRAIMENT le contexte ou est-ce qu\'ils font juste de la statistique très avancée ? J\'aimerais avoir des avis d\'experts.', likes: 52, comments: 41, liked: false },
+    { id: 5, author: 'Léa R.', initials: 'LR', topic: 'bio', tag: 'Biologie', time: 'Il y a 2 j', content: 'Étudiante en bio ici. J\'ai trouvé l\'explication "vulgarisée" de Vulgaria sur CRISPR très bien faite, mais j\'aimerais qu\'on aille plus loin sur les off-targets dans la version intermédiaire.', likes: 18, comments: 9, liked: false },
+  ];
+
+  function getPosts() { try { return JSON.parse(localStorage.getItem(POSTS_KEY)) || DEFAULT_POSTS; } catch { return DEFAULT_POSTS; } }
+  function savePosts(p) { try { localStorage.setItem(POSTS_KEY, JSON.stringify(p)); } catch {} }
+
+  let currentTopic = 'all';
+
+  function renderNewPost() {
+    const container = document.getElementById('newPostContainer');
+    if (Vulgaria.Auth.isGuest()) {
+      container.innerHTML = `
+        <div class="guest-lock" style="margin-bottom:14px">
+          <div class="guest-lock-icon"><i class="ti ti-lock"></i></div>
+          <h3>Rejoignez la communauté</h3>
+          <p>Créez un compte pour publier et participer aux discussions.</p>
+          <a class="btn-primary" href="../auth/auth.html"><i class="ti ti-login"></i>Se connecter</a>
+        </div>`;
+      return;
+    }
+    const session = Vulgaria.Auth.getSession();
+    container.innerHTML = `
+      <div class="new-post-card">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div class="post-ava">${session.initials}</div>
+          <div style="flex:1">
+            <textarea class="new-post-input" id="newPostInput" placeholder="Partagez votre point de vue, posez une question…"></textarea>
+            <div class="new-post-actions">
+              <select id="newPostTopic" style="padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--sand-100);font-size:12px;color:var(--text-secondary);font-family:inherit">
+                <option value="bio">Biologie</option>
+                <option value="phy">Physique</option>
+                <option value="cli">Climat</option>
+                <option value="neu">Neurosciences</option>
+                <option value="ia">IA & Tech</option>
+              </select>
+              <button class="btn-primary" style="margin-left:auto" id="publishBtn"><i class="ti ti-send"></i>Publier</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    document.getElementById('publishBtn').addEventListener('click', () => {
+      const text = document.getElementById('newPostInput').value.trim();
+      if (!text) { Vulgaria.Toast.warning('Le message ne peut pas être vide'); return; }
+      const topic = document.getElementById('newPostTopic').value;
+      const tagMap = { bio:'Biologie', phy:'Physique', cli:'Climat', neu:'Neurosciences', ia:'IA & Tech' };
+      const all = getPosts();
+      all.unshift({
+        id: Date.now(),
+        author: session.fullName,
+        initials: session.initials,
+        topic, tag: tagMap[topic],
+        time: 'À l\'instant',
+        content: text,
+        likes: 0, comments: 0, liked: false,
+      });
+      savePosts(all);
+      Vulgaria.Toast.success('Publication créée !');
+      renderPosts();
+    });
+  }
+
+  function renderPosts() {
+    let posts = getPosts();
+    if (currentTopic !== 'all' && currentTopic !== 'recent') {
+      posts = posts.filter(p => p.topic === currentTopic);
+    }
+    const list = document.getElementById('postsList');
+    if (!posts.length) {
+      list.innerHTML = `<div class="empty-state"><div class="empty-state-icon"><i class="ti ti-message-off"></i></div><h3>Aucun post</h3><p>Soyez le premier à lancer la discussion sur ce sujet !</p></div>`;
+      return;
+    }
+    list.innerHTML = posts.map(p => `
+      <div class="post" style="animation-delay:${posts.indexOf(p)*0.05}s">
+        <div class="post-head">
+          <div class="post-ava">${p.initials}</div>
+          <div class="post-author-info">
+            <div class="post-author">${p.author}</div>
+            <div class="post-time">${p.time}</div>
+          </div>
+          <span class="post-tag">${p.tag}</span>
+        </div>
+        <div class="post-content">${p.content}</div>
+        ${p.attachment ? `
+          <a class="post-attachment" href="../explain/explain.html?id=${p.id}">
+            <div class="post-attachment-icon"><i class="ti ${p.attachment.icon}"></i></div>
+            <div class="post-attachment-info">
+              <div class="post-attachment-title">${p.attachment.title}</div>
+              <div class="post-attachment-meta"><i class="ti ti-source-code" style="margin-right:3px"></i>${p.attachment.source}</div>
+            </div>
+            <i class="ti ti-arrow-right" style="color:var(--text-muted)"></i>
+          </a>
+        ` : ''}
+        <div class="post-actions">
+          <button class="post-action ${p.liked?'active':''}" onclick="togglePostLike(${p.id})"><i class="ti ti-heart${p.liked?'-filled':''}"></i><span>${p.likes}</span></button>
+          <button class="post-action" onclick="commentPost(${p.id})"><i class="ti ti-message-circle-2"></i><span>${p.comments}</span></button>
+          <button class="post-action" onclick="sharePost(${p.id})"><i class="ti ti-share-2"></i>Partager</button>
+        </div>
+      </div>`).join('');
+  }
+
+  window.togglePostLike = function(id) {
+    if (Vulgaria.Auth.isGuest()) { Vulgaria.showGuestModal(); return; }
+    const all = getPosts();
+    const p = all.find(p => p.id === id);
+    if (!p) return;
+    p.liked = !p.liked;
+    p.likes += p.liked ? 1 : -1;
+    savePosts(all);
+    renderPosts();
+  };
+  window.commentPost = function(id) {
+    if (Vulgaria.Auth.isGuest()) { Vulgaria.showGuestModal(); return; }
+    Vulgaria.Toast.info('Fonctionnalité de commentaire en développement');
+  };
+  window.sharePost = function(id) {
+    navigator.clipboard.writeText(window.location.href + '#post-' + id);
+    Vulgaria.Toast.success('Lien copié !');
+  };
+
+  document.getElementById('topicFilters').addEventListener('click', e => {
+    const chip = e.target.closest('.filter-chip');
+    if (!chip) return;
+    document.querySelectorAll('#topicFilters .filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    currentTopic = chip.dataset.topic;
+    renderPosts();
+  });
+
+  renderNewPost();
+  renderPosts();
+</script>
+</body>
+</html>
