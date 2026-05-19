@@ -90,6 +90,16 @@
       <div>
         <h1 style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:4px">Articles scientifiques</h1>
         <p style="font-size:13px;color:var(--text-muted)">Découvrez et explorez les dernières recherches vulgarisées</p>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+          <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;background:var(--sand-100);border:1px solid var(--border);font-size:12px">
+            <i class="ti ti-book-2" style="color:var(--teal-700)"></i>
+            <span style="color:var(--text-secondary)">Niveau actuel :</span>
+            <span style="font-weight:600;color:var(--text-primary)" id="currentLevelBadge">Intermédiaire</span>
+          </div>
+          <a href="../settings/settings.html?section=reading" style="font-size:12px;color:var(--teal-700);text-decoration:none;cursor:pointer;display:flex;align-items:center;gap:4px">
+            <i class="ti ti-edit"></i>Modifier
+          </a>
+        </div>
       </div>
       <a href="../explain/explain.html" class="btn-primary"><i class="ti ti-bulb"></i>Expliquer un article</a>
     </div>
@@ -140,6 +150,7 @@
 
 <script src="../../scripts/core.js"></script>
 <script src="../../scripts/layout.js"></script>
+<script src="../../scripts/readingLevel.js"></script>
 <script>
   const { sidebarHtml, topbarHtml, bottomNavHtml } = VulgariaLayout.injectLayout({
     pageKey: 'articles', pageTitle: 'Articles', depth: 2
@@ -150,23 +161,57 @@
 
   // ── Article data ──
   const ARTICLES = [
-    { id: 'a1', domain: 'bio', icon: 'ti-dna', title: 'Comment CRISPR-Cas9 permet d\'éditer le génome humain avec précision', excerpt: 'Les scientifiques utilisent désormais CRISPR-Cas9 pour corriger des mutations génétiques responsables de maladies rares avec une précision inégalée, ouvrant la voie à de nouvelles thérapies.', time: '5 min', source: 'Nature, 2025', complexity: 2, badge: 'Nouveau' },
-    { id: 'a2', domain: 'phy', icon: 'ti-atom', title: 'L\'ordinateur quantique de Google dépasse le million de qubits logiques', excerpt: 'Google a annoncé une avancée majeure dans l\'informatique quantique avec une machine dépassant le seuil du million de qubits logiques, rendant certains calculs impossibles pour les supercalculateurs classiques.', time: '8 min', source: 'Science, 2025', complexity: 3, badge: 'Quantique' },
-    { id: 'a3', domain: 'cli', icon: 'ti-world', title: 'Les océans atteignent un seuil de saturation en carbone', excerpt: 'Une étude mondiale publiée dans Cell montre que les océans, absorbant jusqu\'ici 30% du CO₂ atmosphérique, atteignent leur limite, risquant d\'accélérer le réchauffement climatique.', time: '6 min', source: 'Cell, 2025', complexity: 2, badge: 'Urgent' },
-    { id: 'a4', domain: 'neu', icon: 'ti-brain', title: 'Plasticité synaptique reproduite avec des neurones artificiels en silicium', excerpt: 'Des chercheurs ont réussi à reproduire la plasticité synaptique du cerveau humain dans des puces de silicium, une avancée clé pour les neurosciences computationnelles et l\'IA.', time: '7 min', source: 'PNAS, 2025', complexity: 3 },
-    { id: 'a5', domain: 'ia', icon: 'ti-robot', title: 'Les LLM multimodaux repoussent les limites de la compréhension contextuelle', excerpt: 'Les nouveaux modèles de langage multimodaux intègrent texte, image et audio pour une compréhension du contexte bien plus riche, transformant les assistants IA professionnels.', time: '10 min', source: 'ArXiv, 2025', complexity: 2, badge: 'IA' },
-    { id: 'a6', domain: 'bio', icon: 'ti-microscope', title: 'Découverte d\'une bactérie produisant de l\'électricité dans les sédiments marins', excerpt: 'Une équipe internationale a identifié une nouvelle espèce de bactérie capable de transférer des électrons sur de longues distances dans les sédiments, ouvrant des perspectives pour les biocombustibles.', time: '4 min', source: 'Nature Microbiology, 2025', complexity: 1 },
-    { id: 'a7', domain: 'phy', icon: 'ti-flame', title: 'Fusion nucléaire : record mondial d\'énergie produite à nouveau battu', excerpt: 'Le réacteur ITER a franchi un nouveau palier en produisant 10 fois plus d\'énergie qu\'il n\'en consomme, dans ce qui représente l\'avancée la plus significative depuis 30 ans pour l\'énergie de fusion.', time: '5 min', source: 'Physical Review Letters, 2025', complexity: 2 },
-    { id: 'a8', domain: 'neu', icon: 'ti-activity', title: 'Microplastiques retrouvés dans le tissu cérébral pour la première fois', excerpt: 'Une étude post-mortem a détecté des concentrations significatives de microplastiques dans le cortex préfrontal humain, soulevant des questions urgentes sur les effets neurologiques à long terme.', time: '6 min', source: 'Nature Neuroscience, 2025', complexity: 2, badge: 'Alerte' },
-    { id: 'a9', domain: 'cli', icon: 'ti-temperature-sun', title: 'L\'Antarctique perd des glaces à un rythme record en 2025', excerpt: 'Les mesures satellitaires révèlent une perte de glace de mer antarctique sans précédent, dépassant de 30% les précédents records historiques et menaçant les courants océaniques mondiaux.', time: '7 min', source: 'Science Advances, 2025', complexity: 1 },
-    { id: 'a10', domain: 'ia', icon: 'ti-cpu', title: 'L\'IA diagnostique le cancer du sein avec 99% de précision', excerpt: 'Un nouveau modèle d\'intelligence artificielle dépasse les radiologues humains dans la détection précoce du cancer du sein par mammographie, avec un taux de faux positifs réduit de 60%.', time: '8 min', source: 'The Lancet, 2025', complexity: 2, badge: 'Médical' },
-    { id: 'a11', domain: 'bio', icon: 'ti-pill', title: 'Vaccin ARNm universel contre la grippe en essai clinique de phase III', excerpt: 'Le vaccin ARNm ciblant une partie conservée du virus influenza progresse en phase III avec des résultats préliminaires très encourageants, potentiellement applicable à toutes les souches.', time: '9 min', source: 'NEJM, 2025', complexity: 2 },
-    { id: 'a12', domain: 'phy', icon: 'ti-telescope', title: 'Le James Webb détecte de l\'eau liquide sur une exoplanète dans la zone habitable', excerpt: 'Pour la première fois, le télescope spatial James Webb a identifié des signatures spectrales compatibles avec la présence d\'eau liquide en surface d\'une exoplanète de type terrestre.', time: '6 min', source: 'Astronomy & Astrophysics, 2025', complexity: 2, badge: 'Historique' },
+    { 
+      id: 'a1', 
+      domain: 'bio', 
+      icon: 'ti-dna', 
+      title: 'Comment CRISPR-Cas9 permet d\'éditer le génome humain avec précision', 
+      excerpt: 'Les scientifiques utilisent désormais CRISPR-Cas9 pour corriger des mutations génétiques responsables de maladies rares avec une précision inégalée, ouvrant la voie à de nouvelles thérapies.',
+      simplified_excerpt: 'CRISPR-Cas9 est un "ciseaux moléculaire" qui permet de modifier l\'ADN pour corriger les maladies génétiques.',
+      original_content: 'CRISPR-Cas9 est un système révolutionnaire d\'édition génomique basé sur un mécanisme bactérien d\'immunité acquise. Le complexe Cas9 permet de cibler et de couper l\'ADN avec une précision inégalée, offrant des possibilités thérapeutiques remarquables pour les maladies monogéniques. Les applications cliniques actuelles et futures incluent la correction de mutations causant des dystrophies musculaires, l\'anémie falciforme et la bêta-thalassémie.',
+      simplified_content: 'CRISPR-Cas9 est un "ciseaux génétique" qui coupe l\'ADN à des endroits précis. Les scientifiques l\'utilisent pour réparer les parties cassées ou malades de nos gènes. C\'est comme corriger les fautes dans un texte très important.',
+      time: '5 min', 
+      source: 'Nature, 2025', 
+      complexity: 2 
+    },
+    { 
+      id: 'a2', 
+      domain: 'phy', 
+      icon: 'ti-atom', 
+      title: 'L\'ordinateur quantique de Google dépasse le million de qubits logiques', 
+      excerpt: 'Google a annoncé une avancée majeure dans l\'informatique quantique avec une machine dépassant le seuil du million de qubits logiques, rendant certains calculs impossibles pour les supercalculateurs classiques.',
+      simplified_excerpt: 'Google a créé un ordinateur quantique super puissant qui peut faire des calculs que les ordinateurs normaux ne peuvent pas faire.',
+      original_content: 'L\'ordinateur quantique Willow de Google atteint un million de qubits logiques, marquant un tournant décisif en informatique quantique. Cette densité de qubits logiques corrigés permet de résoudre des problèmes complexes d\'optimisation combinatoire, de simulation moléculaire et de factorisation dans des délais inaccessibles aux architectures classiques.',
+      simplified_content: 'Les ordinateurs quantiques utilisent des "qubits" au lieu de simples 0 et 1. Un qubit peut être 0 ET 1 en même temps, ce qui rend ces ordinateurs très puissants. Google vient de faire un ordinateur quantique avec un million de qubits qui fonctionne correctement.',
+      time: '8 min', 
+      source: 'Science, 2025', 
+      complexity: 3 
+    },
+    { 
+      id: 'a3', 
+      domain: 'cli', 
+      icon: 'ti-world', 
+      title: 'Les océans atteignent un seuil de saturation en carbone', 
+      excerpt: 'Une étude mondiale publiée dans Cell montre que les océans, absorbant jusqu\'ici 30% du CO₂ atmosphérique, atteignent leur limite, risquant d\'accélérer le réchauffement climatique.',
+      simplified_excerpt: 'Les océans ne peuvent plus absorber tout le CO₂ de notre pollution et cela rend le réchauffement climatique plus grave.',
+      original_content: 'L\'absorption de CO₂ par les océans, processus critique de régulation du climat terrestre, atteint un plateau de saturation. Cette diminution de la "pompe carbone océanique" implique une accélération du CO₂ atmosphérique et un forçage radiatif supplémentaire de 0,3 W/m² d\'ici 2050.',
+      simplified_content: 'Les océans agissent comme une "pompe à CO₂" qui absorbe le dioxyde de carbone de l\'atmosphère. Mais les scientifiques découvrent que les océans ne peuvent pas en absorber beaucoup plus. C\'est comme remplir un verre d\'eau - à un moment, il déborde. Cela signifie que plus de CO₂ restera dans l\'air, ce qui chauffera davantage la planète.',
+      time: '6 min', 
+      source: 'Cell, 2025', 
+      complexity: 2 
+    },
   ];
 
   let currentFilter = 'all';
   let currentView = 'grid';
   let searchQuery = '';
+  let currentReadingLevel = VulgariaReadingLevel.getCurrentLevel();
+
+  // Subscribe to level changes
+  VulgariaReadingLevel.subscribe((newLevel) => {
+    currentReadingLevel = newLevel;
+    renderArticles();
+  });
 
   function getDomainClass(domain) {
     return domain;
@@ -180,6 +225,12 @@
     const saved = Vulgaria.Saved.isSaved(art.id);
     const badgeHtml = art.badge ? `<span class="badge badge-${art.domain}" style="margin-left:6px">${art.badge}</span>` : '';
     const complexityDots = [1,2,3].map(i => `<div class="complexity-dot${i <= art.complexity ? ' filled' : ''}"></div>`).join('');
+    
+    // Get adapted excerpt based on reading level
+    let displayExcerpt = art.excerpt;
+    if (currentReadingLevel === 'beginner' && art.simplified_excerpt) {
+      displayExcerpt = art.simplified_excerpt;
+    }
 
     if (currentView === 'list') {
       return `
@@ -194,7 +245,7 @@
                 </button>
               </div>
               <div class="article-card-title">${art.title}</div>
-              <div class="article-card-excerpt">${art.excerpt}</div>
+              <div class="article-card-excerpt">${displayExcerpt}</div>
             </div>
           </div>
           <div class="article-card-footer">
@@ -217,7 +268,7 @@
             </button>
           </div>
           <div class="article-card-title">${art.title}</div>
-          <div class="article-card-excerpt">${art.excerpt}</div>
+          <div class="article-card-excerpt">${displayExcerpt}</div>
         </div>
         <div class="article-card-footer">
           <div class="article-meta-left">
@@ -289,6 +340,30 @@
   });
 
   renderArticles();
+
+  // Update reading level badge and listen for changes
+  function updateLevelBadge() {
+    const levelLabels = {
+      'beginner': 'Débutant',
+      'intermediate': 'Intermédiaire',
+      'advanced': 'Avancé'
+    };
+    const badge = document.getElementById('currentLevelBadge');
+    if (badge) {
+      badge.textContent = levelLabels[currentReadingLevel];
+    }
+  }
+
+  updateLevelBadge();
+
+  // Watch for storage changes (in case level is changed in another tab)
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'vulgariaReadingLevel') {
+      currentReadingLevel = e.newValue || 'intermediate';
+      updateLevelBadge();
+      renderArticles();
+    }
+  });
 </script>
 </body>
 </html>

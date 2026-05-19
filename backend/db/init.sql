@@ -11,6 +11,7 @@ CREATE TABLE users (
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL,
     role TEXT DEFAULT 'user',
+    reading_level TEXT DEFAULT 'intermediate' CHECK (reading_level IN ('beginner', 'intermediate', 'advanced')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
