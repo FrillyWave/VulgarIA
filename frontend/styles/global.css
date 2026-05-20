@@ -272,7 +272,7 @@ body {
   position: sticky;
   top: 0;
   height: 100vh;
-  overflow-y: auto;
+  overflow-y: hidden;
   z-index: var(--z-sidebar);
   transition: transform var(--t-slow), background var(--t-med);
 }
@@ -400,8 +400,8 @@ body {
 }
 
 .sidebar-foot {
-  margin-top: auto;
-  padding-top: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
   border-top: 1px solid var(--border);
 }
 

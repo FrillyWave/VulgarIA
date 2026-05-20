@@ -48,13 +48,19 @@
     .feature-dot svg { width: 10px; height: 10px; }
 
     /* ── AUTH PANEL (right) ── */
-    .auth-panel { background: var(--sand-50); display: flex; flex-direction: column; overflow-y: auto; transition: background 0.3s; }
-    .auth-inner { flex: 1; display: flex; flex-direction: column; padding: 40px 44px; max-width: 440px; margin: auto; width: 100%; }
+    .auth-panel { background: var(--sand-50); display: flex; flex-direction: column; overflow-y: auto; transition: background 0.3s; position: relative; }
+    .auth-inner { flex: 1; display: flex; flex-direction: column; padding: 40px 44px; max-width: 440px; margin: auto; width: 100%; position: relative; z-index: 1; }
 
-    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; text-decoration: none; color: inherit; }
-    .logo-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--teal-700); display: flex; align-items: center; justify-content: center; }
-    .logo-mark svg { width: 18px; height: 18px; }
-    .logo-text { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--text-primary); }
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; text-decoration: none; color: inherit; transition: transform 0.25s ease; }
+    .logo:hover { transform: translateX(-2px); }
+    .logo-mark { width: 42px; height: 42px; border-radius: 12px; background: var(--sand-50); display: flex; align-items: center; justify-content: center; padding: 4px; box-shadow: 0 2px 8px rgba(15, 110, 86, 0.12); transition: transform 0.4s ease; animation: authLogoBob 4s ease-in-out infinite; }
+    .logo:hover .logo-mark { transform: rotate(-6deg) scale(1.08); }
+    .logo-mark img { width: 100%; height: 100%; object-fit: contain; }
+    @keyframes authLogoBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .logo-text { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text-primary); }
+
+    /* Au-dessus de l'arrière-plan animé */
+    .page { position: relative; z-index: 1; }
 
     /* Tabs */
     .auth-tabs { display: flex; background: var(--sand-200); border-radius: 10px; padding: 3px; margin-bottom: 28px; gap: 2px; }
@@ -172,13 +178,9 @@
   <!-- RIGHT: AUTH PANEL -->
   <section class="auth-panel">
     <div class="auth-inner">
-      <a href="../../index.html" class="logo">
+      <a href="../../../index.html" class="logo">
         <div class="logo-mark">
-          <svg viewBox="0 0 20 24" fill="none">
-            <path d="M7 11 L4 18 C3 21 4.5 23 7 23 H13 C15.5 23 17 21 16 18 L13 11 Z" fill="white"/>
-            <rect x="7" y="5" width="6" height="6.5" rx="1.5" fill="none" stroke="white" stroke-width="1.5"/>
-            <rect x="6" y="4" width="8" height="2" rx="1" fill="white"/>
-          </svg>
+          <img src="../../assets/Vulgaria.png" alt="Logo Vulgaria" />
         </div>
         <span class="logo-text">Vulgaria</span>
       </a>
@@ -280,7 +282,21 @@
 </div>
 
 <script src="../../scripts/core.js"></script>
+<script src="../../scripts/api.js"></script>
+<script src="../../scripts/background.js"></script>
 <script>
+  // Arrière-plan animé (s'adapte au thème)
+  function mountAuthBg() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    VulgariaBackground.mount({
+      target: document.querySelector('.auth-panel'),
+      variant: isDark ? 'dark' : 'light',
+      density: 0.7,
+    });
+  }
+  mountAuthBg();
+  document.addEventListener('vulgaria:settings-changed', mountAuthBg);
+
   // ── Load hero image ──
   document.getElementById('heroImg').src = '../../assets/Authentification.png';
 
@@ -394,17 +410,47 @@
     }
     const btn = document.getElementById('loginBtn');
     btn.disabled = true; btn.innerHTML = '<i class="ti ti-loader-2" style="animation:spin 1s linear infinite"></i>Connexion…';
-    setTimeout(() => {
-      const result = Vulgaria.Auth.login(email, password);
-      btn.disabled = false; btn.innerHTML = '<i class="ti ti-login"></i>Se connecter';
-      if (result.ok) {
-        setFeedback('loginFeedback', Vulgaria.t('auth.loginSuccess'), 'success');
-        setTimeout(() => { window.location.href = '../dashboard/dashboard.html'; }, 600);
-      } else {
-        setFeedback('loginFeedback', Vulgaria.t('auth.' + result.errorKey));
-        document.getElementById('loginPassword').classList.add('error');
+
+    // Stratégie : tente le backend d'abord, retombe sur localStorage si offline
+    (async () => {
+      let backendOk = false;
+      let backendError = null;
+      try {
+        const data = await VulgariaAPI.login(email, password);
+        backendOk = true;
+        // Hydrate la session locale à partir de la réponse backend
+        const name = (data.user && (data.user.email || email)).split('@')[0];
+        const sessionPayload = {
+          fullName: name,
+          initials: (name[0] || 'U').toUpperCase() + (name[1] || '').toUpperCase(),
+          status: 'Membre actif',
+          mode: 'member',
+          email: data.user?.email || email,
+          userId: data.user?.id,
+        };
+        localStorage.setItem('vulgariaUser', JSON.stringify(sessionPayload));
+      } catch (err) {
+        backendError = err;
+        if (err.code !== 'offline' && err.code !== 'timeout') {
+          // Erreur côté serveur (mauvais mdp, etc.) : on ne tente pas le fallback local
+          btn.disabled = false; btn.innerHTML = '<i class="ti ti-login"></i>Se connecter';
+          setFeedback('loginFeedback', Vulgaria.t('auth.' + (err.errorKey || 'wrongPassword')));
+          document.getElementById('loginPassword').classList.add('error');
+          return;
+        }
+        // Fallback localStorage
+        const result = Vulgaria.Auth.login(email, password);
+        if (!result.ok) {
+          btn.disabled = false; btn.innerHTML = '<i class="ti ti-login"></i>Se connecter';
+          setFeedback('loginFeedback', Vulgaria.t('auth.' + result.errorKey));
+          document.getElementById('loginPassword').classList.add('error');
+          return;
+        }
       }
-    }, 600);
+      btn.disabled = false; btn.innerHTML = '<i class="ti ti-login"></i>Se connecter';
+      setFeedback('loginFeedback', Vulgaria.t('auth.loginSuccess'), 'success');
+      setTimeout(() => { window.location.href = '../dashboard/dashboard.html'; }, 500);
+    })();
   });
 
   // ── REGISTER FORM ──
@@ -445,17 +491,39 @@
     }
     const btn = document.getElementById('registerBtn');
     btn.disabled = true; btn.innerHTML = '<i class="ti ti-loader-2" style="animation:spin 1s linear infinite"></i>Création…';
-    setTimeout(() => {
-      const result = Vulgaria.Auth.register(fields);
-      btn.disabled = false; btn.innerHTML = '<i class="ti ti-user-plus"></i>Créer mon compte';
-      if (result.ok) {
-        setFeedback('registerFeedback', `${Vulgaria.t('auth.registerSuccess')}`, 'success');
-        setTimeout(() => { window.location.href = '../dashboard/dashboard.html'; }, 700);
-      } else {
-        setFeedback('registerFeedback', Vulgaria.t('auth.' + result.errorKey));
-        if (result.errorKey === 'emailExists') document.getElementById('registerEmail').classList.add('error');
+
+    (async () => {
+      try {
+        const data = await VulgariaAPI.register(fields);
+        // Crée la session locale
+        const fullName = `${fields.firstName} ${fields.lastName}`.trim();
+        const initials = (fields.firstName[0] || '').toUpperCase() + (fields.lastName[0] || '').toUpperCase();
+        localStorage.setItem('vulgariaUser', JSON.stringify({
+          fullName, initials, status: 'Membre actif', mode: 'member',
+          email: fields.email, userId: data.user?.id,
+        }));
+        btn.disabled = false; btn.innerHTML = '<i class="ti ti-user-plus"></i>Créer mon compte';
+        setFeedback('registerFeedback', Vulgaria.t('auth.registerSuccess'), 'success');
+        setTimeout(() => { window.location.href = '../dashboard/dashboard.html'; }, 600);
+      } catch (err) {
+        if (err.code === 'offline' || err.code === 'timeout') {
+          // Fallback localStorage : on enregistre en local pour le dev sans backend
+          const result = Vulgaria.Auth.register(fields);
+          btn.disabled = false; btn.innerHTML = '<i class="ti ti-user-plus"></i>Créer mon compte';
+          if (result.ok) {
+            setFeedback('registerFeedback', Vulgaria.t('auth.registerSuccess'), 'success');
+            setTimeout(() => { window.location.href = '../dashboard/dashboard.html'; }, 700);
+          } else {
+            setFeedback('registerFeedback', Vulgaria.t('auth.' + result.errorKey));
+            if (result.errorKey === 'emailExists') document.getElementById('registerEmail').classList.add('error');
+          }
+          return;
+        }
+        btn.disabled = false; btn.innerHTML = '<i class="ti ti-user-plus"></i>Créer mon compte';
+        setFeedback('registerFeedback', err.errorKey ? Vulgaria.t('auth.' + err.errorKey) : (err.message || 'Erreur lors de l\'inscription'));
+        if (err.errorKey === 'emailExists') document.getElementById('registerEmail').classList.add('error');
       }
-    }, 700);
+    })();
   });
 
   // Spin keyframe

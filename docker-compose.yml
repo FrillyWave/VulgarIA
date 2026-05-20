@@ -30,6 +30,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: ${PORT:-3000}
+      JWT_SECRET: ${JWT_SECRET:-vulgaria-dev-secret-change-me}
       DB_USER: ${DB_USER:-vulgaria_user}
       DB_PASSWORD: ${DB_PASSWORD:-password}
       DB_NAME: ${DB_NAME:-vulgaria}

@@ -88,6 +88,8 @@
 
 <script src="../../scripts/core.js"></script>
 <script src="../../scripts/layout.js"></script>
+<script src="../../scripts/background.js"></script>
+<script src="../../scripts/api.js"></script>
 <script>
   const { sidebarHtml, topbarHtml, bottomNavHtml } = VulgariaLayout.injectLayout({
     pageKey: 'chatbot', pageTitle: 'Chatbot Vulgo', depth: 2
@@ -95,24 +97,55 @@
   document.getElementById('layoutSidebar').outerHTML = sidebarHtml;
   document.getElementById('layoutTopbar').outerHTML = topbarHtml;
   document.getElementById('layoutBottomNav').outerHTML = bottomNavHtml;
+
+  // Arrière-plan animé thématique laboratoire
+  (function mountBg(){
+    if (typeof VulgariaBackground === 'undefined') return;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    VulgariaBackground.mount({
+      target: document.body,
+      variant: isDark ? 'dark' : 'light',
+      density: 0.45,
+    });
+  })();
+  document.addEventListener('vulgaria:settings-changed', function(){
+    if (typeof VulgariaBackground === 'undefined') return;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    VulgariaBackground.mount({
+      target: document.body,
+      variant: isDark ? 'dark' : 'light',
+      density: 0.45,
+    });
+  });
+
   Vulgaria.hydrateUserUI(Vulgaria.Auth.getSession());
 
-  // Pre-baked answers (demo)
+  // Réponses locales (fallback si le backend est offline)
   const ANSWERS = {
     crispr: "CRISPR est un outil d'édition génétique révolutionnaire. Imaginez un correcteur orthographique pour l'ADN : il localise une séquence précise du génome grâce à un \"GPS\" (ARN guide) et la modifie avec des \"ciseaux moléculaires\" (la protéine Cas9). Cela permet de corriger des mutations responsables de maladies génétiques.",
     qubit: "Un qubit est l'unité de base d'un ordinateur quantique. Contrairement à un bit classique (0 ou 1), un qubit peut être 0, 1, ou les deux à la fois grâce à la superposition quantique. Cette propriété permet aux ordinateurs quantiques de traiter beaucoup plus de possibilités simultanément.",
     océan: "Les océans absorbent environ 30% du CO₂ que nous émettons. Mais cette absorption a des limites : quand l'eau de mer devient saturée, elle ne peut plus absorber autant. Pire, elle s'acidifie, ce qui menace les écosystèmes marins. Les études récentes montrent qu'on approche de cette limite critique.",
     arn: "L'ADN et l'ARN sont deux molécules cousines mais différentes. L'ADN est une double hélice qui stocke l'information génétique de façon stable dans le noyau. L'ARN est simple-brin, plus fragile, et sert de \"messager\" : il copie une partie de l'ADN pour transmettre les instructions de fabrication des protéines.",
-    default: "Excellente question ! Je suis une démo pour le moment, mais voici ce que je peux faire : reformuler des concepts complexes en mots simples, comparer des théories, t'orienter vers des articles, ou t'aider à réviser. Précise ta question et je ferai de mon mieux !",
+    default: "Excellente question ! Je suis Vulgo, votre assistant scientifique. Je peux reformuler des concepts complexes, comparer des théories, t'orienter vers des articles, ou t'aider à réviser. Précise ta question et je ferai de mon mieux !",
   };
 
-  function getAnswer(q) {
+  function getAnswerLocal(q) {
     const lower = q.toLowerCase();
     if (lower.includes('crispr') || lower.includes('génom')) return ANSWERS.crispr;
     if (lower.includes('qubit') || lower.includes('quantique')) return ANSWERS.qubit;
     if (lower.includes('océan') || lower.includes('co2') || lower.includes('co₂')) return ANSWERS.océan;
     if (lower.includes('arn') || lower.includes('adn')) return ANSWERS.arn;
     return ANSWERS.default;
+  }
+
+  async function getAnswer(q) {
+    try {
+      const data = await VulgariaAPI.ask(q);
+      return data?.response || getAnswerLocal(q);
+    } catch (err) {
+      // Backend offline ou en erreur : fallback local
+      return getAnswerLocal(q);
+    }
   }
 
   function addMessage(text, type) {
@@ -152,10 +185,17 @@
     input.style.height = 'auto';
     document.getElementById('suggestions').style.display = 'none';
     showTyping();
-    setTimeout(() => {
-      hideTyping();
-      addMessage(getAnswer(text), 'bot');
-    }, 900 + Math.random() * 600);
+    (async () => {
+      const startedAt = Date.now();
+      const answer = await getAnswer(text);
+      // Petit délai mini pour que l'animation "typing" soit visible
+      const elapsed = Date.now() - startedAt;
+      const remaining = Math.max(0, 700 - elapsed);
+      setTimeout(() => {
+        hideTyping();
+        addMessage(answer, 'bot');
+      }, remaining);
+    })();
   }
 
   window.askQuestion = function(q) {

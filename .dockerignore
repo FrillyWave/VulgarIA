@@ -1,3 +1,4 @@
+cat > .dockerignore << 'EOF'
 node_modules
 npm-debug.log
 .git
@@ -6,5 +7,5 @@ npm-debug.log
 coverage
 backend/tests
 dataset.json
-frontend
-**/*.md
+.env
+EOF

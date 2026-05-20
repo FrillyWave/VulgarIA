@@ -1,11 +1,3 @@
--- Setup User and Database
-CREATE USER vulgaria_user WITH PASSWORD 'password';
-CREATE DATABASE vulgaria;
-GRANT ALL PRIVILEGES ON DATABASE vulgaria TO vulgaria_user;
-
--- pour se connecter à la db, ça marche pour postgreSQL, ce que j'ai utilisé
-\c vulgaria
-
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     email TEXT UNIQUE NOT NULL,

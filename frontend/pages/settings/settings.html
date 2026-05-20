@@ -485,7 +485,9 @@
 </div>
 
 <script src="../../scripts/core.js"></script>
+<script src="../../scripts/api.js"></script>
 <script src="../../scripts/layout.js"></script>
+<script src="../../scripts/background.js"></script>
 <script>
   const { sidebarHtml, topbarHtml, bottomNavHtml } = VulgariaLayout.injectLayout({
     pageKey: 'settings', pageTitle: 'Paramètres', depth: 2
@@ -493,6 +495,27 @@
   document.getElementById('layoutSidebar').outerHTML = sidebarHtml;
   document.getElementById('layoutTopbar').outerHTML = topbarHtml;
   document.getElementById('layoutBottomNav').outerHTML = bottomNavHtml;
+
+  // Arrière-plan animé thématique laboratoire
+  (function mountBg(){
+    if (typeof VulgariaBackground === 'undefined') return;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    VulgariaBackground.mount({
+      target: document.body,
+      variant: isDark ? 'dark' : 'light',
+      density: 0.45,
+    });
+  })();
+  document.addEventListener('vulgaria:settings-changed', function(){
+    if (typeof VulgariaBackground === 'undefined') return;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    VulgariaBackground.mount({
+      target: document.body,
+      variant: isDark ? 'dark' : 'light',
+      density: 0.45,
+    });
+  });
+
 
   // ── Tabs ──
   document.querySelectorAll('.settings-nav-item').forEach(tab => {
