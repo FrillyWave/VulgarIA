@@ -48,7 +48,6 @@ app.use('/comments', commentsRoutes);
 app.use('/chatbot', chatbotRoutes);
 app.use('/articles/compare', compareRoutes);
 
-<<<<<<< HEAD
 // ----- Serveur statique pour le frontend -----
 // Le frontend et la landing sont servis depuis la racine du repo
 app.use('/frontend', express.static(path.join(ROOT, 'frontend')));
@@ -70,8 +69,4 @@ app.listen(PORT, () => {
 });
 
 export default app;
-=======
-app.listen(3000, () => {
-  console.log('Server running on port 3000');
-});
->>>>>>> 6ddde32 ([MODIF] changes to server settings)
+
