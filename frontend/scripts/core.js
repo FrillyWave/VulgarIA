@@ -1299,6 +1299,12 @@ function getAuthPath() {
   return '../'.repeat(depth - 1) + 'pages/auth/auth.html';
 }
 
+function getHomePath() {
+  const depth = window.location.pathname.split('/').filter(Boolean).length;
+  if (depth <= 1) return 'index.html';
+  return '../'.repeat(depth - 1) + 'index.html';
+}
+
 /* SCROLL REVEAL */
 function initScrollReveal() {
   if (!('IntersectionObserver' in window)) return;
@@ -1336,7 +1342,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       Auth.logout();
       Toast.success(t('auth.logoutSuccess'));
-      setTimeout(() => { window.location.href = getAuthPath(); }, 800);
+      setTimeout(() => { window.location.href = getHomePath(); }, 800);
     });
   });
 
