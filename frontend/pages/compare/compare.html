@@ -1072,6 +1072,13 @@
       btn.innerHTML = '<i class="ti ti-arrows-diff"></i>Lancer l\'analyse comparative<i class="ti ti-arrow-right" style="margin-left:4px"></i>';
       const analysis = analyze(selected[1], selected[2]);
       renderResult(selected[1], selected[2], analysis);
+      // ── Persist this comparison so it shows up in the dashboard stats ──
+      try {
+        Vulgaria.Activity.recordComparison(selected[1].id, selected[2].id, {
+          titleA: selected[1].title,
+          titleB: selected[2].title,
+        });
+      } catch (e) { /* silent */ }
     }, 900);
   });
 

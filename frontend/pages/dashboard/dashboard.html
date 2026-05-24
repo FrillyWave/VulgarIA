@@ -606,90 +606,19 @@
       <a href="../auth/auth.html" class="btn-ghost"><span data-i18n="dash.cta.guest.btn">Créer un compte</span><i class="ti ti-arrow-right"></i></a>
     </div>
 
-    <!-- ── FEATURED ARTICLE (editorial hero) ── -->
-    <article class="featured">
-      <div class="featured-text">
-        <div class="featured-tag" data-i18n="dash.featured.eyebrow">Histoire du jour</div>
-        <h1 class="featured-title">Comment CRISPR-Cas9 <em>redessine</em> notre rapport au vivant</h1>
-        <p class="featured-deck">Cette avancée majeure en édition génomique permet désormais de corriger des mutations responsables de maladies génétiques avec un taux de succès supérieur à 95%. Une révolution scientifique aux implications éthiques considérables.</p>
-        <div class="featured-meta">
-          <span><i class="ti ti-clock"></i>5 <span data-i18n="common.minutes">min</span></span>
-          <span class="featured-meta-sep"></span>
-          <span><i class="ti ti-source-code"></i>Nature, 2025</span>
-          <span class="featured-meta-sep"></span>
-          <span><i class="ti ti-dna"></i><span data-i18n="domain.bio">Biologie</span></span>
-        </div>
-        <div class="featured-actions">
-          <a href="../explain/explain.html?id=a1" class="btn-primary">
-            <span data-i18n="dash.featured.read">Lire l'article</span>
-            <i class="ti ti-arrow-right"></i>
-          </a>
-          <button class="btn-ghost" data-guest-lock onclick="bookmarkFeatured(event)">
-            <i class="ti ti-bookmark"></i>
-            <span data-i18n="dash.featured.bookmark">Sauvegarder</span>
-          </button>
-        </div>
-      </div>
-      <div class="featured-illustration">
-        <div class="illus-bg"></div>
-        <svg class="illus-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1D9E75" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#0F6E56" stop-opacity="0.6"/>
-            </linearGradient>
-            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#EF9F27" stop-opacity="0.7"/>
-              <stop offset="100%" stop-color="#854F0B" stop-opacity="0.5"/>
-            </linearGradient>
-            <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#534AB7" stop-opacity="0.55"/>
-              <stop offset="100%" stop-color="#534AB7" stop-opacity="0.2"/>
-            </linearGradient>
-          </defs>
-          <!-- Main organic blob -->
-          <g class="illus-shape s1">
-            <path d="M 200,80 Q 280,100 300,180 Q 320,260 240,290 Q 160,320 110,250 Q 60,180 110,120 Q 150,70 200,80 Z" fill="url(#g1)" opacity="0.92"/>
-          </g>
-          <!-- Secondary blob -->
-          <g class="illus-shape s2">
-            <circle cx="280" cy="130" r="55" fill="url(#g2)" opacity="0.75"/>
-          </g>
-          <!-- Tertiary blob -->
-          <g class="illus-shape s3">
-            <ellipse cx="130" cy="300" rx="50" ry="38" fill="url(#g3)" opacity="0.8"/>
-          </g>
-          <!-- Rotating ring -->
-          <g class="illus-shape s4" style="transform-origin: 200px 200px">
-            <circle cx="200" cy="200" r="145" fill="none" stroke="#1D9E75" stroke-width="1" stroke-dasharray="3 8" opacity="0.4"/>
-            <circle cx="345" cy="200" r="4" fill="#1D9E75" opacity="0.6"/>
-            <circle cx="55" cy="200" r="3" fill="#EF9F27" opacity="0.6"/>
-          </g>
-          <!-- Floating particles -->
-          <circle cx="80" cy="100" r="3" fill="#0F6E56" opacity="0.7">
-            <animate attributeName="cy" values="100;90;100" dur="3s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="350" cy="280" r="2.5" fill="#534AB7" opacity="0.6">
-            <animate attributeName="cy" values="280;270;280" dur="4s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="320" cy="80" r="2" fill="#EF9F27" opacity="0.7">
-            <animate attributeName="cy" values="80;70;80" dur="3.5s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="70" cy="280" r="2.5" fill="#1D9E75" opacity="0.5">
-            <animate attributeName="cy" values="280;270;280" dur="3s" repeatCount="indefinite"/>
-          </circle>
-        </svg>
-      </div>
+    <!-- ── FEATURED ARTICLE (rotates daily, populated by JS) ── -->
+    <article class="featured" id="featuredArticle">
+      <!-- Filled in by renderFeaturedDaily() -->
     </article>
 
-    <!-- ── STAT STRIP (subtle, inline) ── -->
+    <!-- ── STAT STRIP (real user activity) ── -->
     <section class="stat-strip">
       <div class="stat-strip-item">
-        <div class="stat-strip-num">24</div>
+        <div class="stat-strip-num" id="statThisWeek">0</div>
         <div class="stat-strip-lbl"><i class="ti ti-book-2"></i><span data-i18n="dash.stats.thisweek">lus cette semaine</span></div>
       </div>
       <div class="stat-strip-item">
-        <div class="stat-strip-num">3</div>
+        <div class="stat-strip-num" id="statInProgress">0</div>
         <div class="stat-strip-lbl"><i class="ti ti-progress"></i><span data-i18n="dash.stats.inprogress">en cours</span></div>
       </div>
       <div class="stat-strip-item">
@@ -697,7 +626,7 @@
         <div class="stat-strip-lbl"><i class="ti ti-bookmark"></i><span data-i18n="dash.stats.bookmarks">favoris</span></div>
       </div>
       <div class="stat-strip-item">
-        <div class="stat-strip-num">7<span class="unit">j</span></div>
+        <div class="stat-strip-num" id="statStreak">0<span class="unit">j</span></div>
         <div class="stat-strip-lbl"><i class="ti ti-flame"></i><span data-i18n="dash.stats.streak">jours de série</span></div>
       </div>
     </section>
@@ -815,15 +744,15 @@
         </div>
         <div class="heatmap-summary">
           <div class="heatmap-summary-item">
-            <div class="num" id="heatmapTotal">156</div>
+            <div class="num" id="heatmapTotal">0</div>
             <div class="lbl" data-i18n="dash.heatmap.total">lectures totales</div>
           </div>
           <div class="heatmap-summary-item">
-            <div class="num">84</div>
+            <div class="num" id="heatmapWindow">0</div>
             <div class="lbl" data-i18n="dash.heatmap.subtitle">12 dernières semaines</div>
           </div>
           <div class="heatmap-summary-item">
-            <div class="num">3.4</div>
+            <div class="num" id="heatmapAvg">0</div>
             <div class="lbl">moy. quotidienne</div>
           </div>
         </div>
@@ -944,27 +873,170 @@
   }
   updateHeader();
 
-  // ── Bookmark count ──
-  document.getElementById('bookmarkCount').textContent = Vulgaria.Saved.getAll().length;
-
   // ── Guest banner ──
   if (Vulgaria.Auth.isGuest()) {
     document.getElementById('guestBanner').classList.remove('hidden');
   }
 
-  // ── Featured bookmark ──
+  /* ───────────────────────────────────────────────────────────────────
+     FEATURED ARTICLE — rotates daily, same story for everyone on a given
+     calendar day (deterministic via day-of-epoch index).
+     ─────────────────────────────────────────────────────────────────── */
+  const FEATURED_POOL = [
+    {
+      id: 'a1', domain: 'bio', icon: 'ti-dna', domainKey: 'domain.bio',
+      domainLabel: 'Biologie', source: 'Nature, 2025', time: 5,
+      titleHtml: 'Comment CRISPR-Cas9 <em>redessine</em> notre rapport au vivant',
+      title: 'Comment CRISPR-Cas9 redessine notre rapport au vivant',
+      deck: "Cette avancée majeure en édition génomique permet désormais de corriger des mutations responsables de maladies génétiques avec un taux de succès supérieur à 95 %. Une révolution scientifique aux implications éthiques considérables.",
+      palette: { main: '#1D9E75', mainDark: '#0F6E56', accent: '#EF9F27', accentDark: '#854F0B', extra: '#534AB7' }
+    },
+    {
+      id: 'a2', domain: 'phy', icon: 'ti-atom', domainKey: 'domain.phy',
+      domainLabel: 'Physique', source: 'Science, 2025', time: 8,
+      titleHtml: "Le calcul quantique <em>franchit</em> le million de qubits logiques",
+      title: "Le calcul quantique franchit le million de qubits logiques",
+      deck: "Google atteint un palier décisif en informatique quantique : un million de qubits logiques corrigés ouvrent la porte à des calculs jusque-là inaccessibles aux supercalculateurs classiques.",
+      palette: { main: '#534AB7', mainDark: '#2E2785', accent: '#1D9E75', accentDark: '#0F6E56', extra: '#EF9F27' }
+    },
+    {
+      id: 'a3', domain: 'cli', icon: 'ti-world', domainKey: 'domain.cli',
+      domainLabel: 'Climat', source: 'Cell, 2025', time: 6,
+      titleHtml: "Les océans <em>saturent</em>, le climat s'emballe",
+      title: "Les océans saturent, le climat s'emballe",
+      deck: "Les océans, qui absorbaient jusqu'ici près de 30 % du CO₂ atmosphérique, atteignent leur limite. Le forçage radiatif supplémentaire pourrait dépasser 0,3 W/m² d'ici 2050.",
+      palette: { main: '#EF9F27', mainDark: '#854F0B', accent: '#1D9E75', accentDark: '#0F6E56', extra: '#534AB7' }
+    },
+    {
+      id: 'a4', domain: 'neu', icon: 'ti-brain', domainKey: 'domain.neu',
+      domainLabel: 'Neurosciences', source: 'PNAS, 2025', time: 7,
+      titleHtml: "La plasticité synaptique <em>reproduite</em> en silicium",
+      title: "La plasticité synaptique reproduite en silicium",
+      deck: "Des neurones artificiels imitent désormais la mémoire et l'apprentissage du cerveau biologique, ouvrant un nouvel horizon pour les interfaces cerveau-machine et l'IA neuromorphique.",
+      palette: { main: '#993556', mainDark: '#5B1F33', accent: '#534AB7', accentDark: '#2E2785', extra: '#1D9E75' }
+    },
+    {
+      id: 'a5', domain: 'ia', icon: 'ti-robot', domainKey: 'domain.ia',
+      domainLabel: 'IA & Tech', source: 'ArXiv, 2025', time: 10,
+      titleHtml: "Les LLM multimodaux <em>repoussent</em> les limites du contexte",
+      title: "Les LLM multimodaux repoussent les limites du contexte",
+      deck: "Fenêtres de contexte de plusieurs millions de tokens, texte, image et son traités d'un bloc : les modèles de langage franchissent un cap qui redéfinit l'usage de l'IA générative.",
+      palette: { main: '#1D9E75', mainDark: '#0F6E56', accent: '#534AB7', accentDark: '#2E2785', extra: '#EF9F27' }
+    },
+  ];
+
+  function pickDailyFeatured() {
+    // Day-of-epoch index — same for everyone on the same calendar day, advances by 1 each day.
+    const now = new Date();
+    const dayIndex = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+    return FEATURED_POOL[dayIndex % FEATURED_POOL.length];
+  }
+
+  function renderFeaturedDaily() {
+    const f = pickDailyFeatured();
+    const p = f.palette;
+    const host = document.getElementById('featuredArticle');
+    if (!host) return;
+    host.innerHTML = `
+      <div class="featured-text">
+        <div class="featured-tag" data-i18n="dash.featured.eyebrow">Histoire du jour</div>
+        <h1 class="featured-title">${f.titleHtml}</h1>
+        <p class="featured-deck">${f.deck}</p>
+        <div class="featured-meta">
+          <span><i class="ti ti-clock"></i>${f.time} <span data-i18n="common.minutes">min</span></span>
+          <span class="featured-meta-sep"></span>
+          <span><i class="ti ti-source-code"></i>${f.source}</span>
+          <span class="featured-meta-sep"></span>
+          <span><i class="ti ${f.icon}"></i><span data-i18n="${f.domainKey}">${f.domainLabel}</span></span>
+        </div>
+        <div class="featured-actions">
+          <a href="../explain/explain.html?id=${f.id}" class="btn-primary">
+            <span data-i18n="dash.featured.read">Lire l'article</span>
+            <i class="ti ti-arrow-right"></i>
+          </a>
+          <button class="btn-ghost" data-guest-lock onclick="bookmarkFeatured(event)">
+            <i class="ti ti-bookmark"></i>
+            <span data-i18n="dash.featured.bookmark">Sauvegarder</span>
+          </button>
+        </div>
+      </div>
+      <div class="featured-illustration">
+        <div class="illus-bg"></div>
+        <svg class="illus-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${p.main}" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="${p.mainDark}" stop-opacity="0.6"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${p.accent}" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="${p.accentDark}" stop-opacity="0.5"/>
+            </linearGradient>
+            <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${p.extra}" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="${p.extra}" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+          <g class="illus-shape s1">
+            <path d="M 200,80 Q 280,100 300,180 Q 320,260 240,290 Q 160,320 110,250 Q 60,180 110,120 Q 150,70 200,80 Z" fill="url(#g1)" opacity="0.92"/>
+          </g>
+          <g class="illus-shape s2">
+            <circle cx="280" cy="130" r="55" fill="url(#g2)" opacity="0.75"/>
+          </g>
+          <g class="illus-shape s3">
+            <ellipse cx="130" cy="300" rx="50" ry="38" fill="url(#g3)" opacity="0.8"/>
+          </g>
+          <g class="illus-shape s4" style="transform-origin: 200px 200px">
+            <circle cx="200" cy="200" r="145" fill="none" stroke="${p.main}" stroke-width="1" stroke-dasharray="3 8" opacity="0.4"/>
+            <circle cx="345" cy="200" r="4" fill="${p.main}" opacity="0.6"/>
+            <circle cx="55" cy="200" r="3" fill="${p.accent}" opacity="0.6"/>
+          </g>
+          <circle cx="80" cy="100" r="3" fill="${p.mainDark}" opacity="0.7">
+            <animate attributeName="cy" values="100;90;100" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="350" cy="280" r="2.5" fill="${p.extra}" opacity="0.6">
+            <animate attributeName="cy" values="280;270;280" dur="4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="320" cy="80" r="2" fill="${p.accent}" opacity="0.7">
+            <animate attributeName="cy" values="80;70;80" dur="3.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="70" cy="280" r="2.5" fill="${p.main}" opacity="0.5">
+            <animate attributeName="cy" values="280;270;280" dur="3s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>`;
+    Vulgaria.applyTranslations(host);
+  }
+  renderFeaturedDaily();
+
+  // ── Featured bookmark (uses currently displayed featured) ──
   window.bookmarkFeatured = function(e) {
     e.preventDefault();
     if (Vulgaria.Auth.isGuest()) { Vulgaria.showGuestModal(); return; }
-    const article = {
-      id: 'a1', domain: 'bio', icon: 'ti-dna',
-      title: 'Comment CRISPR-Cas9 redessine notre rapport au vivant',
-      source: 'Nature', year: 2025, time: '5 min'
-    };
-    const added = Vulgaria.Saved.toggle(article);
+    const f = pickDailyFeatured();
+    const added = Vulgaria.Saved.toggle({
+      id: f.id, domain: f.domain, icon: f.icon,
+      title: f.title, source: f.source.split(',')[0].trim(),
+      year: 2025, time: f.time + ' min'
+    });
     Vulgaria.Toast.success(added ? 'Ajouté aux favoris' : 'Retiré des favoris');
-    document.getElementById('bookmarkCount').textContent = Vulgaria.Saved.getAll().length;
+    refreshUserStats();
   };
+
+  /* ───────────────────────────────────────────────────────────────────
+     REAL USER STATS — pulled from Activity module, refreshed on visibility
+     so the dashboard shows updated numbers right after reading.
+     ─────────────────────────────────────────────────────────────────── */
+  function refreshUserStats() {
+    const a = Vulgaria.Activity;
+    document.getElementById('statThisWeek').textContent   = a.getReadsThisWeek();
+    document.getElementById('statInProgress').textContent = a.getInProgressCount();
+    document.getElementById('bookmarkCount').textContent  = Vulgaria.Saved.getAll().length;
+    // Streak number, preserving the "j" unit span
+    const streakEl = document.getElementById('statStreak');
+    streakEl.innerHTML = a.getStreak() + '<span class="unit">j</span>';
+  }
+  refreshUserStats();
 
   // ── Animate progress bars ──
   setTimeout(() => {
@@ -973,38 +1045,52 @@
     });
   }, 400);
 
-  // ── HEATMAP (12 weeks × 7 days, GitHub-style) ──
+  /* ───────────────────────────────────────────────────────────────────
+     HEATMAP — driven by real activity (last 84 days = 12 weeks × 7 days)
+     Empty days display as "l0", more active days climb to "l4".
+     ─────────────────────────────────────────────────────────────────── */
   function renderHeatmap() {
     const heatmap = document.getElementById('heatmap');
-    // Pseudo-random but stable pattern
-    const seed = 42;
-    function rand(i) {
-      const x = Math.sin(seed + i * 13.7) * 10000;
-      return x - Math.floor(x);
+    const days = Vulgaria.Activity.getActivityByDay(84);
+    // Highest single-day count to scale levels meaningfully even at low volumes
+    const peak = days.reduce((m, d) => Math.max(m, d.count), 0);
+
+    function levelFor(count) {
+      if (count <= 0) return 0;
+      // Adaptive thresholds: scale to user's own peak so the gradient feels alive
+      const ref = Math.max(peak, 4);
+      if (count >= ref * 0.85) return 4;
+      if (count >= ref * 0.60) return 3;
+      if (count >= ref * 0.35) return 2;
+      return 1;
     }
-    let total = 0;
+
     let html = '';
+    // Render column-by-column (week-by-week, oldest → newest) but our day list is day-by-day.
+    // We arrange 12 columns of 7 days each.
     for (let col = 0; col < 12; col++) {
       for (let row = 0; row < 7; row++) {
         const idx = col * 7 + row;
-        const r = rand(idx);
-        // Bias more recent weeks to higher activity
-        const recencyBoost = col >= 9 ? 0.3 : (col >= 6 ? 0.15 : 0);
-        const weekendDamp = (row === 5 || row === 6) ? 0.7 : 1;
-        const score = (r + recencyBoost) * weekendDamp;
-        let level = 0;
-        if (score > 0.85) level = 4;
-        else if (score > 0.7) level = 3;
-        else if (score > 0.5) level = 2;
-        else if (score > 0.3) level = 1;
-        total += level;
-        const reads = level === 0 ? 0 : level * Math.floor(rand(idx + 100) * 2 + 1);
-        html += `<div class="heatmap-cell l${level}" title="${reads} lectures"></div>`;
+        const day = days[idx];
+        if (!day) { html += '<div class="heatmap-cell l0"></div>'; continue; }
+        const lvl = levelFor(day.count);
+        const dateLabel = new Date(day.date).toLocaleDateString();
+        const title = day.count > 0
+          ? `${day.count} lecture${day.count > 1 ? 's' : ''} — ${dateLabel}`
+          : `Aucune activité — ${dateLabel}`;
+        html += `<div class="heatmap-cell l${lvl}" title="${title}"></div>`;
       }
     }
     heatmap.innerHTML = html;
-    // Total reads - derived from pattern
-    document.getElementById('heatmapTotal').textContent = 156;
+
+    // Summary numbers
+    const total = Vulgaria.Activity.getTotalReads();
+    const window84 = days.reduce((s, d) => s + d.count, 0);
+    const avg = (window84 / 84);
+    document.getElementById('heatmapTotal').textContent  = total;
+    document.getElementById('heatmapWindow').textContent = window84;
+    document.getElementById('heatmapAvg').textContent    = avg.toFixed(1);
+
     // Stagger reveal
     requestAnimationFrame(() => {
       heatmap.querySelectorAll('.heatmap-cell').forEach((cell, i) => {
@@ -1053,7 +1139,10 @@
   }
   renderTopics();
 
-  // ── TIMELINE ──
+  /* ───────────────────────────────────────────────────────────────────
+     TIMELINE — built from REAL recent events (reads, saves, comparisons)
+     Falls back to a helpful empty state when there's no activity yet.
+     ─────────────────────────────────────────────────────────────────── */
   function timeAgo(date) {
     const diff = Math.floor((Date.now() - date.getTime()) / 1000);
     if (diff < 60) return Vulgaria.t('dash.recent.ago.now');
@@ -1068,32 +1157,51 @@
 
   function renderTimeline() {
     const tl = document.getElementById('timeline');
-    const now = Date.now();
-    const events = [
-      { type: 'read', icon: 'ti-book-2', target: 'CRISPR-Cas9 édite le génome humain', when: now - 2 * 3600 * 1000 },
-      { type: 'saved', icon: 'ti-bookmark', target: 'L\'ordinateur quantique au million de qubits', when: now - 5 * 3600 * 1000 },
-      { type: 'compared', icon: 'ti-arrows-diff', target: 'CRISPR vs Bactérie électrique', when: now - 28 * 3600 * 1000 },
-      { type: 'read', icon: 'ti-book-2', target: 'Saturation océanique en carbone', when: now - 2 * 86400 * 1000 },
-      { type: 'saved', icon: 'ti-bookmark', target: 'Fusion nucléaire à ITER', when: now - 3 * 86400 * 1000 },
-    ];
+    const events = Vulgaria.Activity.getRecentEvents(5);
+
+    if (!events.length) {
+      tl.innerHTML = `
+        <div class="timeline-item">
+          <div class="timeline-dot read"><i class="ti ti-sparkles"></i></div>
+          <div class="timeline-content">
+            <div class="timeline-action" style="color:var(--text-muted)">
+              Aucune activité pour l'instant. Lisez votre premier article pour démarrer votre série !
+            </div>
+            <div class="timeline-time">
+              <a href="../articles/articles.html" style="color:var(--teal-700);text-decoration:none;font-weight:500">
+                Découvrir les articles →
+              </a>
+            </div>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const session = Vulgaria.Auth.getSession();
+    const userName = (session && session.fullName) ? session.fullName : 'Vous';
+
     tl.innerHTML = events.map(e => `
       <div class="timeline-item">
         <div class="timeline-dot ${e.type}"><i class="ti ${e.icon}"></i></div>
         <div class="timeline-content">
           <div class="timeline-action">
-            <span data-user-name>-</span> <span style="color:var(--text-muted)">${Vulgaria.t('dash.recent.' + e.type)}</span> <strong>${e.target}</strong>
+            <span>${userName}</span> <span style="color:var(--text-muted)">${Vulgaria.t('dash.recent.' + e.type)}</span> <strong>${e.target}</strong>
           </div>
           <div class="timeline-time">${timeAgo(new Date(e.when))}</div>
         </div>
       </div>
     `).join('');
-    // Re-hydrate user name in timeline
-    const session = Vulgaria.Auth.getSession();
-    if (session) {
-      tl.querySelectorAll('[data-user-name]').forEach(el => { el.textContent = session.fullName || 'Vous'; });
-    }
   }
   renderTimeline();
+
+  // Refresh stats / timeline when the user returns to the tab (e.g. after reading)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      refreshUserStats();
+      renderHeatmap();
+      renderTimeline();
+    }
+  });
 
   // Re-render on lang change
   document.addEventListener('vulgaria:settings-changed', e => {
@@ -1101,6 +1209,7 @@
       updateHeader();
       renderTimeline();
       renderTopics();
+      renderFeaturedDaily();
     }
   });
 </script>

@@ -1190,6 +1190,217 @@ const Saved = (() => {
   return { getAll, toggle, isSaved, remove };
 })();
 
+/* ──────────────────────────────────────────────────────────────────────────
+   ACTIVITY  —  user-level reading & comparison tracking
+   Stores events in localStorage so dashboard / profile stats reflect REAL
+   user activity instead of placeholders.
+
+   Schema
+   ──────
+   vulgariaReads        : Array<{ id, title?, domain?, ts, lastOpened,
+                                  progress, completed, completedAt? }>
+   vulgariaComparisons  : Array<{ a, b, titleA?, titleB?, ts }>
+   ────────────────────────────────────────────────────────────────────────── */
+const Activity = (() => {
+  const READS_KEY = 'vulgariaReads';
+  const CMPS_KEY  = 'vulgariaComparisons';
+
+  function _reads() { return SafeStorage.get(READS_KEY, []) || []; }
+  function _comps() { return SafeStorage.get(CMPS_KEY,  []) || []; }
+  function _saveReads(a) { SafeStorage.set(READS_KEY, a); }
+  function _saveComps(a) { SafeStorage.set(CMPS_KEY,  a); }
+
+  function _dayKey(t) {
+    const d = new Date(t);
+    // Local-time day key (YYYY-MM-DD), so streak/heatmap match the user's calendar
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  // ── Recording ──
+  function startRead(articleId, meta = {}) {
+    if (!articleId) return;
+    const all = _reads();
+    const now = Date.now();
+    const idx = all.findIndex(r => r.id === articleId);
+    if (idx >= 0) {
+      all[idx].lastOpened = now;
+      // Refresh meta in case title/domain changed
+      if (meta.title) all[idx].title = meta.title;
+      if (meta.domain) all[idx].domain = meta.domain;
+    } else {
+      all.unshift({
+        id: articleId,
+        title: meta.title || null,
+        domain: meta.domain || null,
+        ts: now,
+        lastOpened: now,
+        progress: 0,
+        completed: false,
+      });
+    }
+    _saveReads(all);
+  }
+
+  function updateProgress(articleId, progress) {
+    if (!articleId) return;
+    const all = _reads();
+    const r = all.find(r => r.id === articleId);
+    const p = Math.max(0, Math.min(100, Math.round(progress)));
+    if (r) {
+      if (p > (r.progress || 0)) r.progress = p;
+      r.lastOpened = Date.now();
+      if (r.progress >= 85 && !r.completed) {
+        r.completed = true;
+        r.completedAt = Date.now();
+      }
+    } else {
+      all.unshift({
+        id: articleId, ts: Date.now(), lastOpened: Date.now(),
+        progress: p, completed: p >= 85,
+        completedAt: p >= 85 ? Date.now() : undefined,
+      });
+    }
+    _saveReads(all);
+  }
+
+  function markCompleted(articleId, meta = {}) {
+    if (!articleId) return;
+    const all = _reads();
+    const r = all.find(r => r.id === articleId);
+    if (r) {
+      r.progress = 100;
+      r.completed = true;
+      r.completedAt = r.completedAt || Date.now();
+      if (meta.title) r.title = meta.title;
+      if (meta.domain) r.domain = meta.domain;
+    } else {
+      all.unshift({
+        id: articleId,
+        title: meta.title || null,
+        domain: meta.domain || null,
+        ts: Date.now(),
+        lastOpened: Date.now(),
+        progress: 100,
+        completed: true,
+        completedAt: Date.now(),
+      });
+    }
+    _saveReads(all);
+  }
+
+  function recordComparison(aId, bId, meta = {}) {
+    if (!aId || !bId) return;
+    const all = _comps();
+    all.unshift({
+      a: aId, b: bId,
+      titleA: meta.titleA || null,
+      titleB: meta.titleB || null,
+      ts: Date.now()
+    });
+    _saveComps(all);
+  }
+
+  // ── Derived stats ──
+  function getTotalReads()       { return _reads().filter(r => r.completed).length; }
+  function getInProgressCount()  { return _reads().filter(r => !r.completed).length; }
+  function getReadsThisWeek() {
+    const cutoff = Date.now() - 7 * 86400 * 1000;
+    return _reads().filter(r => r.completed && (r.completedAt || r.ts) >= cutoff).length;
+  }
+  function getComparisonsCount() { return _comps().length; }
+
+  // Streak: consecutive days (ending today or yesterday) with ≥1 activity
+  function getStreak() {
+    const events = [
+      ..._reads().map(r => r.completedAt || r.ts),
+      ..._comps().map(c => c.ts),
+    ];
+    if (!events.length) return 0;
+    const days = new Set(events.map(_dayKey));
+    let cursor = new Date();
+    cursor.setHours(0,0,0,0);
+    // Allow yesterday-anchored streaks (user hasn't read yet today)
+    if (!days.has(_dayKey(cursor))) {
+      cursor.setDate(cursor.getDate() - 1);
+      if (!days.has(_dayKey(cursor))) return 0;
+    }
+    let streak = 0;
+    while (days.has(_dayKey(cursor))) {
+      streak++;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return streak;
+  }
+
+  // Activity counts for the last `days` days (oldest → newest)
+  function getActivityByDay(days = 84) {
+    const events = [
+      ..._reads().map(r => r.completedAt || r.ts),
+      ..._comps().map(c => c.ts),
+    ];
+    const byDay = {};
+    for (const t of events) {
+      const k = _dayKey(t);
+      byDay[k] = (byDay[k] || 0) + 1;
+    }
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const out = [];
+    for (let i = days - 1; i >= 0; i--) {
+      const d = new Date(today);
+      d.setDate(d.getDate() - i);
+      const k = _dayKey(d);
+      out.push({ date: k, count: byDay[k] || 0 });
+    }
+    return out;
+  }
+
+  // Average daily reads over the last N days (only days with activity? no — average over the window)
+  function getDailyAverage(days = 30) {
+    const window = getActivityByDay(days);
+    const total = window.reduce((s, d) => s + d.count, 0);
+    return total / days;
+  }
+
+  // Recent timeline events, mixing reads / saves / comparisons
+  function getRecentEvents(limit = 5) {
+    const reads = _reads().map(r => ({
+      type: 'read',
+      icon: 'ti-book-2',
+      target: r.title || ('Article ' + r.id),
+      when: r.completedAt || r.lastOpened || r.ts,
+    }));
+    const saves = (Saved.getAll() || []).map(s => ({
+      type: 'saved',
+      icon: 'ti-bookmark',
+      target: s.title || ('Article ' + s.id),
+      when: s.savedAt ? new Date(s.savedAt).getTime() : Date.now(),
+    }));
+    const cmps = _comps().map(c => ({
+      type: 'compared',
+      icon: 'ti-arrows-diff',
+      target: (c.titleA || c.a) + ' vs ' + (c.titleB || c.b),
+      when: c.ts,
+    }));
+    return [...reads, ...saves, ...cmps]
+      .filter(e => e.when)
+      .sort((a, b) => b.when - a.when)
+      .slice(0, limit);
+  }
+
+  function reset() { _saveReads([]); _saveComps([]); }
+
+  return {
+    startRead, updateProgress, markCompleted, recordComparison,
+    getTotalReads, getInProgressCount, getReadsThisWeek, getComparisonsCount,
+    getStreak, getActivityByDay, getDailyAverage, getRecentEvents,
+    reset,
+  };
+})();
+
 /* MOBILE NAV */
 const MobileNav = (() => {
   function init() {
@@ -1354,4 +1565,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* EXPORTS */
-window.Vulgaria = { Auth, Settings, Toast, Saved, MobileNav, t, applyTranslations, requireAuth, showGuestModal, hydrateUserUI };
+window.Vulgaria = { Auth, Settings, Toast, Saved, Activity, MobileNav, t, applyTranslations, requireAuth, showGuestModal, hydrateUserUI };

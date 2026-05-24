@@ -418,6 +418,56 @@
     if (input) { input.focus(); Vulgaria.Toast.info('Tapez votre réponse ci-dessous'); }
   };
   renderComments();
+
+  // ── ACTIVITY TRACKING ──────────────────────────────────────────────
+  // Record the read as "in progress" right away with the article meta.
+  // Then track scroll progress on the article body; when the user scrolls
+  // past ~85 % OR stays on the page for 25 s we mark it as completed.
+  (function trackReading(){
+    const _ART = ARTICLES_LOOKUP[articleId] || ARTICLES_LOOKUP.a1;
+    Vulgaria.Activity.startRead(articleId, {
+      title: _ART.title,
+      domain: _ART.domain,
+    });
+
+    let lastReportedProgress = 0;
+    function reportProgress(p) {
+      // Only push significant progress updates to localStorage
+      if (p - lastReportedProgress >= 10 || p >= 85) {
+        Vulgaria.Activity.updateProgress(articleId, p);
+        lastReportedProgress = p;
+      }
+    }
+
+    function computeScrollProgress() {
+      const doc = document.documentElement;
+      const max = (doc.scrollHeight - window.innerHeight);
+      if (max <= 0) return 100;
+      const p = (window.scrollY / max) * 100;
+      return Math.max(0, Math.min(100, p));
+    }
+
+    let raf = null;
+    window.addEventListener('scroll', () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        reportProgress(computeScrollProgress());
+      });
+    }, { passive: true });
+
+    // Fallback: after 25 s on the page, mark as completed even without scrolling
+    setTimeout(() => {
+      Vulgaria.Activity.markCompleted(articleId, {
+        title: _ART.title, domain: _ART.domain,
+      });
+    }, 25000);
+
+    // Save final progress when leaving
+    window.addEventListener('beforeunload', () => {
+      Vulgaria.Activity.updateProgress(articleId, computeScrollProgress());
+    });
+  })();
 </script>
 </body>
 </html>
