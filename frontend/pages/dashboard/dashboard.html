@@ -989,15 +989,17 @@
   function renderContinue() {
     const wrap = document.getElementById('continueScroll');
     if (!wrap) return;
-    const inProgress = Vulgaria.Activity.getInProgressItems(8);
+    // Pull ALL recent reads (in-progress + completed). Completed surface at 100 %,
+    // in-progress reads keep their real scroll %.
+    const reads = Vulgaria.Activity.getRecentReads(8);
 
-    if (!inProgress.length) {
+    if (!reads.length) {
       wrap.innerHTML = `
         <div style="display:flex;align-items:center;gap:14px;padding:20px;border:1px dashed var(--border);border-radius:12px;color:var(--text-muted);font-size:13px;flex:1">
-          <i class="ti ti-bookmark" style="font-size:22px;color:var(--text-muted)"></i>
+          <i class="ti ti-book-2" style="font-size:22px;color:var(--text-muted)"></i>
           <div style="flex:1">
-            <div style="font-weight:500;color:var(--text-secondary);margin-bottom:2px">Aucune lecture en cours</div>
-            <div>Ouvrez un article et vous le retrouverez ici avec votre progression.</div>
+            <div style="font-weight:500;color:var(--text-secondary);margin-bottom:2px">Aucune lecture pour l'instant</div>
+            <div>Ouvrez votre premier article et il apparaîtra ici avec votre progression.</div>
           </div>
           <a href="../articles/articles.html" class="section-link" style="white-space:nowrap">
             Découvrir<i class="ti ti-arrow-right"></i>
@@ -1006,7 +1008,7 @@
       return;
     }
 
-    wrap.innerHTML = inProgress.map(r => {
+    wrap.innerHTML = reads.map(r => {
       // Prefer freshly-stored metadata, fall back to catalog, then to safe defaults
       const meta = ARTICLE_CATALOG[r.id] || {};
       const domain = r.domain || meta.domain || 'bio';
@@ -1014,10 +1016,20 @@
       const title  = r.title  || meta.title || ('Article ' + r.id);
       const time   = meta.time || 5;
       const i18n   = meta.i18n || ('domain.' + domain);
-      const progress = Math.max(1, Math.min(99, Math.round(r.progress || 0)));
+
+      // Real progress display:
+      //   - completed → 100 %
+      //   - in-progress → exact scroll %, with a 1 % floor so the bar stays visible
+      const rawProgress = Math.round(r.progress || 0);
+      const progress = r.completed ? 100 : Math.max(1, Math.min(99, rawProgress));
+      const doneBadge = r.completed
+        ? `<div title="Lecture terminée" style="position:absolute;top:8px;right:8px;background:var(--teal-700);color:white;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,0.15);z-index:2"><i class="ti ti-check"></i></div>`
+        : '';
+
       return `
         <a class="continue-card" href="../explain/explain.html?id=${r.id}">
-          <div class="continue-cover ${domain}">
+          <div class="continue-cover ${domain}" style="position:relative">
+            ${doneBadge}
             <div class="continue-cover-icon"><i class="ti ${icon}"></i></div>
             <div class="continue-progress-num">${progress}%</div>
             <div class="continue-progress-overlay">
@@ -1033,12 +1045,13 @@
     }).join('');
     Vulgaria.applyTranslations(wrap);
 
-    // Animate progress fills
-    setTimeout(() => {
+    // Animate progress fills (start from 0 so the user sees the bar fill in)
+    requestAnimationFrame(() => {
       wrap.querySelectorAll('.continue-progress-fill[data-w]').forEach(b => {
-        b.style.width = b.dataset.w + '%';
+        b.style.width = '0%';
+        requestAnimationFrame(() => { b.style.width = b.dataset.w + '%'; });
       });
-    }, 200);
+    });
   }
   renderContinue();
 

@@ -1334,6 +1334,14 @@ const Activity = (() => {
       .sort((a, b) => (b.lastOpened || b.ts) - (a.lastOpened || a.ts))
       .slice(0, limit);
   }
+  // All recent reads (completed + in-progress) for the "Reprendre la lecture" carousel.
+  // Completed reads surface at 100 %, in-progress reads show their real scroll %.
+  function getRecentReads(limit = 8) {
+    return _reads()
+      .filter(r => r.completed || (r.progress || 0) > 0 || r.lastOpened)
+      .sort((a, b) => (b.lastOpened || b.ts) - (a.lastOpened || a.ts))
+      .slice(0, limit);
+  }
   function getReadsThisWeek() {
     const cutoff = Date.now() - 7 * 86400 * 1000;
     return _reads().filter(r => r.completed && (r.completedAt || r.ts) >= cutoff).length;
@@ -1423,7 +1431,7 @@ const Activity = (() => {
 
   return {
     startRead, updateProgress, markCompleted, recordComparison,
-    getTotalReads, getInProgressCount, getInProgressItems,
+    getTotalReads, getInProgressCount, getInProgressItems, getRecentReads,
     getReadsThisWeek, getComparisonsCount,
     getStreak, getActivityByDay, getDailyAverage, getRecentEvents,
     reset,

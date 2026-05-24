@@ -420,9 +420,10 @@
   renderComments();
 
   // ── ACTIVITY TRACKING ──────────────────────────────────────────────
-  // Record the read as "in progress" right away with the article meta.
-  // Then track scroll progress on the article body; when the user scrolls
-  // past ~85 % OR stays on the page for 25 s we mark it as completed.
+  // Records progress from real scroll behaviour so the dashboard reflects
+  // what the user actually read (10 %, 25 %, 60 %, …). We do NOT blindly
+  // mark articles as completed after a fixed delay — the user must either
+  // scroll past ~85 % OR spend enough time AND have shown interaction.
   (function trackReading(){
     const _ART = ARTICLES_LOOKUP[articleId] || ARTICLES_LOOKUP.a1;
     Vulgaria.Activity.startRead(articleId, {
@@ -430,25 +431,30 @@
       domain: _ART.domain,
     });
 
-    let lastReportedProgress = 0;
+    let maxProgress = 0;
+    let hasInteracted = false;
+
     function reportProgress(p) {
-      // Only push significant progress updates to localStorage
-      if (p - lastReportedProgress >= 10 || p >= 85) {
+      // Always remember the highest scroll % reached so far
+      if (p > maxProgress) {
+        maxProgress = p;
         Vulgaria.Activity.updateProgress(articleId, p);
-        lastReportedProgress = p;
       }
     }
 
     function computeScrollProgress() {
       const doc = document.documentElement;
       const max = (doc.scrollHeight - window.innerHeight);
-      if (max <= 0) return 100;
+      // Article fully fits on screen → no scroll possible. Return 0 so we
+      // rely on the time + interaction heuristic to mark it completed.
+      if (max <= 0) return 0;
       const p = (window.scrollY / max) * 100;
       return Math.max(0, Math.min(100, p));
     }
 
     let raf = null;
     window.addEventListener('scroll', () => {
+      hasInteracted = true;
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = null;
@@ -456,16 +462,30 @@
       });
     }, { passive: true });
 
-    // Fallback: after 25 s on the page, mark as completed even without scrolling
-    setTimeout(() => {
-      Vulgaria.Activity.markCompleted(articleId, {
-        title: _ART.title, domain: _ART.domain,
-      });
-    }, 25000);
+    // Any click / keypress / pointer move on the article counts as interaction
+    ['click','keydown','pointermove'].forEach(evt => {
+      window.addEventListener(evt, () => { hasInteracted = true; }, { passive: true, once: true });
+    });
 
-    // Save final progress when leaving
+    // Smart fallback: after 90 s, if the user has shown ANY interaction,
+    // bump progress to at least 60 % (short articles often don't need
+    // scrolling). Only mark completed when they actually crossed ~80 %.
+    setTimeout(() => {
+      if (!hasInteracted) return;
+      const current = computeScrollProgress();
+      const final   = Math.max(current, maxProgress, 60);
+      Vulgaria.Activity.updateProgress(articleId, final);
+      if (final >= 80) {
+        Vulgaria.Activity.markCompleted(articleId, {
+          title: _ART.title, domain: _ART.domain,
+        });
+      }
+    }, 90000);
+
+    // Save final progress when leaving — uses max seen so brief scroll-backs don't lose state
     window.addEventListener('beforeunload', () => {
-      Vulgaria.Activity.updateProgress(articleId, computeScrollProgress());
+      const finalP = Math.max(computeScrollProgress(), maxProgress);
+      Vulgaria.Activity.updateProgress(articleId, finalP);
     });
   })();
 </script>
