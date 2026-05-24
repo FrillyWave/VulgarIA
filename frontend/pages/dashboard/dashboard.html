@@ -631,8 +631,8 @@
       </div>
     </section>
 
-    <!-- ── CONTINUE READING (horizontal scroll) ── -->
-    <section class="continue">
+    <!-- ── CONTINUE READING (driven by real reading progress) ── -->
+    <section class="continue" id="continueSection">
       <div class="section-head">
         <div>
           <h2 data-i18n="dash.continue.title">Reprendre la lecture</h2>
@@ -643,77 +643,8 @@
           <i class="ti ti-arrow-right"></i>
         </a>
       </div>
-      <div class="continue-scroll">
-        <a class="continue-card" href="../explain/explain.html?id=a1">
-          <div class="continue-cover bio">
-            <div class="continue-cover-icon"><i class="ti ti-dna"></i></div>
-            <div class="continue-progress-num">65%</div>
-            <div class="continue-progress-overlay">
-              <div class="continue-progress-bar"><div class="continue-progress-fill" data-w="65"></div></div>
-            </div>
-          </div>
-          <div class="continue-info">
-            <div class="continue-domain" data-i18n="domain.bio">Biologie</div>
-            <div class="continue-title">CRISPR-Cas9 édite le génome humain avec précision</div>
-            <div class="continue-meta"><i class="ti ti-clock"></i>5 <span data-i18n="common.minutes">min</span></div>
-          </div>
-        </a>
-        <a class="continue-card" href="../explain/explain.html?id=a2">
-          <div class="continue-cover phy">
-            <div class="continue-cover-icon"><i class="ti ti-atom"></i></div>
-            <div class="continue-progress-num">30%</div>
-            <div class="continue-progress-overlay">
-              <div class="continue-progress-bar"><div class="continue-progress-fill" data-w="30"></div></div>
-            </div>
-          </div>
-          <div class="continue-info">
-            <div class="continue-domain" data-i18n="domain.phy">Physique</div>
-            <div class="continue-title">L'ordinateur quantique au million de qubits</div>
-            <div class="continue-meta"><i class="ti ti-clock"></i>8 <span data-i18n="common.minutes">min</span></div>
-          </div>
-        </a>
-        <a class="continue-card" href="../explain/explain.html?id=a3">
-          <div class="continue-cover cli">
-            <div class="continue-cover-icon"><i class="ti ti-world"></i></div>
-            <div class="continue-progress-num">82%</div>
-            <div class="continue-progress-overlay">
-              <div class="continue-progress-bar"><div class="continue-progress-fill" data-w="82"></div></div>
-            </div>
-          </div>
-          <div class="continue-info">
-            <div class="continue-domain" data-i18n="domain.cli">Climat</div>
-            <div class="continue-title">Saturation océanique en carbone</div>
-            <div class="continue-meta"><i class="ti ti-clock"></i>6 <span data-i18n="common.minutes">min</span></div>
-          </div>
-        </a>
-        <a class="continue-card" href="../explain/explain.html?id=a5">
-          <div class="continue-cover ia">
-            <div class="continue-cover-icon"><i class="ti ti-robot"></i></div>
-            <div class="continue-progress-num">15%</div>
-            <div class="continue-progress-overlay">
-              <div class="continue-progress-bar"><div class="continue-progress-fill" data-w="15"></div></div>
-            </div>
-          </div>
-          <div class="continue-info">
-            <div class="continue-domain" data-i18n="domain.ia">IA & Tech</div>
-            <div class="continue-title">LLM multimodaux : compréhension contextuelle</div>
-            <div class="continue-meta"><i class="ti ti-clock"></i>10 <span data-i18n="common.minutes">min</span></div>
-          </div>
-        </a>
-        <a class="continue-card" href="../explain/explain.html?id=a4">
-          <div class="continue-cover neu">
-            <div class="continue-cover-icon"><i class="ti ti-brain"></i></div>
-            <div class="continue-progress-num">48%</div>
-            <div class="continue-progress-overlay">
-              <div class="continue-progress-bar"><div class="continue-progress-fill" data-w="48"></div></div>
-            </div>
-          </div>
-          <div class="continue-info">
-            <div class="continue-domain" data-i18n="domain.neu">Neurosciences</div>
-            <div class="continue-title">Neurones artificiels en silicium</div>
-            <div class="continue-meta"><i class="ti ti-clock"></i>7 <span data-i18n="common.minutes">min</span></div>
-          </div>
-        </a>
+      <div class="continue-scroll" id="continueScroll">
+        <!-- Filled in by renderContinue() from real Activity data -->
       </div>
     </section>
 
@@ -1038,12 +969,81 @@
   }
   refreshUserStats();
 
-  // ── Animate progress bars ──
-  setTimeout(() => {
-    document.querySelectorAll('.continue-progress-fill[data-w]').forEach(b => {
-      b.style.width = b.dataset.w + '%';
-    });
-  }, 400);
+  /* ───────────────────────────────────────────────────────────────────
+     CONTINUE READING — built from real in-progress reads.
+     Article catalog provides display metadata (icon, time, domain label)
+     that the Activity store doesn't keep. Falls back gracefully for
+     unknown article IDs.
+     ─────────────────────────────────────────────────────────────────── */
+  const ARTICLE_CATALOG = {
+    a1: { domain: 'bio', icon: 'ti-dna',    title: "CRISPR-Cas9 édite le génome humain avec précision", time: 5,  i18n: 'domain.bio' },
+    a2: { domain: 'phy', icon: 'ti-atom',   title: "L'ordinateur quantique au million de qubits",       time: 8,  i18n: 'domain.phy' },
+    a3: { domain: 'cli', icon: 'ti-world',  title: "Saturation océanique en carbone",                   time: 6,  i18n: 'domain.cli' },
+    a4: { domain: 'neu', icon: 'ti-brain',  title: "Neurones artificiels en silicium",                  time: 7,  i18n: 'domain.neu' },
+    a5: { domain: 'ia',  icon: 'ti-robot',  title: "LLM multimodaux : compréhension contextuelle",      time: 10, i18n: 'domain.ia'  },
+    a6: { domain: 'bio', icon: 'ti-microscope', title: "Bactérie productrice d'électricité dans les sédiments", time: 6, i18n: 'domain.bio' },
+    a7: { domain: 'phy', icon: 'ti-flame',  title: "Fusion nucléaire : ITER franchit un nouveau palier", time: 7, i18n: 'domain.phy' },
+    a8: { domain: 'neu', icon: 'ti-activity', title: "Microplastiques détectés dans le tissu cérébral humain", time: 5, i18n: 'domain.neu' },
+  };
+
+  function renderContinue() {
+    const wrap = document.getElementById('continueScroll');
+    if (!wrap) return;
+    const inProgress = Vulgaria.Activity.getInProgressItems(8);
+
+    if (!inProgress.length) {
+      wrap.innerHTML = `
+        <div style="display:flex;align-items:center;gap:14px;padding:20px;border:1px dashed var(--border);border-radius:12px;color:var(--text-muted);font-size:13px;flex:1">
+          <i class="ti ti-bookmark" style="font-size:22px;color:var(--text-muted)"></i>
+          <div style="flex:1">
+            <div style="font-weight:500;color:var(--text-secondary);margin-bottom:2px">Aucune lecture en cours</div>
+            <div>Ouvrez un article et vous le retrouverez ici avec votre progression.</div>
+          </div>
+          <a href="../articles/articles.html" class="section-link" style="white-space:nowrap">
+            Découvrir<i class="ti ti-arrow-right"></i>
+          </a>
+        </div>`;
+      return;
+    }
+
+    wrap.innerHTML = inProgress.map(r => {
+      // Prefer freshly-stored metadata, fall back to catalog, then to safe defaults
+      const meta = ARTICLE_CATALOG[r.id] || {};
+      const domain = r.domain || meta.domain || 'bio';
+      const icon   = meta.icon || 'ti-article';
+      const title  = r.title  || meta.title || ('Article ' + r.id);
+      const time   = meta.time || 5;
+      const i18n   = meta.i18n || ('domain.' + domain);
+      const progress = Math.max(1, Math.min(99, Math.round(r.progress || 0)));
+      return `
+        <a class="continue-card" href="../explain/explain.html?id=${r.id}">
+          <div class="continue-cover ${domain}">
+            <div class="continue-cover-icon"><i class="ti ${icon}"></i></div>
+            <div class="continue-progress-num">${progress}%</div>
+            <div class="continue-progress-overlay">
+              <div class="continue-progress-bar"><div class="continue-progress-fill" data-w="${progress}"></div></div>
+            </div>
+          </div>
+          <div class="continue-info">
+            <div class="continue-domain" data-i18n="${i18n}">${Vulgaria.t(i18n)}</div>
+            <div class="continue-title">${title}</div>
+            <div class="continue-meta"><i class="ti ti-clock"></i>${time} <span data-i18n="common.minutes">min</span></div>
+          </div>
+        </a>`;
+    }).join('');
+    Vulgaria.applyTranslations(wrap);
+
+    // Animate progress fills
+    setTimeout(() => {
+      wrap.querySelectorAll('.continue-progress-fill[data-w]').forEach(b => {
+        b.style.width = b.dataset.w + '%';
+      });
+    }, 200);
+  }
+  renderContinue();
+
+  // ── Animate progress bars on initial paint (continue-cards are dynamic now) ──
+  // (Now handled inside renderContinue when items exist.)
 
   /* ───────────────────────────────────────────────────────────────────
      HEATMAP — driven by real activity (last 84 days = 12 weeks × 7 days)
@@ -1198,6 +1198,7 @@
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
       refreshUserStats();
+      renderContinue();
       renderHeatmap();
       renderTimeline();
     }
@@ -1207,6 +1208,7 @@
   document.addEventListener('vulgaria:settings-changed', e => {
     if (e.detail.patch.lang) {
       updateHeader();
+      renderContinue();
       renderTimeline();
       renderTopics();
       renderFeaturedDaily();

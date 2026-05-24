@@ -1035,12 +1035,18 @@
   /* ─────── ACTIONS ─────── */
   window.saveComparison = function() {
     if (Vulgaria.Auth.isGuest()) { Vulgaria.showGuestModal(); return; }
-    const key = 'vulgariaComparisons';
-    let all = [];
-    try { all = JSON.parse(localStorage.getItem(key)) || []; } catch {}
-    all.unshift({ aId: selected[1].id, bId: selected[2].id, savedAt: new Date().toISOString() });
-    try { localStorage.setItem(key, JSON.stringify(all.slice(0, 20))); } catch {}
-    Vulgaria.Toast.success('Comparaison sauvegardée');
+    if (!selected[1] || !selected[2]) return;
+    // Compute the same similarity score so it appears in the favorites card
+    let score = null;
+    try { score = analyze(selected[1], selected[2]).score; } catch {}
+    Vulgaria.Saved.saveComparison({
+      a: selected[1].id, b: selected[2].id,
+      titleA: selected[1].title, titleB: selected[2].title,
+      domainA: selected[1].domain, domainB: selected[2].domain,
+      iconA: selected[1].icon, iconB: selected[2].icon,
+      score: score,
+    });
+    Vulgaria.Toast.success('Comparaison ajoutée aux favoris');
   };
 
   window.copyComparison = function() {

@@ -102,10 +102,40 @@
         </div>`;
       return;
     }
+    const DOMAIN_NAMES = { bio:'Biologie', phy:'Physique', cli:'Climat', neu:'Neurosciences', ia:'IA & Tech' };
     container.innerHTML = `<div class="saved-grid">${all.map((a, i) => {
-      const dom = a.domain || 'bio';
-      const domName = { bio:'Biologie', phy:'Physique', cli:'Climat', neu:'Neurosciences', ia:'IA & Tech' }[dom] || dom;
       const date = a.savedAt ? new Date(a.savedAt).toLocaleDateString('fr-FR') : '-';
+
+      // ── Comparison card ──
+      if (a.type === 'comparison') {
+        const domA = a.domainA || 'bio';
+        const domB = a.domainB || 'phy';
+        const scoreLine = (typeof a.score === 'number')
+          ? `<div style="font-size:11px;color:var(--text-muted);margin-bottom:8px"><i class="ti ti-target" style="margin-right:3px"></i>Similarité : <strong style="color:var(--teal-700)">${a.score} / 100</strong></div>`
+          : '';
+        return `
+          <div class="saved-card" style="animation-delay:${i*0.04}s">
+            <div class="saved-card-head">
+              <div style="display:flex;align-items:center;gap:6px">
+                <div class="saved-card-thumb ${domA}" style="width:34px;height:34px;font-size:14px"><i class="ti ${a.iconA || 'ti-article'}"></i></div>
+                <i class="ti ti-arrows-diff" style="font-size:14px;color:var(--text-muted)"></i>
+                <div class="saved-card-thumb ${domB}" style="width:34px;height:34px;font-size:14px"><i class="ti ${a.iconB || 'ti-article'}"></i></div>
+              </div>
+              <button class="saved-remove" onclick="removeSaved('${a.id}')" title="Retirer"><i class="ti ti-x"></i></button>
+            </div>
+            <a href="../compare/compare.html?a=${a.a}&b=${a.b}" class="saved-card-title">${a.titleA || a.a}<span style="display:block;font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin:4px 0">vs</span>${a.titleB || a.b}</a>
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:6px">Comparaison</div>
+            ${scoreLine}
+            <div class="saved-card-meta">
+              <div><i class="ti ti-arrows-diff" style="margin-right:3px"></i>${DOMAIN_NAMES[domA]||domA} × ${DOMAIN_NAMES[domB]||domB}</div>
+              <div><i class="ti ti-calendar" style="margin-right:3px"></i>${date}</div>
+            </div>
+          </div>`;
+      }
+
+      // ── Article card ──
+      const dom = a.domain || 'bio';
+      const domName = DOMAIN_NAMES[dom] || dom;
       return `
         <div class="saved-card" style="animation-delay:${i*0.04}s">
           <div class="saved-card-head">

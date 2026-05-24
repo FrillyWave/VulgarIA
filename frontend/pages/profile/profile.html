@@ -259,7 +259,7 @@
     reader.readAsDataURL(file);
   });
 
-  // Save profile
+  // Save profile (manual button — kept for explicit feedback)
   document.getElementById('profileForm').addEventListener('submit', e => {
     e.preventDefault();
     if (isGuest) return;
@@ -273,6 +273,80 @@
     Vulgaria.Toast.success('Profil mis à jour avec succès');
     Vulgaria.hydrateUserUI(Vulgaria.Auth.getSession());
   });
+
+  /* ── AUTO-SAVE on field changes ─────────────────────────────────────
+     Persist personal info every time a field loses focus, so info is
+     never lost when navigating away, refreshing, or logging out/in.
+     A subtle inline indicator confirms the save without being noisy.
+     ─────────────────────────────────────────────────────────────── */
+  if (!isGuest) {
+    const FIELDS = [
+      { id: 'pfFirstName', key: 'firstName' },
+      { id: 'pfLastName',  key: 'lastName'  },
+      { id: 'pfPhone',     key: 'phone'     },
+      { id: 'pfBio',       key: 'bio'       },
+    ];
+
+    // Inline "saved" indicator under the form
+    let indicator = document.getElementById('pfSavedIndicator');
+    if (!indicator) {
+      indicator = document.createElement('div');
+      indicator.id = 'pfSavedIndicator';
+      indicator.style.cssText = 'font-size:11px;color:var(--text-muted);text-align:right;margin-top:-4px;opacity:0;transition:opacity 0.25s;height:14px;';
+      indicator.innerHTML = '<i class="ti ti-check" style="margin-right:3px;color:var(--teal-700)"></i>Modifications enregistrées';
+      const form = document.getElementById('profileForm');
+      const actions = form.querySelector('div[style*="justify-content:flex-end"]');
+      if (actions) form.insertBefore(indicator, actions);
+      else form.appendChild(indicator);
+    }
+
+    let lastSnapshot = {};
+    FIELDS.forEach(f => { lastSnapshot[f.key] = (document.getElementById(f.id) || {}).value || ''; });
+
+    let saveTimer = null;
+    function autoSave(patch) {
+      Vulgaria.Auth.updateUserData(patch);
+      Vulgaria.hydrateUserUI(Vulgaria.Auth.getSession());
+      indicator.style.opacity = '1';
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { indicator.style.opacity = '0'; }, 1800);
+    }
+
+    FIELDS.forEach(f => {
+      const el = document.getElementById(f.id);
+      if (!el) return;
+      // Save on blur (when leaving the field) and on Enter
+      el.addEventListener('blur', () => {
+        const v = el.value.trim();
+        if (v !== (lastSnapshot[f.key] || '').trim()) {
+          lastSnapshot[f.key] = v;
+          autoSave({ [f.key]: v });
+        }
+      });
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && f.id !== 'pfBio') {
+          e.preventDefault();
+          el.blur();
+        }
+      });
+    });
+
+    // Safety net: also save just before unloading the page
+    window.addEventListener('beforeunload', () => {
+      const patch = {};
+      let changed = false;
+      FIELDS.forEach(f => {
+        const el = document.getElementById(f.id);
+        if (!el) return;
+        const v = el.value.trim();
+        if (v !== (lastSnapshot[f.key] || '').trim()) {
+          patch[f.key] = v;
+          changed = true;
+        }
+      });
+      if (changed) Vulgaria.Auth.updateUserData(patch);
+    });
+  }
 
   // Interests
   const INTERESTS = ['Biologie', 'Physique', 'Climat', 'IA & Tech', 'Neurosciences', 'Astronomie', 'Médecine', 'Chimie', 'Mathématiques', 'Écologie', 'Génétique', 'Archéologie'];

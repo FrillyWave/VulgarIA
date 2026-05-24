@@ -770,7 +770,7 @@
   // ── Clear all ──
   document.getElementById('clearAllBtn').addEventListener('click', () => {
     if (confirm('⚠️ Effacer TOUTES vos données ? (compte, paramètres, favoris, publications) Cette action est IRRÉVERSIBLE.')) {
-      ['vulgariaUser','vulgariaUsers','vulgariaSettings','vulgariaSaved','vulgariaPosts','vulgariaInterests','vulgariaComparisons','vulgariaReads'].forEach(k => {
+      ['vulgariaUser','vulgariaUsers','vulgariaSettings','vulgariaSaved','vulgariaPosts','vulgariaInterests','vulgariaComparisons','vulgariaReads','vulgariaCompareHistory'].forEach(k => {
         try { localStorage.removeItem(k); } catch {}
       });
       Object.keys(localStorage).filter(k => k.startsWith('vulgariaComments_')).forEach(k => localStorage.removeItem(k));

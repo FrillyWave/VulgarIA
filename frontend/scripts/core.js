@@ -1187,7 +1187,28 @@ const Saved = (() => {
     SafeStorage.set(KEY, all);
   }
 
-  return { getAll, toggle, isSaved, remove };
+  // Persist a comparison into the favorites store (so it appears alongside articles in "Mes sauvegardes")
+  function saveComparison(comp) {
+    if (Auth.isGuest()) { showGuestModal(); return false; }
+    const all = getAll();
+    const id = 'cmp_' + comp.a + '_' + comp.b;
+    // De-dupe by pair: replace any existing same-pair save
+    const filtered = all.filter(x => x.id !== id);
+    filtered.unshift({
+      id,
+      type: 'comparison',
+      a: comp.a, b: comp.b,
+      titleA: comp.titleA || '', titleB: comp.titleB || '',
+      domainA: comp.domainA || null, domainB: comp.domainB || null,
+      iconA: comp.iconA || null, iconB: comp.iconB || null,
+      score: typeof comp.score === 'number' ? comp.score : null,
+      savedAt: new Date().toISOString(),
+    });
+    SafeStorage.set(KEY, filtered);
+    return true;
+  }
+
+  return { getAll, toggle, isSaved, remove, saveComparison };
 })();
 
 /* ──────────────────────────────────────────────────────────────────────────
@@ -1203,7 +1224,7 @@ const Saved = (() => {
    ────────────────────────────────────────────────────────────────────────── */
 const Activity = (() => {
   const READS_KEY = 'vulgariaReads';
-  const CMPS_KEY  = 'vulgariaComparisons';
+  const CMPS_KEY  = 'vulgariaCompareHistory'; // history of comparisons MADE (distinct from saved/favorited comparisons in vulgariaSaved)
 
   function _reads() { return SafeStorage.get(READS_KEY, []) || []; }
   function _comps() { return SafeStorage.get(CMPS_KEY,  []) || []; }
@@ -1305,7 +1326,14 @@ const Activity = (() => {
 
   // ── Derived stats ──
   function getTotalReads()       { return _reads().filter(r => r.completed).length; }
-  function getInProgressCount()  { return _reads().filter(r => !r.completed).length; }
+  function getInProgressCount()  { return _reads().filter(r => !r.completed && (r.progress || 0) > 0).length; }
+  // Full records of articles started but not yet completed, sorted by most-recently-opened
+  function getInProgressItems(limit = 8) {
+    return _reads()
+      .filter(r => !r.completed && (r.progress || 0) > 0)
+      .sort((a, b) => (b.lastOpened || b.ts) - (a.lastOpened || a.ts))
+      .slice(0, limit);
+  }
   function getReadsThisWeek() {
     const cutoff = Date.now() - 7 * 86400 * 1000;
     return _reads().filter(r => r.completed && (r.completedAt || r.ts) >= cutoff).length;
@@ -1395,7 +1423,8 @@ const Activity = (() => {
 
   return {
     startRead, updateProgress, markCompleted, recordComparison,
-    getTotalReads, getInProgressCount, getReadsThisWeek, getComparisonsCount,
+    getTotalReads, getInProgressCount, getInProgressItems,
+    getReadsThisWeek, getComparisonsCount,
     getStreak, getActivityByDay, getDailyAverage, getRecentEvents,
     reset,
   };
