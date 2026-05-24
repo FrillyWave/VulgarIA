@@ -10,6 +10,9 @@ TEXT_DIR = "data/texts"
 os.makedirs(TEXT_DIR, exist_ok=True)
 
 
+# -----------------------
+# PDF → TEXT
+# -----------------------
 def extract_text(pdf_path):
     doc = fitz.open(pdf_path)
     text = ""
@@ -21,55 +24,101 @@ def extract_text(pdf_path):
 
 
 def clean_text(text):
-    text = text.replace("\n", "\n") 
     text = text.replace("\r", "\n")
-
     text = " ".join(text.split())
-
     text = text.replace(". ", ".\n")
-
     return text
 
 
-def update_article(path, article):
-    with open(path, "w") as f:
+# -----------------------
+# SAFE CLAIM SYSTEM
+# -----------------------
+def claim_job(path):
+    try:
+        if os.path.getsize(path) == 0:
+            return None
+
+        with open(path, "r", encoding="utf-8") as f:
+            article = json.load(f)
+
+    except Exception as e:
+        print(f"⚠️ Corrupt JSON skipped: {path} ({e})")
+        return None
+
+    if article.get("text_extracted") != False:
+        return None
+
+    article["text_extracted"] = "in_progress"
+
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(article, f, indent=2)
 
+    return article
 
-def run():
+
+# -----------------------
+# PROCESS
+# -----------------------
+def process(article, path):
+    pdf_path = f"{PDF_DIR}/{article['id']}.pdf"
+    text_path = f"{TEXT_DIR}/{article['id']}.txt"
+
+    # PDF pas prêt → on ignore silencieusement
+    if not os.path.exists(pdf_path):
+        return False
+
+    try:
+        print(f"🧠 Extracting {article['id']}")
+
+        raw = extract_text(pdf_path)
+        cleaned = clean_text(raw)
+
+        with open(text_path, "w", encoding="utf-8") as f:
+            f.write(cleaned)
+
+        article["text_extracted"] = True
+
+        print(f"✅ Done {article['id']}")
+
+    except Exception as e:
+        print(f"❌ Error {article['id']}: {e}")
+        article["text_extracted"] = False
+
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(article, f, indent=2)
+
+    return True
+
+
+# -----------------------
+# WORKER LOOP
+# -----------------------
+def run_worker():
+    print("🚀 Text worker started")
+
     while True:
         files = os.listdir(ARTICLES_DIR)
+        found = False
 
         for file in files:
-            path = f"{ARTICLES_DIR}/{file}"
+            path = os.path.join(ARTICLES_DIR, file)
 
-            with open(path, "r") as f:
-                article = json.load(f)
+            article = claim_job(path)
 
-            if article["pdf_downloaded"] and not article["text_extracted"]:
-                pdf_path = f"{PDF_DIR}/{article['id']}.pdf"
-                text_path = f"{TEXT_DIR}/{article['id']}.txt"
+            if not article:
+                continue
 
-                if not os.path.exists(pdf_path):
-                    continue
+            found = True
 
-                print("Extracting:", article["title"][:60])
+            process(article, path)
 
-                try:
-                    raw_text = extract_text(pdf_path)
-                    cleaned = clean_text(raw_text)
+            # IMPORTANT : un job par boucle
+            break
 
-                    with open(text_path, "w", encoding="utf-8") as f:
-                        f.write(cleaned)
-
-                    article["text_extracted"] = True
-                    update_article(path, article)
-
-                except Exception as e:
-                    print("Error:", e)
-
-        time.sleep(5)
+        if not found:
+            print("😴 No jobs available, sleeping...")
+            time.sleep(5)
 
 
 if __name__ == "__main__":
-    run()
+    run_worker()

@@ -18,11 +18,10 @@ def cosine_similarity(a, b):
 def search(query, top_k=3):
     query_embedding = get_embedding(query)
 
-    MIN_SCORE = 0.65
+    MIN_SCORE = 0.10
 
     results = []
 
-    print("Files:", os.listdir(EMBED_DIR))
 
     for file in os.listdir(EMBED_DIR):
         path = f"{EMBED_DIR}/{file}"

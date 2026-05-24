@@ -8,15 +8,28 @@ EMBED_DIR = "data/embeddings"
 os.makedirs(EMBED_DIR, exist_ok=True)
 
 def get_embedding(text):
-    response = requests.post(
-        "http://localhost:11434/api/embeddings",
-        json={
-            "model": "nomic-embed-text",
-            "prompt": text
-        }
-    )
+    try:
+        response = requests.post(
+            "http://localhost:11434/api/embeddings",
+            json={
+                "model": "nomic-embed-text",
+                "prompt": text
+            },
+            timeout=30
+        )
 
-    return response.json()["embedding"]
+        data = response.json()
+
+        # debug utile
+        if "embedding" not in data:
+            print("⚠️ Ollama response error:", data)
+            return None
+
+        return data["embedding"]
+
+    except Exception as e:
+        print("⚠️ Request failed:", e)
+        return None
 
 
 def process_file(filename):
@@ -36,6 +49,10 @@ def process_file(filename):
         print(f"Embedding chunk {chunk['chunk_id']}")
 
         embedding = get_embedding(chunk["text"])
+
+        if embedding is None:
+            print(f"❌ Skipping chunk {chunk['chunk_id']}")
+            continue
 
         embedded_chunks.append({
             "chunk_id": chunk["chunk_id"],

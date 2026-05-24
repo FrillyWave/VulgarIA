@@ -1,53 +1,80 @@
-import os
 import json
-import time
+import os
 import requests
+from concurrent.futures import ThreadPoolExecutor
 
-ARTICLES_DIR = "data/articles"
+DATA_DIR = "data/articles"
 PDF_DIR = "data/pdfs"
 
-os.makedirs(PDF_DIR, exist_ok=True)
+
+def claim_job(article_path):
+    with open(article_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    if data["pdf_downloaded"] != False:
+        return None
+
+    print(f"🔒 Claim: {data['id']}")
+
+    data["pdf_downloaded"] = "in_progress"
+
+    with open(article_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
+    return data
 
 
-def download_pdf(article):
-    pdf_url = article["pdf_url"]
+def download_pdf(article_path, article):
+    url = article["pdf_url"]
     pdf_path = f"{PDF_DIR}/{article['id']}.pdf"
 
+    print(f"⬇️ Start download: {article['id']}")
+
     try:
-        r = requests.get(pdf_url)
-        with open(pdf_path, "wb") as f:
-            f.write(r.content)
+        r = requests.get(url, timeout=20)
 
-        return True
-    except:
-        return False
+        if r.status_code != 200:
+            print(f"❌ Failed HTTP {r.status_code} -> {article['id']}")
+            article["pdf_downloaded"] = False
+        else:
+            with open(pdf_path, "wb") as f:
+                f.write(r.content)
 
+            article["pdf_downloaded"] = True
+            article["pdf_path"] = pdf_path
 
-def update_article(path, article):
-    with open(path, "w") as f:
+            print(f"✅ Done: {article['id']}")
+
+    except Exception as e:
+        print(f"❌ Error {article['id']}: {e}")
+        article["pdf_downloaded"] = False
+
+    with open(article_path, "w", encoding="utf-8") as f:
         json.dump(article, f, indent=2)
 
 
+def worker(article_file):
+    path = os.path.join(DATA_DIR, article_file)
+
+    article = claim_job(path)
+
+    if not article:
+        return
+
+    download_pdf(path, article)
+
+
 def run():
-    while True:
-        files = os.listdir(ARTICLES_DIR)
+    os.makedirs(PDF_DIR, exist_ok=True)
 
-        for file in files:
-            path = f"{ARTICLES_DIR}/{file}"
+    files = os.listdir(DATA_DIR)
 
-            with open(path, "r") as f:
-                article = json.load(f)
+    print(f"🚀 Starting PDF workers on {len(files)} articles")
 
-            if not article["pdf_downloaded"]:
-                print("Downloading:", article["title"][:60])
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        executor.map(worker, files)
 
-                success = download_pdf(article)
-
-                if success:
-                    article["pdf_downloaded"] = True
-                    update_article(path, article)
-
-        time.sleep(5)
+    print("🏁 All workers finished")
 
 
 if __name__ == "__main__":
