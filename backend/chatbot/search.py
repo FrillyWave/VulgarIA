@@ -1,67 +1,56 @@
 import os
 import json
-import requests
 import numpy as np
-from ..workers.embedWorker import get_embedding
 from pathlib import Path
+from ..workers.embedWorker import get_embedding
 
 EMBED_DIR = "backend/data/embeddings"
 
+EMBED_CACHE = []
 
 def cosine_similarity(a, b):
     a = np.array(a)
     b = np.array(b)
-
     return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
 
 
-def search(query, top_k=3):
-    query_embedding = get_embedding(query)
+def load_embeddings():
+    """Charge tout en RAM une seule fois"""
+    global EMBED_CACHE
 
-    MIN_SCORE = 0.10
-
-    results = []
-
+    if EMBED_CACHE:
+        return
 
     for file in os.listdir(EMBED_DIR):
-        path = f"{EMBED_DIR}/{file}"
+        path = os.path.join(EMBED_DIR, file)
 
         with open(path, "r", encoding="utf-8") as f:
             chunks = json.load(f)
 
-        for chunk in chunks:
-            score = cosine_similarity(
-                query_embedding,
-                chunk["embedding"]
-            )
+        EMBED_CACHE.extend(chunks)
 
-            results.append({
-                "score": score,
-                "text": chunk["text"],
-                "article_id": chunk["article_id"]
-            })
+    print(f"Loaded {len(EMBED_CACHE)} chunks into memory")
+
+
+def search(query, top_k=5, min_score=0.30):
+    load_embeddings()
+
+    query_embedding = get_embedding(query)
+
+    results = []
+
+    for chunk in EMBED_CACHE:
+        score = cosine_similarity(query_embedding, chunk["embedding"])
+
+        results.append({
+            "score": score,
+            "text": chunk["text"],
+            "article_id": chunk["article_id"]
+        })
 
     results.sort(key=lambda x: x["score"], reverse=True)
 
-    filtered = [r for r in results if r["score"] >= MIN_SCORE]
+    if not results or results[0]["score"] < min_score:
+        return []
 
-
-    return filtered[:top_k]
-
-
-if __name__ == "__main__":
-    query = input("Question: ")
-
-    results = search(query)
-
-    if not results:
-        print("\nNo relevant results found.")
-    else:
-        print("\nTop résultats:\n")
-
-        for r in results:
-            print("=" * 50)
-            print("Score:", r["score"])
-            print("Article:", r["article_id"])
-            print(r["text"][:500])
-            print()
+    return results[:top_k]

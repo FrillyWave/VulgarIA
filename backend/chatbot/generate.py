@@ -1,9 +1,7 @@
 import requests
 from backend.chatbot.search import search
 
-
 OLLAMA_URL = "http://localhost:11434/api/generate"
-
 MODEL = "llama3.2:3b"
 
 
@@ -18,69 +16,42 @@ Context {i} (score: {ctx["score"]:.3f}):
 
 """
 
-    prompt = f"""
-You are a scientific assistant. 
+    return f"""
+You are a scientific assistant.
 
-Answer ONLY using the provided context.
+Use ONLY the context below.
 
-Rules:
-- Do not invent information.
-- Do not guess.
-- If the answer is not clearly present in the context, say:
-"I don't know based on the available documents."
-- Keep answers clear and factual.
+If information is missing, say: "I don't know based on the available documents."
 
 {context_text}
 
 Question:
 {question}
 
-Answer:
+Answer clearly and simply:
 """
-
-    return prompt
 
 
 def ask_llm(prompt):
-    response = requests.post(
+    r = requests.post(
         OLLAMA_URL,
         json={
             "model": MODEL,
             "prompt": prompt,
             "stream": False,
             "options": {
-                "temperature": 0.1,
-                "top_p": 0.9
+                "temperature": 0.2
             }
         }
     )
-
-    data = response.json()
-
-    return data["response"]
+    return r.json()["response"]
 
 
 def chatbot(question):
     contexts = search(question, top_k=5)
 
-    if len(contexts) == 0:
+    if not contexts:
         return "I don't know based on the available documents."
 
     prompt = build_prompt(question, contexts)
-
-    answer = ask_llm(prompt)
-
-    return answer
-
-
-if __name__ == "__main__":
-    while True:
-        question = input("\nQuestion: ")
-
-        if question.lower() in ["exit", "quit"]:
-            break
-
-        answer = chatbot(question)
-
-        print("\nANSWER:\n")
-        print(answer)
+    return ask_llm(prompt)

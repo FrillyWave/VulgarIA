@@ -113,17 +113,23 @@
   }
 
   // ── CHATBOT ──
-  async function ask(message) {
-    return await request('/chatbot', {
-      method: 'POST',
-      body: { message },
-      auth: true,
-    });
-  }
+async function ask(message) {
+  const data = await request('/chatbot', {
+    method: 'POST',
+    body: { message },
+    auth: false,
+  });
+
+  return data;
+}
 
   // ── ARTICLES ──
   async function getArticles() {
     return await request('/articles', { method: 'GET' });
+  }
+
+  async function getArticle(id) {
+    return await request('/articles/' + encodeURIComponent(id), { method: 'GET' });
   }
 
   // ── COMMENTS ──
@@ -145,6 +151,7 @@
     register, login, logout,
     ask,
     getArticles,
+    getArticle,
     getComments, postComment,
     getToken, setToken, clearToken,
   };

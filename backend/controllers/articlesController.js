@@ -1,110 +1,101 @@
-import pool from '../db.js';
-import { buildConsensus, articleIdToDbId } from '../utils/articleConsensus.js';
+import fs from 'fs/promises';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ARTICLES_DIR = path.resolve(__dirname, '../data/articles');
+const SIMPLIFIED_DIR = path.resolve(__dirname, '../data/simplified');
+
+// Retourne la liste complète des articles (bruts) pour la page liste
 export const getArticles = async (req, res) => {
   try {
-    // Pour l'instant on retourne tous les articles
-    // Si un user_id est fourni, on peut chercher son niveau
-    const result = await pool.query(`
-      SELECT id, title, original_content, simplified_content, source_url, created_at
-      FROM articles
-      ORDER BY created_at DESC
-    `);
-    res.json(result.rows);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-};
+    // uniquement les articles vulgarisés
+    const files = await fs.readdir(SIMPLIFIED_DIR);
 
-// Obtenir un article spécifique avec le contenu adapté au niveau de l'utilisateur
-export const getArticleByLevel = async (req, res) => {
-  try {
-    const { articleId } = req.params;
-    const { userId } = req.query;
+    const jsonFiles = files
+      .filter(f => f.endsWith('.json'))
+      .slice(0, 40);
 
-    const article = await pool.query(
-      'SELECT * FROM articles WHERE id = $1',
-      [articleId]
+    const articles = await Promise.all(
+      jsonFiles.map(async (file) => {
+
+        const simplifiedContent = await fs.readFile(
+          path.join(SIMPLIFIED_DIR, file),
+          'utf-8'
+        );
+
+        const simplified = JSON.parse(simplifiedContent);
+
+        const articlePath = path.join(
+          ARTICLES_DIR,
+          `${simplified.id}.json`
+        );
+
+        let original = {};
+
+        try {
+          const originalContent = await fs.readFile(articlePath, 'utf-8');
+          original = JSON.parse(originalContent);
+        } catch (e) {}
+
+        return {
+          id: simplified.id,
+          title: simplified.title || 'Sans titre',
+          abstract: simplified.summary || '',
+          domain:
+            (original.categories && original.categories[0]) ||
+            'Général'
+        };
+      })
     );
 
-    if (article.rows.length === 0) {
-      return res.status(404).json({ error: 'Article not found' });
-    }
+    res.json(articles);
 
-    let content = article.rows[0].original_content;
-
-    // Si un userId est fourni, récupérer son niveau
-    if (userId) {
-      const user = await pool.query(
-        'SELECT reading_level FROM users WHERE id = $1',
-        [userId]
-      );
-
-      if (user.rows.length > 0) {
-        const level = user.rows[0].reading_level;
-        
-        if (level === 'beginner' && article.rows[0].simplified_content) {
-          content = article.rows[0].simplified_content;
-        } else if (level === 'intermediate' && article.rows[0].simplified_content) {
-          // Version intermédiaire (on pourrait la créer)
-          content = article.rows[0].simplified_content;
-        }
-        // advanced utilise le contenu original
-      }
-    }
-
-    res.json({
-      ...article.rows[0],
-      content
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({
+      error: 'Erreur chargement articles'
     });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
   }
 };
 
-// Mettre à jour le niveau de l'utilisateur
-export const updateUserReadingLevel = async (req, res) => {
+// Retourne la version simplifiée pour la page détail
+export const getArticleById = async (req, res) => {
   try {
-    const { userId } = req.params;
-    const { readingLevel } = req.body;
+    const { id } = req.params;
+    const simplifiedPath = path.join(SIMPLIFIED_DIR, `${id}.json`);
+    const articlePath = path.join(ARTICLES_DIR, `${id}.json`);
 
-    if (!['beginner', 'intermediate', 'advanced'].includes(readingLevel)) {
-      return res.status(400).json({ error: 'Invalid reading level' });
+    let finalData = {};
+    try {
+      const content = await fs.readFile(simplifiedPath, 'utf-8');
+      finalData = JSON.parse(content);
+    } catch (e) {
+      // Fallback si non vulgarisé
+      const content = await fs.readFile(articlePath, 'utf-8');
+      const original = JSON.parse(content);
+      finalData = {
+        id: original.id,
+        title: original.title,
+        summary: original.abstract,
+        simplified: "Cet article n'a pas encore été vulgarisé par l'IA.",
+        why_it_matters: "L'IA est en cours de traitement."
+      };
     }
 
-    const result = await pool.query(
-      'UPDATE users SET reading_level = $1 WHERE id = $2 RETURNING *',
-      [readingLevel, userId]
-    );
+    // Complément avec les infos d'origine
+    try {
+      const originalContent = await fs.readFile(articlePath, 'utf-8');
+      const original = JSON.parse(originalContent);
+      finalData.domain = (original.categories && original.categories[0]) || 'Général';
+      finalData.authors = original.authors || [];
+      finalData.published = original.published;
+      finalData.pdf_url = original.pdf_url;
+    } catch (e) {}
 
-    if (result.rows.length === 0) {
-      return res.status(404).json({ error: 'User not found' });
-    }
-
-    res.json(result.rows[0]);
+    res.json(finalData);
   } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-};
-
-// Obtenir le consensus scientifique d'un article
-export const getArticleConsensus = async (req, res) => {
-  try {
-    const { articleId } = req.params;
-    const dbArticleId = articleIdToDbId(articleId);
-
-    if (!dbArticleId) {
-      return res.status(400).json({ error: 'Identifiant d’article invalide' });
-    }
-
-    const result = await pool.query(
-      'SELECT * FROM comments WHERE article_id = $1',
-      [dbArticleId]
-    );
-
-    const consensus = buildConsensus(articleId, result.rows);
-    res.json(consensus);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(404).json({ error: 'Article introuvable.' });
   }
 };
