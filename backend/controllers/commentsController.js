@@ -1,8 +1,16 @@
 import pool from '../db.js';
+import { articleIdToDbId } from '../utils/articleConsensus.js';
 
 export const getComments = async (req, res) => {
   try {
     const { articleId } = req.params;
+    const dbArticleId = articleIdToDbId(articleId);
+
+    if (!dbArticleId) {
+      return res.status(400).json({ error: 'Identifiant d’article invalide' });
+    }
+
+    // On utilise la sécurité (dbArticleId) ET la jointure SQL pour le username
     const result = await pool.query(
       `
       SELECT comments.*, users.username
@@ -11,7 +19,7 @@ export const getComments = async (req, res) => {
       WHERE article_id = $1
       ORDER BY created_at DESC
       `,
-      [articleId]
+      [dbArticleId]
     );
     res.json(result.rows);
   } catch (err) {
@@ -21,12 +29,16 @@ export const getComments = async (req, res) => {
   }
 };
 
+// créer un commentaire
 export const createComment = async (req, res) => {
   const { content, article_id } = req.body;
   if (!content || !article_id) {
-    return res.status(400).json({
-      error: 'Champs requis'
-    });
+    return res.status(400).json({ error: 'Champs requis' });
+  }
+
+  const dbArticleId = articleIdToDbId(article_id);
+  if (!dbArticleId) {
+    return res.status(400).json({ error: 'Identifiant d’article invalide' });
   }
 
   try {
@@ -36,7 +48,7 @@ export const createComment = async (req, res) => {
       VALUES ($1, $2, $3)
       RETURNING *
       `,
-      [req.user.userId, article_id, content]
+      [req.user.userId, dbArticleId, content]
     );
     res.json(result.rows[0]);
   } catch (err) {

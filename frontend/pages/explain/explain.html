@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VulgarIA • Explication d'article</title>
+  <title>VulgarIA • Explication d'article & Consensus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
@@ -20,7 +20,6 @@
     .article-banner.neu { background: linear-gradient(135deg, #993556, #5d1d33); }
     .article-banner.ia  { background: linear-gradient(135deg, #5040b0, #2a2070); }
     .article-content { padding: 24px 28px; }
-    .article-domain-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
     .article-h1 { font-family: 'DM Serif Display', serif; font-size: clamp(22px, 3vw, 28px); line-height: 1.25; color: var(--text-primary); margin-bottom: 14px; }
     .article-meta-bar { display: flex; gap: 16px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 22px; font-size: 12px; color: var(--text-muted); }
     .article-meta-bar div { display: flex; align-items: center; gap: 5px; }
@@ -38,6 +37,20 @@
     .info-box { background: var(--teal-50); border-left: 3px solid var(--teal-500); padding: 14px 16px; border-radius: 0 10px 10px 0; margin: 18px 0; }
     .info-box-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-700); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
     .info-box-content { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+    /* Consensus scientifique Card Styles */
+    .consensus-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; }
+    .consensus-card h2 { margin: 0.25rem 0 0; font-size: 1.5rem; font-family: 'DM Serif Display', serif; }
+    .consensus-card p { margin: 8px 0; color: var(--text-secondary); font-size: 13.5px; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .section-label { color: var(--teal-700); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+    .consensus-score { display: inline-flex; align-items: center; justify-content: center; min-width: 72px; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; color: white; background: var(--teal-700); }
+    .consensus-score.positif { background: #209d66; }
+    .consensus-score.mixte { background: #f2a530; }
+    .consensus-score.négatif { background: #b2314a; }
+    .consensus-details { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
+    .consensus-details h3 { margin-bottom: 8px; font-size: 0.95rem; color: var(--text-primary); }
+    .consensus-details ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 13px; }
 
     /* Sidebar */
     .right-sidebar { display: flex; flex-direction: column; gap: 14px; }
@@ -67,6 +80,9 @@
     @media (max-width: 980px) {
       .explain-layout { grid-template-columns: 1fr; }
     }
+    @media (max-width: 900px) {
+      .consensus-details { grid-template-columns: 1fr; }
+    }
     @media (max-width: 560px) {
       .article-content { padding: 18px 16px; }
       .article-meta-bar { gap: 8px; font-size: 11px; }
@@ -79,7 +95,7 @@
   <div id="layoutTopbar"></div>
 
   <main class="main">
-    <a href="../articles/articles.html" style="display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;text-decoration:none">
+    <a href="../articles/articles.html" style="display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;text-decoration:none;margin-bottom:12px;">
       <i class="ti ti-arrow-left"></i>Retour aux articles
     </a>
 
@@ -129,23 +145,47 @@
               <p>Les chercheurs explorent aussi son utilisation contre certains cancers, le VIH, et même la maladie de Huntington. Chaque mois apporte de nouvelles avancées dans ce domaine en pleine ébullition.</p>
 
               <h3>Et les questions éthiques ?</h3>
-              <p>Avec un tel pouvoir vient une grande responsabilité. La modification de l'ADN d'embryons humains, par exemple, soulève des questions complexes que la communauté scientifique débat activement. Les régulations varient selon les pays, et un consensus international reste à construire.</p>
+              <p>Avec un tel pouvoir vient une grande responsabilité. La modification de l'ADN d'embryons humains, par exemple, soulveux des questions complexes que la communauté scientifique débat activement. Les régulations varient selon les pays, et un consensus international reste à construire.</p>
             </div>
           </div>
         </article>
 
-        <!-- COMMENTS -->
+        <section class="consensus-card" id="consensusCard">
+          <div class="card-header">
+            <div>
+              <span class="section-label">Consensus scientifique</span>
+              <h2 id="consensusLabel">Consensus Établi</h2>
+            </div>
+            <span class="consensus-score positif" id="consensusScore">9.40</span>
+          </div>
+          <p id="consensusText">La section Consensus scientifique compare les avis des sources scientifiques, les retours de la communauté et l’analyse des commentaires.</p>
+          <div class="consensus-details">
+            <div>
+              <h3>Sources scientifiques</h3>
+              <ul id="consensusSources">
+                <li>Nature Medicine (2025) • Approuvé</li>
+                <li>Science Genetics (2024) • Fiable</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Points clés du consensus</h3>
+              <ul id="consensusHighlights">
+                <li>Haute efficacité thérapeutique prouvée in vivo.</li>
+                <li>Nécessité de surveiller les effets off-target à long terme.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <div class="panel">
           <div class="panel-head">
             <span class="panel-title"><i class="ti ti-messages" style="margin-right:6px"></i>Discussion communautaire (<span id="commentCount">0</span>)</span>
           </div>
           <div class="comments-section" id="commentsSection">
-            <!-- Rendered by JS -->
-          </div>
+            </div>
         </div>
       </div>
 
-      <!-- RIGHT SIDEBAR -->
       <aside class="right-sidebar">
         <div class="panel">
           <div class="panel-head"><span class="panel-title"><i class="ti ti-key" style="margin-right:6px"></i>Points clés</span></div>
@@ -218,7 +258,6 @@
     });
   });
 
-
   // ── Article ID from URL ──
   const urlParams = new URLSearchParams(window.location.search);
   const articleId = urlParams.get('id') || 'a1';
@@ -270,7 +309,7 @@
   // ── Level tabs (different explanations) ──
   const TEXTS = {
     simple: document.getElementById('articleBody').innerHTML,
-    medium: `<p>CRISPR-Cas9 est une technologie d'édition génique dérivée d'un système immunitaire bactérien. Elle permet de modifier des séquences d'ADN spécifiques dans le génome de cellules vivantes avec une précision remarquable.</p><h3>Mécanisme moléculaire</h3><p>Le système comprend une protéine endonucléase (Cas9) guidée par un ARN guide (sgRNA) complémentaire à la séquence cible. Une fois la séquence localisée, Cas9 induit une coupure double-brin de l'ADN, qui est ensuite réparée par les voies cellulaires endogènes (NHEJ ou HDR).</p><div class="info-box"><div class="info-box-title"><i class="ti ti-bulb"></i>À retenir</div><div class="info-box-content">La coupure double-brin peut être réparée de deux façons : NHEJ (jonction d'extrémités non homologues) qui introduit des mutations, ou HDR (réparation dirigée par homologie) qui permet une correction précise.</div></div><h3>Applications cliniques</h3><p>Les essais cliniques actuels ciblent les hémoglobinopathies, certaines formes de cancer (CAR-T), et des maladies neurodégénératives. Les défis incluent le ciblage hors-cible (off-target) et la livraison efficace dans les tissus.</p>`,
+    medium: `<p>CRISPR-Cas9 est une technologie d'édition génique dérivée d'un système immunitaire bactérien. Elle permet de modifier des séquences d'ADN spécifiques dans le génome de cellules vivantes avec une précision remarquable.</p><h3>Mécanisme moléculaire</h3><p>Le système comprend une protéine endonucléase (Cas9) guidée par un ARN guide (sgRNA) complémentaire à la séquence cible. Une fois la séquence lointaine, Cas9 induit une coupure double-brin de l'ADN, qui est ensuite réparée par les voies cellulaires endogènes (NHEJ ou HDR).</p><div class="info-box"><div class="info-box-title"><i class="ti ti-bulb"></i>À retenir</div><div class="info-box-content">La coupure double-brin peut être réparée de deux façons : NHEJ (jonction d'extrémités non homologues) qui introduit des mutations, ou HDR (réparation dirigée par homologie) qui permet une correction précise.</div></div><h3>Applications cliniques</h3><p>Les essais cliniques actuels ciblent les hémoglobinopathies, certaines formes de cancer (CAR-T), et des maladies neurodégénératives. Les défis incluent le ciblage hors-cible (off-target) et la livraison efficace dans les tissus.</p>`,
     advanced: `<p>Le système CRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats) constitue une plateforme d'ingénierie génomique basée sur un mécanisme adaptatif d'immunité acquise procaryotique.</p><h3>Architecture du complexe</h3><p>L'endonucléase Cas9 (de S. pyogenes, ~160 kDa) forme un complexe ribonucléoprotéique avec un sgRNA chimérique de ~100 nt, fusion d'un crRNA et tracrRNA. La spécificité est conférée par une séquence d'espacement de 20 nt en 5' du sgRNA, complémentaire au protospacer adjacent à un PAM (5'-NGG-3' pour SpCas9).</p><h3>Cinétique et thermodynamique</h3><p>L'analyse single-molecule a révélé que Cas9 effectue une recherche tridimensionnelle suivie d'une vérification PAM, puis d'une R-loop progressive de 20 pb. La coupure double-brin (DSB) est catalysée par les domaines HNH (brin complémentaire) et RuvC (brin non-complémentaire).</p><div class="info-box"><div class="info-box-title"><i class="ti ti-bulb"></i>État de l'art 2025</div><div class="info-box-content">Les variants de prochaine génération (PAM-less SpRY, evoCas9 haute-fidélité, base editors et prime editors) ont permis de réduire les off-targets sub-1% et d'élargir le spectre de cibles éditables sans nécessiter de DSB.</div></div><h3>Limitations et perspectives</h3><p>Les défis persistants incluent : l'immunogénicité de Cas9 (anticorps préexistants chez 60-80% des humains), la livraison tissulaire (LNP, AAV, exosomes), et le mosaïcisme dans les éditions germinales. Les approches actuelles explorent les Cas13 (ARN), les CASTs (transposases), et l'edition épigénétique via dCas9-effecteurs.</p>`,
   };
   document.querySelectorAll('.level-tab').forEach(tab => {
