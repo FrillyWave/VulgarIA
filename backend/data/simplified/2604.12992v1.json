@@ -1,0 +1,7 @@
+{
+  "id": "2604.12992v1",
+  "title": "Causal Diffusion Models for Counterfactual Outcome Distributions in Longitudinal Data",
+  "summary": "Le modèle de diffusion causale (CDM) est une approche innovante pour prédire les résultats counterfactuels dans des données longitudinales. Il s'agit d'un modèle probabiliste qui génère des distributions entières de résultats counterfactuels sous interventions successives. Le CDM utilise une architecture de dénosement résiduel avec attention à la relation, capturant les relations temporelles complexes et les trajectoires de résultats multimodales sans nécessiter des ajustements explicites pour confounding.",
+  "simplified": null,
+  "why_it_matters": "Le CDM est important car il offre une solution flexible et puissante pour la prédiction de résultats counterfactuels dans des données longitudinales. Il peut être utilisé dans des domaines tels que la médecine, où les décisions sont souvent prises en fonction de l'évolution du statut du patient, ou en politique, où les ajustements sont nécessaires pour évaluer l'efficacité des politiques. Le CDM permet de quantifier avec précision l'incertitude et de prendre des décisions éclairées, ce qui peut avoir un impact significatif sur la santé, l'économie et la société."
+}

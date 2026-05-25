@@ -1,0 +1,7 @@
+{
+  "id": "1809.07037v2",
+  "title": "NICT's Neural and Statistical Machine Translation Systems for the WMT18 News Translation Task",
+  "summary": "Cette publication présente le travail de l'Institut NICT sur la tâche de traduction de nouveau pour WMT18. Les chercheurs ont créé des systèmes de traduction statiscal (SMT) et neuronaux (NMT) pour quatre paires de langues : Estonien-anglais, Finlandais-anglais, Turc-anglais et Chinois-anglais.",
+  "simplified": "Imaginez que vous voulez traduire un article d'actualité d'une langue dans une autre. Les machines doivent comprendre le sens des mots et les contextes pour faire une traduction précise. C'est ce que font les systèmes de traduction SMT et NMT. Les SMT utilisent des statistiques pour apprendre à traduire, tandis que les NMT utilisent des réseaux neuronaux pour apprendre à reconnaître les modèles dans les données.",
+  "why_it_matters": "Cette publication est importante car elle présente une solution efficace pour la tâche de traduction de nouveau. Les systèmes SMT et NMT peuvent améliorer significativement la qualité des traductions, ce qui est crucial pour les communications internationales, le commerce et la recherche. Les résultats présentés dans cette publication sont également intéressants car ils montrent que les systèmes NMT peuvent être utiles pour les langues moins étudiées, comme l'estonien et le finnois."
+}

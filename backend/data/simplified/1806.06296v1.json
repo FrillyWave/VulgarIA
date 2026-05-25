@@ -1,0 +1,7 @@
+{
+  "id": "1806.06296v1",
+  "title": "Right for the Right Reason: Training Agnostic Networks",
+  "summary": "Les réseaux neuronaux doivent être entraînés pour prendre des décisions justes sans faire référence à des concepts protégés. Ces concepts incluent l'information sur le sexe, la race ou d'autres informations contextuelles qui ne devraient pas influencer les prédictions du réseau.",
+  "simplified": "Imaginez que vous voulez acheter un logement, mais vous ne voulez pas que votre demande soit influencée par votre statut de détenteur d'un certain type de carte. Vous voulez que la décision soit prise en fonction des caractéristiques du logement et non de vos informations personnelles. C'est exactement ce problème que nous essayons de résoudre avec les réseaux neuronaux agnostiques.",
+  "why_it_matters": "Cela est important car certains concepts protégés, comme le sexe ou la race, peuvent influencer les décisions des réseaux neuronaux de manière inattendue. En traînant ces réseaux pour être 'justes pour les bonnes raisons', nous pouvons garantir que leurs prédictions soient plus justes et plus équitables."
+}

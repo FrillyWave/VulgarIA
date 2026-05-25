@@ -1,0 +1,7 @@
+{
+  "id": "1812.05348v2",
+  "title": "Absence of eigenvalues of non-self-adjoint Robin Laplacians on the half-space",
+  "summary": "Le Laplacien de Robin non auto-adjoint a des propriétés particulières lorsque son domaine est la moitié espace. Nous avons développé une méthode pour prédire si le Laplacien a des valeurs propres dans cette région, en utilisant les multipliants. Cela nous aide à comprendre comment les conditions de frontière affectent les propriétés du Laplacien.",
+  "simplified": "Le Laplacien de Robin non auto-adjoint a des propriétés particulières lorsque son domaine est la moitié espace. Notre méthode utilise les multipliants pour prédire si le Laplacien a des valeurs propres dans cette région. Cela nous aide à comprendre comment les conditions de frontière affectent les propriétés du Laplacien, et comment cela peut être utile dans des problèmes physiques réels.",
+  "why_it_matters": ""
+}

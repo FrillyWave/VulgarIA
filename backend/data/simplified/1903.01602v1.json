@@ -1,0 +1,7 @@
+{
+  "id": "1903.01602v1",
+  "title": "The Regretful Agent: Heuristic-Aided Navigation through Progress Estimation",
+  "summary": "L'article présente une nouvelle approche pour le task de navigation à travers des instructions de langage et d'informations visuelles sans connaissance explicite du but. Les auteurs proposent une solution basée sur l'estimation de la progression, qui améliore les performances en combinant des modules pour le recul et la reconnaissance des progrès.",
+  "simplified": "Imaginez que vous êtes dans un labirthe et que vous devez trouver votre chemin à partir d'une description de votre environnement. C'est presque ce que fait l'agent dans le task de navigation à travers des instructions de langage et d'informations visuelles. Les auteurs proposent une nouvelle solution basée sur l'estimation de la progression, qui permet à l'agent de naviguer de manière plus efficace en utilisant des modules pour le recul et la reconnaissance des progrès.",
+  "why_it_matters": "Cette approche est importante car elle améliore les performances de l'agent dans les applications telles que les robots autonomes, qui ont besoin de prendre des décisions rapides et efficaces dans des environnements inconnus. L'estimation de la progression permet à l'agent d'éviter les mauvaises décisions et de trouver le chemin le plus court vers son but."
+}

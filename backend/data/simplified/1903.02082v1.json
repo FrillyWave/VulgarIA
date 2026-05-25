@@ -1,0 +1,7 @@
+{
+  "id": "1903.02082v1",
+  "title": "DA-LSTM: A Long Short-Term Memory with Depth Adaptive to Non-uniform Information Flow in Sequential Data",
+  "summary": "Le DA-LSTM est une extension de l'architecture LSTM pour traiter des données séquentielles qui présentent une distribution d'informations non uniforme. Le modèle peut adapter sa profondeur en fonction de la distribution d'informations, ce qui permet de réduire les coûts de calcul et de temps de convergence.",
+  "simplified": "Imaginez que vous devez traiter un dossier avec des documents de différents types et importance. Un modèle traditionnel LSTM serait trop complexe pour certains documents et trop simple pour d'autres. Le DA-LSTM résout ce problème en adaptant sa profondeur en fonction de la distribution des informations dans les données séquentielles.",
+  "why_it_matters": "Le DA-LSTM présente un impact significatif sur l'efficacité computatioelle et le temps de convergence. Il permet de réduire les coûts de calcul de 41,78 % et de diminuer le temps de convergence de 46,01 % par rapport aux modèles LSTM traditionnels et Deep Transition LSTM. Cela est particulièrement important dans les applications où la puissance computatioelle est limitée ou où l'efficacité est primordiale."
+}

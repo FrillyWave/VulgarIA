@@ -1,0 +1,7 @@
+{
+  "id": "2009.06227v1",
+  "title": "Teaching to Learn: Sequential Teaching of Agents with Inner States",
+  "summary": "Cette publication présente une nouvelle approche de l'apprentissage automatique appelée 'enseignement séquentiel avec états intérieurs'. Les chercheurs développent un nouveau cadre pour enseigner aux agents (modèles d'intelligence artificielle) qui peuvent changer leur apparence interne tout au long du processus d'apprentissage. Le but est de permettre aux agents d'améliorer leurs performances sur des tâches futures en fonction de l'interaction avec le teacher.",
+  "simplified": "Imaginez que vous enseignez un élève qui peut modifier son comportement ou sa compréhension tout au long de la journée. C'est ce qu'ils visent à faire les chercheurs dans cette publication. Ils ont créé un nouveau cadre pour enseigner aux agents, qui peuvent changer leur apparence interne en fonction de l'interaction avec le teacher.",
+  "why_it_matters": "Cette approche a du potentiel d'améliorer la performance des agents sur les tâches futures et leur capacité à généraliser sur de nouveaux données. Cela pourrait être utile pour développer des applications d'intelligence artificielle plus intelligentes et plus adaptées aux besoins des humains."
+}

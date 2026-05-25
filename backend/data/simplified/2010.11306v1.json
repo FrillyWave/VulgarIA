@@ -1,0 +1,7 @@
+{
+  "id": "2010.11306v1",
+  "title": "Comprehensive Performance Analysis of Objective Quality Metrics for Digital Holography",
+  "summary": "Cette recherche évalue la qualité objective des hologrammes numériques en comparant différents métrologues de qualité avec les scores d'opinion moyen (MOS) récoltés sur plusieurs affichages, notamment 2D, LED et holographique.",
+  "simplified": "La qualité objective des hologrammes numériques est un défi. Pour évaluer la qualité perceptive du contenu 3D enregistré à partir de l'onde holographique, il faut résoudre le problème de prédiction. Mais pour évaluer la qualité après rendu, il faut prendre en compte plusieurs affichages possibles et un processus de rendu long. Cette recherche utilise 96 hologrammes Fourier du database HoloDB pour tester les performances des métrologues connues et à l'avant-garde sur les hologrammes numériques.",
+  "why_it_matters": "Cette recherche est importante car elle permet d'évaluer la performance de différentes métrologues de qualité sur les hologrammes numériques, ce qui est crucial pour améliorer la qualité des contenus 3D enregistrés. Les résultats montrent que bien qu'une ou deux métrologues soient performantes dans certaines conditions, aucune n'est capable d'évaluer la qualité de manière cohérente sur toutes les situations."
+}

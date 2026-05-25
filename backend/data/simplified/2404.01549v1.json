@@ -1,0 +1,14 @@
+{
+  "id": "2404.01549v1",
+  "title": "Octopus: On-device language model for function calling of software APIs",
+  "summary": "L'Octopus est un modèle de langage entraîné en place pour appeler des APIs de logiciels. Ce modèle utilise une stratégie innovante pour améliorer sa compréhension des structures et du syntaxe des API, permettant ainsi une appellation précise des fonctions d'API. L'Octopus est capable de fonctionner sur les appareils locaux sans besoin d'internet, ce qui réduit les temps d'inversion.",
+  "simplified": [
+    "Les grandeurs de l'intelligence artificielle sont telles que leur capacité à traiter le langage et à générer du texte. Mais qu'est-ce que cela signifie exactement ? Imaginez un robot qui peut écrire une histoire, ou rédiger un e-mail. C'est ce que font les modèles de langage entraînés en place (LLMs). Et aujourd'hui, nous avons un nouveau modèle appelé Octopus qui peut appeler des API de logiciels.",
+    "L'Octopus utilise un jeu de données spécifique pour se former à reconnaître les structures et la syntaxe des API. Il peut ensuite utiliser ces connaissances pour appeler les fonctions d'API avec précision. C'est comme si le robot pouvait lire le nom de la personne, l'adresse et le message qu'il devait envoyer et les rédiger correctement.",
+    "Mais comment fonctionne cela ? L'Octopus utilise une technique appelée 'conditionnel masquage' pour garantir que ses réponses sont dans le format souhaité. Cela signifie que si nous voulons que l'Octopus réponde avec un message spécifique, il peut s'y prendre correctement sans être trop lent.",
+    "L'Ocatopus a été entraîné sur trois tailles de données différentes : 2B, 3B et 7B paramètres. Cela signifie qu'il peut comprendre les API de différents logiciels et les appeler avec précision. Et le mieux, il fonctionne sur les appareils locaux sans besoin d'internet.",
+    "En résumé, l'Octopus est un modèle de langage entraîné en place qui peut appeler des APIs de logiciels avec précision. Cela signifie que nous pouvons utiliser cette technologie pour créer des logiciels plus intelligents et plus efficaces.",
+    "why_it_matters"
+  ],
+  "why_it_matters": "L'Octopus a le potentiel d'avancer considérablement dans le domaine de l'intelligence artificielle et du développement logiciel. En permettant aux logiciels d'appeler des API avec précision, il peut aider les développeurs à créer des applications plus intelligentes et plus efficaces. Cela pourrait également révolutionner la façon dont nous travaillons sur les ordinateurs, en permettant une interaction plus naturelle entre l'homme et le logiciel."
+}

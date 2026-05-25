@@ -1,0 +1,7 @@
+{
+  "id": "2307.16582v1",
+  "title": "SAMbA: Speech enhancement with Asynchronous ad-hoc Microphone Arrays",
+  "summary": "SAMbA est une solution de traitement du langage parlé pour des microphones répartis (ad-hoc microphone arrays). La solution utilise un réseau neuronal profond (DNN) pour améliorer la qualité du signal et s'adaptant à la désynchronisation entre les appareils. Cette approche permet d'améliorer la qualité du signal sans nécessiter de synchronisation coûteuse.",
+  "simplified": "Imaginez que vous êtes dans un groupe de personnes qui parlent en même temps, mais que certaines des personnes ont des microphones différents qui capturent le son à des fréquences différentes. C'est un problème similaire à celui présenté par les microphones répartis (ad-hoc microphone arrays) où la désynchronisation entre les appareils peut entraver la qualité du signal. SAMbA est une solution qui utilise un réseau neuronal profond pour améliorer la qualité du signal, même si les microphones sont désynchronisés.",
+  "why_it_matters": "SAMbA est une solution importante pour les applications où des microphones répartis sont utilisés, comme dans les conversations en ligne ou les conférences vidéo. En effet, SAMbA peut améliorer la qualité du signal sans nécessiter de synchronisation coûteuse et complexe. Cela signifie que les utilisateurs peuvent profiter d'une expérience audio de haute qualité même lorsque les microphones sont désynchronisés."
+}

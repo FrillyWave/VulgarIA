@@ -1,0 +1,12 @@
+{
+  "id": "1806.04882v2",
+  "title": "Derivative of the disturbance with respect to information from quantum measurements",
+  "summary": "Les dérivées des perturbations avec respect à l'information issue des mesures quantiques étudient la relation entre l'information et la perturbation dans les systèmes quantiques. Ces dérivées permettent de comprendre comment le niveau d'information affecte la perturbation observée, ce qui est crucial pour la compréhension des limites de la mesure dans les systèmes quantiques.",
+  "simplified": [
+    [
+      "La perturbation est comme une « empreinte » que le processus de mesurement laisse sur l'objet quantique. La plus petite la perturbation, mieux est-ce que nous obtenons les résultats les plus précis. Mais si nous utilisons trop d'information pour la mesure, cela peut créer des perturbations importantes qui affectent les résultats."
+    ],
+    "En résumé, les dérivées des perturbations avec respect à l'information sont essentiels pour comprendre comment le niveau d'information affecte la perturbation observée dans les systèmes quantiques. Cela nous aide à définir les limites de la mesure et à améliorer notre compréhension des comportements des objets quantiques."
+  ],
+  "why_it_matters": "Comprendre comment le niveau d'information affecte la perturbation observée est crucial pour développer des instruments de mesure plus précis et réduire les impacts négatifs sur les systèmes quantiques. Les applications potentielles incluent l'amélioration des technologies de cryptographie quantum, la création de nouveaux types d'instruments de mesure et l'amélioration de nos capacités à prévoir le comportement des systèmes quantiques."
+}

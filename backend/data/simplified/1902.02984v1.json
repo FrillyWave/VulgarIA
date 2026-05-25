@@ -1,0 +1,7 @@
+{
+  "id": "1902.02984v1",
+  "title": "Some remarks on the Robust Stackelberg controllability for the heat equation with controls on the boundary",
+  "summary": "Le présent papier aborde la controllabilité de l'équation du feu avec des contrôles sur les bords, en utilisant une stratégie de Stackelberg. L'idée est d'associer la controllabilité au robustnessse pour améliorer les résultats précédents.",
+  "simplified": "Imaginons que nous avons une grande cuille de métal et que nous voulons y faire fondre du métal à des températures contrôlées. La chaleur déplacée par le métal chaud doit être contrôlée pour obtenir la bonne température. L'équation du feu représente cette situation, où la chaleur se propage à travers le matériau. Le problème est de savoir si nous pouvons contrôler la chaleur en fonction des contrôles sur les bords.",
+  "why_it_matters": "Ces résultats sont importants car ils permettent de mieux comprendre comment contrôler la chaleur dans différents scénarios, tels que l'industrie, les réseaux de transport de chaleur et les systèmes de climatisation. Cela peut aider à améliorer la sécurité, la qualité des produits et la rentabilité."
+}

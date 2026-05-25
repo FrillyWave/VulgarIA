@@ -1,0 +1,7 @@
+{
+  "id": "1809.08400v1",
+  "title": "Variational Collaborative Learning for User Probabilistic Representation",
+  "summary": "Le modèle Variational Collaborative Learning propose une nouvelle approche pour les systèmes de recommandation en utilisant l'apprentissage collaboratif et la représentation probabiliste des utilisateurs. Ce modèle permet une collaboration synchrone entre deux modèles VAE, ce qui améliore les performances et résout les problèmes de début glacial et d'espacement de données.",
+  "simplified": "Les deux modèles VAE sont liés de manière mutuelle, ce qui signifie qu'ils apprennent ensemble en fonction des données et des modèles. Cela permet de mieux exploiter les relations entre les préférences des utilisateurs et de fournir des recommandations plus personnalisées. De plus, la mise en parallèle des deux modèles VAE améliore les performances et réduit les problèmes de début glacial et d'espacement de données.",
+  "why_it_matters": "Le modèle Variational Collaborative Learning propose une nouvelle façon de comprendre les préférences des utilisateurs et de fournir des recommandations plus précises. Cela peut avoir un impact positif sur l'expérience utilisateur, en permettant aux utilisateurs de découvrir de nouveaux produits ou services qui correspondront à leurs goûts. De plus, ce modèle peut être utile pour les entreprises qui souhaitent améliorer leur système de recommandation et augmenter la fidélité de leurs clients."
+}

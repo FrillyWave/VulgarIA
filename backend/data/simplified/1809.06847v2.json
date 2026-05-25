@@ -1,0 +1,28 @@
+{
+  "id": "1809.06847v2",
+  "title": "$L^{p}$-solutions of the Navier-Stokes equation with fractional Brownian noise",
+  "summary": "Les équations de Navier-Stokes avec bruit brunienfractionnel sous forme d'appartenance à un espace de fonctions $L^p$, où $p > d$. Nous pouvons prouver l'existence et l'unicité locale d'une solution de type milder pour les conditions spécifiques.",
+  "simplified": {
+    "Introduction": {
+      "L'introduction présente la théorie des équations de Navier-Stokes, qui décrit le comportement des fluides. L'intérêt est de comprendre comment les perturbations peuvent affecter leur comportement et comment les modèles mathématiques peuvent aider à prévoir ces comportements dans différentes situations réelles.": [
+        "Imaginez que vous faites tourner un réservoir d'eau, l'eau va se déplacer et créer des bulles. Ce phénomène se ressimile à la théorie des équations de Navier-Stokes qui décrit le comportement du fluide dans un conteneur."
+      ]
+    },
+    "Théorèmes": {
+      "Le thème principal de cette étude est de prouver l'existence et l'unicité d'une solution pour les conditions spécifiques. Les équations de Navier-Stokes sont complexes, mais le bruit brunienfractionnel peut apporter des informations utiles.": [
+        "L'équation de Navier-Stokes a une dimension complexe en raison de la formule utilisée qui décrit la vitesse du fluide dans un conteneur. Le bruit brunienfractionnel est une source de perturbation qui ajoute de l'incertitude, mais aussi des informations sur le comportement réel."
+      ]
+    },
+    "Méthodologie": {
+      "La méthode utilisée pour prouver la local existence et l'unicité d'une solution se base sur une approche numérique et théorique. Le concept de solution milder signifie que nous recherchons une solution qui satisfait certaines conditions.": [
+        "Le concept de solution milder est similaire à un problème de puzzle. Nous devons trouver les morceaux qui correspondent pour former une solution solide."
+      ]
+    },
+    "Conclusion": {
+      "La conclusion présente les implications de ce travail et comment il peut contribuer à notre compréhension des équations de Navier-Stokes. La solution est utile pour comprendre le comportement du fluide dans un conteneur lors d'une perturbation.": [
+        "L'objectif de cette étude est de montrer que même avec une source de bruit, il est possible de trouver une solution qui nous donne des informations sur le comportement réel. Ce phénomène se manifeste en plus grand nombre dans les systèmes réels et nous avons besoin de comprendre ces comportements."
+      ]
+    }
+  },
+  "why_it_matters": "Les équations de Navier-Stokes sont importantes dans la compréhension du comportement des fluides. Le bruit brunienfractionnel est une source de perturbation qui peut nous aider à mieux comprendre ce phénomène en particulier lors d'une source de perturbation importante."
+}

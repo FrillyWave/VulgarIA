@@ -1,0 +1,7 @@
+{
+  "id": "1807.05517v1",
+  "title": "Boosting Combinatorial Problem Modeling with Machine Learning",
+  "summary": "Cette étude explore les avantages de l'utilisation de la Machine Learning (ML) pour améliorer le modèle de problèmes combinatoriels. L'objectif est de démontrer comment les techniques d'apprentissage automatique peuvent facilité la création et la refinement de modèles pour résoudre des problèmes complexes.",
+  "simplified": "Imaginez que vous devez résoudre un puzzle complexe avec plusieurs pièces qui doivent être disposées dans le bon ordre. La modèle de problème est une façon de décrire ce puzzle, en identifiant les règles et les contraintes qui sont applicables. Les techniques d'apprentissage automatique peuvent aider à créer ou à améliorer ces modèles pour résoudre les problèmes avec plus d'efficacité et d'accurauté.",
+  "why_it_matters": "L'utilisation de la Machine Learning pour améliorer le modèle de problème combinatorial peut avoir un impact significatif sur les domaines tels que l'intelligence artificielle, la logistique et l'optimisation. Il peut également contribuer à développer des solutions plus efficaces pour résoudre des problèmes complexes dans les domaines tels que la chimie, la biologie et les réseaux de transport."
+}
