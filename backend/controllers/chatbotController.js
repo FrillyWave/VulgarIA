@@ -141,7 +141,7 @@ function buildAnswer(message) {
     return "C'est simple : posez votre question en français (par exemple « Qu'est-ce que CRISPR ? » ou « Comment fonctionnent les ondes gravitationnelles ? ») et je chercherai l'article le plus pertinent de la base pour vous expliquer.";
   }
   if (intent === 'bye') {
-    return "À bientôt sur VulgarIA ! 🔬";
+    return "À bientôt sur VulgarIA !";
   }
 
   const matches = topMatches(message, 3);
@@ -158,12 +158,12 @@ function buildAnswer(message) {
   }
 
   const best = matches[0].doc;
-  let answer = `📖 **${best.title}**\n\n${best.simplified}`;
+  let answer = `**${best.title}**\n\n${best.simplified}`;
   if (best.why_it_matters) {
     answer += `\n\n💡 *Pourquoi c'est important :* ${best.why_it_matters}`;
   }
   if (matches.length > 1) {
-    answer += "\n\n🔎 Sujets liés :";
+    answer += "\n\nSujets liés :";
     for (let i = 1; i < matches.length; i++) {
       answer += `\n• ${matches[i].doc.title}`;
     }
