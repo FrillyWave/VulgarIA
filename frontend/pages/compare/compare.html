@@ -371,77 +371,124 @@
   });
 
 
-  /* ─────── ARTICLES DATASET ─────── */
-  const ARTICLES = [
-    { id: 'a1', domain: 'bio', icon: 'ti-dna',
-      title: 'CRISPR-Cas9 édite le génome humain avec précision',
-      source: 'Nature', year: 2025, time: '5 min', complexity: 3, citations: 142,
-      summary: 'Cette étude démontre l\'efficacité de CRISPR-Cas9 pour corriger des mutations responsables de maladies génétiques avec un taux de succès supérieur à 95%.',
-      keywords: ['CRISPR', 'génome', 'thérapie génique', 'ADN', 'mutation', 'précision', 'édition'],
-      methodology: 'Édition d\'ADN ciblée par enzyme Cas9 guidée par ARN. Validation in vivo sur cellules souches hématopoïétiques.',
-      conclusions: 'Taux de succès >95% pour la correction de mutations à l\'origine de la drépanocytose. Effets hors-cible détectés <0.1%.',
-      impact: { innovation: 88, applicability: 92, urgency: 75, accessibility: 60 } },
-    { id: 'a2', domain: 'phy', icon: 'ti-atom',
-      title: 'Ordinateur quantique au million de qubits logiques',
-      source: 'Science', year: 2025, time: '8 min', complexity: 4, citations: 98,
-      summary: 'Google annonce une nouvelle ère de calcul quantique avec une machine dépassant le seuil critique du million de qubits logiques.',
-      keywords: ['quantique', 'qubit', 'supraconducteur', 'cryptographie', 'simulation', 'calcul', 'précision'],
-      methodology: 'Architecture de qubits supraconducteurs avec correction d\'erreur en surface. Refroidissement à 10 mK.',
-      conclusions: 'Suprématie quantique démontrée sur 3 problèmes de référence. Cryptographie RSA potentiellement menacée à 5 ans.',
-      impact: { innovation: 95, applicability: 70, urgency: 80, accessibility: 30 } },
-    { id: 'a3', domain: 'cli', icon: 'ti-world',
-      title: 'Saturation océanique en carbone',
-      source: 'Cell', year: 2025, time: '6 min', complexity: 2, citations: 215,
-      summary: 'Étude mondiale mettant en évidence la saturation des océans en CO₂, risquant d\'accélérer le réchauffement climatique.',
-      keywords: ['océan', 'CO2', 'climat', 'carbone', 'réchauffement', 'écosystème', 'urgence'],
-      methodology: 'Mesures isotopiques du carbone océanique sur 47 stations mondiales pendant 15 ans. Modélisation par couplage atmosphère-océan.',
-      conclusions: 'L\'absorption océanique de CO₂ a chuté de 12% en 10 ans. Acidification compromet 60% des récifs coralliens.',
-      impact: { innovation: 65, applicability: 85, urgency: 98, accessibility: 90 } },
-    { id: 'a4', domain: 'neu', icon: 'ti-brain',
-      title: 'Neurones artificiels en silicium reproduisant la plasticité synaptique',
-      source: 'PNAS', year: 2025, time: '7 min', complexity: 3, citations: 67,
-      summary: 'Reproduction de la plasticité synaptique cérébrale dans des puces de silicium, ouvrant la voie aux puces neuromorphiques.',
-      keywords: ['neurone', 'silicium', 'plasticité', 'synapse', 'IA', 'hardware', 'précision'],
-      methodology: 'Conception de transistors mémristifs reproduisant LTP/LTD synaptiques. Tests sur réseaux de 10 000 neurones.',
-      conclusions: 'Apprentissage non-supervisé efficace, consommation 1000× inférieure aux GPU classiques. Compatible CMOS.',
-      impact: { innovation: 90, applicability: 65, urgency: 50, accessibility: 55 } },
-    { id: 'a5', domain: 'ia', icon: 'ti-robot',
-      title: 'LLM multimodaux : compréhension contextuelle unifiée',
-      source: 'ArXiv', year: 2025, time: '10 min', complexity: 4, citations: 312,
-      summary: 'Avancée majeure dans les modèles multimodaux intégrant texte, image et audio pour une compréhension contextuelle unifiée.',
-      keywords: ['IA', 'LLM', 'multimodal', 'transformer', 'apprentissage', 'précision', 'contexte'],
-      methodology: 'Architecture transformer unifiée 540B paramètres avec encodeurs croisés. Pré-entraînement sur 8T tokens multimodaux.',
-      conclusions: 'Performance SOTA sur 23 benchmarks. Émergence de capacités de raisonnement multimodal non-explicitement entraînées.',
-      impact: { innovation: 92, applicability: 88, urgency: 60, accessibility: 70 } },
-    { id: 'a6', domain: 'bio', icon: 'ti-microscope',
-      title: 'Bactérie productrice d\'électricité dans les sédiments marins',
-      source: 'Nature Microbiology', year: 2025, time: '4 min', complexity: 2, citations: 45,
-      summary: 'Découverte d\'une nouvelle espèce bactérienne capable de transférer des électrons, prometteuse pour les biocombustibles.',
-      keywords: ['bactérie', 'électricité', 'biocombustible', 'sédiment', 'écosystème', 'énergie'],
-      methodology: 'Isolement microbiologique, séquençage métagénomique, mesures électrochimiques en chambre anaérobie.',
-      conclusions: 'Transfert d\'électrons sur 10 cm de distance. Applications potentielles en bio-piles et bio-remédiation.',
-      impact: { innovation: 75, applicability: 55, urgency: 35, accessibility: 70 } },
-    { id: 'a7', domain: 'phy', icon: 'ti-flame',
-      title: 'Fusion nucléaire : record d\'énergie à ITER',
-      source: 'Physical Review Letters', year: 2025, time: '5 min', complexity: 3, citations: 88,
-      summary: 'Le réacteur ITER a franchi un nouveau palier avec un gain énergétique de 10×, avancée majeure pour la fusion contrôlée.',
-      keywords: ['fusion', 'énergie', 'plasma', 'tokamak', 'climat', 'précision'],
-      methodology: 'Confinement magnétique de plasma deutérium-tritium à 150 millions de °C. Mesures calorimétriques.',
-      conclusions: 'Q=10 atteint pendant 100 secondes. Voie crédible vers une production électrique commerciale d\'ici 2050.',
-      impact: { innovation: 92, applicability: 75, urgency: 85, accessibility: 50 } },
-    { id: 'a8', domain: 'neu', icon: 'ti-activity',
-      title: 'Microplastiques détectés dans le tissu cérébral',
-      source: 'Nature Neuroscience', year: 2025, time: '6 min', complexity: 2, citations: 178,
-      summary: 'Une étude post-mortem détecte des concentrations significatives de microplastiques dans le cortex préfrontal humain.',
-      keywords: ['microplastique', 'cerveau', 'pollution', 'santé', 'neurologie', 'urgence'],
-      methodology: 'Analyse par spectroscopie Raman et FTIR sur 91 échantillons post-mortem. Quantification par GC-MS.',
-      conclusions: 'Concentration moyenne 7 μg/g de tissu cérébral. Corrélation positive avec maladies neurodégénératives.',
-      impact: { innovation: 70, applicability: 80, urgency: 95, accessibility: 88 } },
-  ];
+  /* ─────── ARTICLES DATASET (chargé depuis l'API) ─────── */
+  let ARTICLES = [];
 
-  const DOMAIN_NAMES = { bio:'Biologie', phy:'Physique', cli:'Climat', neu:'Neurosciences', ia:'IA & Tech' };
-  function domBgVar(d){ return d==='cli'?'var(--amber-50)':d==='neu'?'var(--pink-50)':d==='phy'||d==='ia'?'var(--purple-50)':'var(--teal-50)'; }
-  function domFgVar(d){ return d==='cli'?'var(--amber-700)':d==='neu'?'var(--pink-600)':d==='phy'?'var(--purple-500)':d==='ia'?'#5040b0':'var(--teal-700)'; }
+  // Hash déterministe simple pour générer des valeurs stables par article
+  function hashId(s) {
+    let h = 0;
+    for (let i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; }
+    return Math.abs(h);
+  }
+  function seededRand(seed, min, max) {
+    const x = Math.sin(seed) * 10000;
+    const frac = x - Math.floor(x);
+    return Math.floor(min + frac * (max - min + 1));
+  }
+
+  // Mappe une catégorie ArXiv vers une clé courte utilisée par l'UI
+  function categoryToDomainKey(cat) {
+    const d = (cat || '').toLowerCase();
+    if (d.includes('q-bio.nc')) return 'neu';
+    if (d.includes('physics.ao') || d.includes('ao-ph')) return 'cli';
+    if (d.includes('astro')) return 'astro';
+    if (d.includes('cs.')) return 'ia';
+    if (d.includes('q-bio')) return 'bio';
+    if (d.includes('chem')) return 'chem';
+    if (d.includes('math')) return 'math';
+    if (d.includes('geo')) return 'earth';
+    if (d.includes('eess')) return 'eng';
+    if (d.includes('stat')) return 'med';
+    if (d.includes('physics') || d.includes('hep') || d.includes('cond-mat')) return 'phy';
+    if (d.includes('ai')) return 'ia';
+    if (d.includes('bio')) return 'bio';
+    return 'gen';
+  }
+
+  const DOMAIN_ICONS = {
+    bio: 'ti-dna', phy: 'ti-atom', ia: 'ti-robot', chem: 'ti-flask',
+    neu: 'ti-brain', cli: 'ti-cloud', astro: 'ti-planet', med: 'ti-stethoscope',
+    math: 'ti-math-symbols', earth: 'ti-mountain', eng: 'ti-tools', gen: 'ti-article',
+  };
+
+  // Extrait des mots-clés stables à partir du titre (mots les plus longs significatifs)
+  const STOPWORDS_KW = new Set(['des','les','une','dans','pour','avec','sans','plus','tres','aussi','etre','avoir','cette','leurs','sont','vers','chez','entre','depuis','from','with','this','that','their','what','when','where','first','have','been','using','through','novel','recent','study']);
+  function extractKeywords(title, abstract) {
+    const text = ((title || '') + ' ' + (abstract || '')).toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9\s-]/g, ' ');
+    const words = text.split(/\s+/).filter(w => w.length >= 5 && !STOPWORDS_KW.has(w));
+    const freq = {};
+    for (const w of words) freq[w] = (freq[w] || 0) + 1;
+    return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 7).map(e => e[0]);
+  }
+
+  // Convertit la réponse de l'API au format attendu par le code de comparaison existant
+  function adaptArticle(raw) {
+    const id = raw.id;
+    const seed = hashId(id);
+    const domain = categoryToDomainKey(raw.domain || (raw.categories && raw.categories[0]) || '');
+    const year = raw.published ? new Date(raw.published).getFullYear() : (2023 + (seed % 4));
+    const complexity = 1 + (seed % 5);              // 1..5
+    const citations = 20 + seededRand(seed + 1, 0, 380);
+    return {
+      id,
+      domain,
+      icon: DOMAIN_ICONS[domain] || 'ti-article',
+      title: raw.title || 'Sans titre',
+      source: 'ArXiv',
+      year,
+      time: (3 + (seed % 7)) + ' min',
+      complexity,
+      citations,
+      summary: raw.simplified || raw.abstract || raw.summary || '',
+      keywords: extractKeywords(raw.title, raw.abstract || raw.summary),
+      methodology: (raw.abstract || raw.summary || '').slice(0, 220),
+      conclusions: (raw.why_it_matters || '').slice(0, 220),
+      impact: {
+        innovation:    40 + seededRand(seed + 2, 0, 55),
+        applicability: 40 + seededRand(seed + 3, 0, 55),
+        urgency:       40 + seededRand(seed + 4, 0, 55),
+        accessibility: 40 + seededRand(seed + 5, 0, 55),
+      },
+    };
+  }
+
+  async function loadCompareArticles() {
+    try {
+      const data = await VulgariaAPI.getArticles();
+      ARTICLES = data.map(adaptArticle);
+    } catch (err) {
+      console.error('Erreur de chargement des articles pour la comparaison:', err);
+      ARTICLES = [];
+    }
+  }
+
+  const DOMAIN_NAMES = {
+    bio: 'Biologie', phy: 'Physique', cli: 'Climat', neu: 'Neurosciences', ia: 'IA & Tech',
+    chem: 'Chimie', astro: 'Astronomie', med: 'Médecine', math: 'Mathématiques',
+    earth: 'Sciences Terre', eng: 'Ingénierie', gen: 'Général',
+  };
+  function domBgVar(d){
+    const map = {
+      cli: 'var(--amber-50)', neu: 'var(--pink-50)',
+      phy: 'var(--purple-50)', ia: 'var(--purple-50)',
+      chem: '#fef3c7', astro: '#dbeafe', med: '#fee2e2',
+      math: '#ede9fe', earth: '#d1fae5', eng: '#e0e7ff',
+      gen: '#e5e7eb',
+    };
+    return map[d] || 'var(--teal-50)';
+  }
+  function domFgVar(d){
+    const map = {
+      cli: 'var(--amber-700)', neu: 'var(--pink-600)',
+      phy: 'var(--purple-500)', ia: '#5040b0',
+      chem: '#b45309', astro: '#1e3a8a', med: '#b91c1c',
+      math: '#6d28d9', earth: '#065f46', eng: '#3730a3',
+      gen: '#374151',
+    };
+    return map[d] || 'var(--teal-700)';
+  }
 
   /* ─────── STATE ─────── */
   const selected = { 1: null, 2: null };
@@ -490,7 +537,7 @@
             </div>
           </div>
           <div class="picker-filters">
-            ${['all','bio','phy','cli','neu','ia'].map(f => `
+            ${['all','bio','phy','ia','chem','neu','cli','astro','med','math','earth','eng'].map(f => `
               <button class="picker-filter ${pickerFilter===f?'active':''}" onclick="filterPicker('${f}')">
                 ${f==='all'?'Tous':DOMAIN_NAMES[f]}
               </button>
@@ -1089,22 +1136,27 @@
   });
 
   /* ─────── INIT ─────── */
-  // Initial render of empty columns
-  renderColumn(1);
-  renderColumn(2);
+  (async () => {
+    // Render des colonnes vides immédiatement
+    renderColumn(1);
+    renderColumn(2);
 
-  // URL deep-linking
-  const params = new URLSearchParams(window.location.search);
-  const aParam = params.get('a'), bParam = params.get('b');
-  if (aParam) {
-    const found = ARTICLES.find(x => x.id === aParam);
-    if (found) { selected[1] = found; renderColumn(1); }
-  }
-  if (bParam) {
-    const found = ARTICLES.find(x => x.id === bParam);
-    if (found && found.id !== aParam) { selected[2] = found; renderColumn(2); }
-  }
-  updateCTA();
+    // Charge les articles depuis l'API
+    await loadCompareArticles();
+
+    // URL deep-linking — fait après le chargement
+    const params = new URLSearchParams(window.location.search);
+    const aParam = params.get('a'), bParam = params.get('b');
+    if (aParam) {
+      const found = ARTICLES.find(x => x.id === aParam);
+      if (found) { selected[1] = found; renderColumn(1); }
+    }
+    if (bParam) {
+      const found = ARTICLES.find(x => x.id === bParam);
+      if (found && found.id !== aParam) { selected[2] = found; renderColumn(2); }
+    }
+    updateCTA();
+  })();
 </script>
 </body>
 </html>

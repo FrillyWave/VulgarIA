@@ -57,6 +57,38 @@
       background: linear-gradient(135deg, #5040b0, #2a2070);
     }
 
+    .article-banner.chem {
+      background: linear-gradient(135deg, #d97706, #78350f);
+    }
+
+    .article-banner.neu {
+      background: linear-gradient(135deg, #db2777, #831843);
+    }
+
+    .article-banner.cli {
+      background: linear-gradient(135deg, #ca8a04, #713f12);
+    }
+
+    .article-banner.astro {
+      background: linear-gradient(135deg, #1e40af, #0c1e63);
+    }
+
+    .article-banner.med {
+      background: linear-gradient(135deg, #dc2626, #7f1d1d);
+    }
+
+    .article-banner.math {
+      background: linear-gradient(135deg, #7c3aed, #3b0a8c);
+    }
+
+    .article-banner.earth {
+      background: linear-gradient(135deg, #059669, #064e3b);
+    }
+
+    .article-banner.eng {
+      background: linear-gradient(135deg, #4338ca, #1e1b4b);
+    }
+
     .article-banner.gen {
       background: linear-gradient(135deg, #374151, #111827);
     }
@@ -163,6 +195,46 @@
     .domain-tag.ia {
       background: #f0eeff;
       color: #5040b0;
+    }
+
+    .domain-tag.chem {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .domain-tag.neu {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .domain-tag.cli {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .domain-tag.astro {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .domain-tag.med {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .domain-tag.math {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .domain-tag.earth {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .domain-tag.eng {
+      background: #e0e7ff;
+      color: #3730a3;
     }
 
     .domain-tag.gen {
@@ -330,6 +402,40 @@
       document.getElementById('loadingState').style.display = 'none';
       document.getElementById('explainLayout').style.display = 'grid';
 
+      // Marque l'article comme "ouvert" pour le tableau de bord (lecture en cours, streak…)
+      try {
+        if (window.Vulgaria && Vulgaria.Activity) {
+          Vulgaria.Activity.startRead(articleId, {
+            title: currentArticle.title,
+            domain: getDomainClass(currentArticle.domain),
+          });
+          // Met à jour la progression au fil du défilement
+          let lastReportedProgress = 0;
+          function reportScrollProgress() {
+            const h = document.documentElement;
+            const max = h.scrollHeight - h.clientHeight;
+            if (max <= 0) return;
+            const pct = Math.round((h.scrollTop / max) * 100);
+            if (pct > lastReportedProgress + 5) {
+              lastReportedProgress = pct;
+              Vulgaria.Activity.updateProgress(articleId, pct);
+            }
+          }
+          window.addEventListener('scroll', reportScrollProgress, { passive: true });
+          // Si le texte est assez court pour ne pas scroller, marque comme lu après 8s
+          setTimeout(() => {
+            if (lastReportedProgress < 50) {
+              Vulgaria.Activity.markCompleted(articleId, {
+                title: currentArticle.title,
+                domain: getDomainClass(currentArticle.domain),
+              });
+            }
+          }, 8000);
+        }
+      } catch (e) {
+        console.warn('Activity tracking error (non-fatal):', e);
+      }
+
     } catch (err) {
       console.error(err);
 
@@ -343,12 +449,37 @@
   function getDomainClass(domain) {
     const d = (domain || '').toLowerCase();
 
-    if (d.includes('ai') || d.includes('cs')) return 'ia';
-    if (d.includes('physics')) return 'phy';
+    if (d.includes('q-bio.nc') || d === 'nc') return 'neu';
+    if (d.includes('physics.ao') || d.includes('ao-ph')) return 'cli';
+    if (d.includes('astro')) return 'astro';
+    if (d.includes('cs.') || d.includes('cs.ai') || d.includes('cs.lg') || d.includes('cs.cv') || d.includes('cs.cl') || d.includes('cs.ro')) return 'ia';
+    if (d.includes('q-bio')) return 'bio';
+    if (d.includes('chem')) return 'chem';
+    if (d.includes('math')) return 'math';
+    if (d.includes('geo')) return 'earth';
+    if (d.includes('eess')) return 'eng';
+    if (d.includes('stat')) return 'med';
+    if (d.includes('physics') || d.includes('hep') || d.includes('cond-mat')) return 'phy';
+    if (d.includes('ai')) return 'ia';
     if (d.includes('bio')) return 'bio';
 
     return 'gen';
   }
+
+  const DOMAIN_LABELS = {
+    bio: 'Biologie',
+    phy: 'Physique',
+    ia: 'Intelligence Artificielle',
+    chem: 'Chimie',
+    neu: 'Neurosciences',
+    cli: 'Climat',
+    astro: 'Astronomie',
+    med: 'Médecine',
+    math: 'Mathématiques',
+    earth: 'Sciences de la Terre',
+    eng: 'Ingénierie',
+    gen: 'Général',
+  };
 
   function renderArticle(level) {
 
@@ -372,7 +503,7 @@
     const tag = document.getElementById('domainTag');
 
     tag.textContent =
-      currentArticle.domain || 'Général';
+      DOMAIN_LABELS[domainClass] || currentArticle.domain || 'Général';
 
     tag.className =
       'domain-tag ' + domainClass;

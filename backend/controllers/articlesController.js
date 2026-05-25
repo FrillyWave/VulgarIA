@@ -7,60 +7,54 @@ const __dirname = path.dirname(__filename);
 const ARTICLES_DIR = path.resolve(__dirname, '../data/articles');
 const SIMPLIFIED_DIR = path.resolve(__dirname, '../data/simplified');
 
-// Retourne la liste complète des articles (bruts) pour la page liste
+// ── Cache mémoire de la liste publique des articles ────────────────
+// Évite de relire ~500 fichiers à chaque requête.
+let LIST_CACHE = null;
+let LIST_CACHE_AT = 0;
+const CACHE_TTL_MS = 5 * 60 * 1000; // 5 min
+
+async function buildList() {
+  const files = await fs.readdir(SIMPLIFIED_DIR);
+  const jsonFiles = files.filter(f => f.endsWith('.json'));
+
+  const articles = [];
+  for (const file of jsonFiles) {
+    try {
+      const raw = await fs.readFile(path.join(SIMPLIFIED_DIR, file), 'utf-8');
+      const simplified = JSON.parse(raw);
+      // Les catégories sont incluses directement dans le fichier "simplified"
+      // donc plus besoin d'aller lire le fichier "original".
+      const cats = simplified.categories || [];
+      articles.push({
+        id: simplified.id,
+        title: simplified.title || 'Sans titre',
+        abstract: simplified.summary || '',
+        simplified: simplified.simplified || '',
+        domain: cats[0] || 'Général',
+      });
+    } catch (e) {
+      // Skip malformed file
+    }
+  }
+  return articles;
+}
+
+// Retourne la liste complète des articles pour la page liste
 export const getArticles = async (req, res) => {
   try {
-    // uniquement les articles vulgarisés
-    const files = await fs.readdir(SIMPLIFIED_DIR);
-
-    const jsonFiles = files
-      .filter(f => f.endsWith('.json'))
-      .slice(0, 40);
-
-    const articles = await Promise.all(
-      jsonFiles.map(async (file) => {
-
-        const simplifiedContent = await fs.readFile(
-          path.join(SIMPLIFIED_DIR, file),
-          'utf-8'
-        );
-
-        const simplified = JSON.parse(simplifiedContent);
-
-        const articlePath = path.join(
-          ARTICLES_DIR,
-          `${simplified.id}.json`
-        );
-
-        let original = {};
-
-        try {
-          const originalContent = await fs.readFile(articlePath, 'utf-8');
-          original = JSON.parse(originalContent);
-        } catch (e) {}
-
-        return {
-          id: simplified.id,
-          title: simplified.title || 'Sans titre',
-          abstract: simplified.summary || '',
-          domain:
-            (original.categories && original.categories[0]) ||
-            'Général'
-        };
-      })
-    );
-
-    res.json(articles);
-
+    const now = Date.now();
+    if (!LIST_CACHE || (now - LIST_CACHE_AT) > CACHE_TTL_MS) {
+      LIST_CACHE = await buildList();
+      LIST_CACHE_AT = now;
+    }
+    res.json(LIST_CACHE);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: 'Erreur chargement articles'
-    });
+    console.error('[articles] getArticles error:', err);
+    res.status(500).json({ error: 'Erreur chargement articles' });
   }
 };
 
-// Retourne la version simplifiée pour la page détail
+// Retourne un article détaillé (vulgarisé + méta) pour la page explain
 export const getArticleById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -72,7 +66,7 @@ export const getArticleById = async (req, res) => {
       const content = await fs.readFile(simplifiedPath, 'utf-8');
       finalData = JSON.parse(content);
     } catch (e) {
-      // Fallback si non vulgarisé
+      // Fallback si pas de version vulgarisée
       const content = await fs.readFile(articlePath, 'utf-8');
       const original = JSON.parse(content);
       finalData = {
@@ -84,18 +78,25 @@ export const getArticleById = async (req, res) => {
       };
     }
 
-    // Complément avec les infos d'origine
+    // Complète avec les infos d'origine (autoritatives) si présentes
     try {
       const originalContent = await fs.readFile(articlePath, 'utf-8');
       const original = JSON.parse(originalContent);
-      finalData.domain = (original.categories && original.categories[0]) || 'Général';
-      finalData.authors = original.authors || [];
-      finalData.published = original.published;
-      finalData.pdf_url = original.pdf_url;
-    } catch (e) {}
+      finalData.domain = (original.categories && original.categories[0]) || finalData.domain || 'Général';
+      finalData.authors = original.authors || finalData.authors || [];
+      finalData.published = original.published || finalData.published;
+      finalData.pdf_url = original.pdf_url || finalData.pdf_url;
+      finalData.abstract = original.abstract || finalData.abstract;
+    } catch (e) {
+      // Pas grave si le fichier d'origine est absent
+      if (!finalData.domain && finalData.categories) {
+        finalData.domain = finalData.categories[0] || 'Général';
+      }
+    }
 
     res.json(finalData);
   } catch (err) {
+    console.error('[articles] getArticleById error:', err);
     res.status(404).json({ error: 'Article introuvable.' });
   }
 };

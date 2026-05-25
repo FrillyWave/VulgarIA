@@ -38,6 +38,12 @@
     .domain-tag.neu { background: var(--pink-50); color: var(--pink-600); }
     .domain-tag.ia { background: #f0eeff; color: #5040b0; }
     .domain-tag.gen { background: #e5e7eb; color: #374151; }
+    .domain-tag.chem { background: #fef3c7; color: #b45309; }
+    .domain-tag.astro { background: #dbeafe; color: #1e3a8a; }
+    .domain-tag.med { background: #fee2e2; color: #b91c1c; }
+    .domain-tag.math { background: #ede9fe; color: #6d28d9; }
+    .domain-tag.earth { background: #d1fae5; color: #065f46; }
+    .domain-tag.eng { background: #e0e7ff; color: #3730a3; }
     .article-save-btn { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-surface); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; color: var(--text-muted); transition: all 0.15s; flex-shrink: 0; }
     .article-save-btn:hover, .article-save-btn.saved { color: var(--teal-700); border-color: var(--teal-300); background: var(--teal-50); }
     .article-save-btn.saved i { font-weight: 700; }
@@ -123,6 +129,14 @@
       <div class="filter-chip" data-filter="cs.AI"><i class="ti ti-robot"></i>IA</div>
       <div class="filter-chip" data-filter="physics"><i class="ti ti-atom"></i>Physique</div>
       <div class="filter-chip" data-filter="q-bio"><i class="ti ti-dna"></i>Biologie</div>
+      <div class="filter-chip" data-filter="chem"><i class="ti ti-flask"></i>Chimie</div>
+      <div class="filter-chip" data-filter="astro"><i class="ti ti-planet"></i>Astronomie</div>
+      <div class="filter-chip" data-filter="med"><i class="ti ti-stethoscope"></i>Médecine</div>
+      <div class="filter-chip" data-filter="math"><i class="ti ti-math-symbols"></i>Mathématiques</div>
+      <div class="filter-chip" data-filter="ao-ph"><i class="ti ti-cloud"></i>Climat</div>
+      <div class="filter-chip" data-filter="geo-ph"><i class="ti ti-mountain"></i>Sciences de la Terre</div>
+      <div class="filter-chip" data-filter="NC"><i class="ti ti-brain"></i>Neurosciences</div>
+      <div class="filter-chip" data-filter="eess"><i class="ti ti-tools"></i>Ingénierie</div>
     </div>
 
     <!-- Articles Grid -->
@@ -168,16 +182,31 @@
       
       const data = await VulgariaAPI.getArticles();
       
-      ARTICLES = data.map(a => ({
-        ...a,
-        raw_domain: a.domain,
-        domain: (a.domain.toLowerCase().includes('ai') || a.domain.toLowerCase().includes('cs')) ? 'ia' : (a.domain.toLowerCase().includes('physics') ? 'phy' : (a.domain.toLowerCase().includes('q-bio') ? 'bio' : 'gen')),
-        icon: 'ti-article',
-        excerpt: a.simplified || a.abstract,
-        time: '5 min',
-        source: 'ArXiv',
-        complexity: Math.floor(Math.random() * 3) + 1
-      }));
+      ARTICLES = data.map(a => {
+        const d = (a.domain || '').toLowerCase();
+        let mapped = 'gen';
+        if (d.includes('ai') || d.includes('cs.')) mapped = 'ia';
+        else if (d.includes('q-bio.nc') || d.includes('nc')) mapped = 'neu';
+        else if (d.includes('physics.ao') || d.includes('ao-ph')) mapped = 'cli';
+        else if (d.includes('astro')) mapped = 'astro';
+        else if (d.includes('physics') || d.includes('hep') || d.includes('cond-mat')) mapped = 'phy';
+        else if (d.includes('q-bio')) mapped = 'bio';
+        else if (d.includes('chem')) mapped = 'chem';
+        else if (d.includes('math')) mapped = 'math';
+        else if (d.includes('geo')) mapped = 'earth';
+        else if (d.includes('eess')) mapped = 'eng';
+        else if (d.includes('stat')) mapped = 'med';
+        return {
+          ...a,
+          raw_domain: a.domain,
+          domain: mapped,
+          icon: 'ti-article',
+          excerpt: a.simplified || a.abstract,
+          time: '5 min',
+          source: 'ArXiv',
+          complexity: Math.floor(Math.random() * 3) + 1
+        };
+      });
 
       renderArticles();
     } catch (err) {

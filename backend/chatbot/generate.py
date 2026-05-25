@@ -1,20 +1,11 @@
 import requests
 from backend.chatbot.search import search
-import time
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL = "llama3.2:3b"
 
-CACHE = {}
-CACHE_TIME = {}
-def build_prompt(question, contexts, history):
-    history_text = ""
 
-    for msg in history[-6:]:
-        role = msg.get("role", "user")
-        content = msg.get("content", "")
-        history_text += f"{role}: {content}\n"
-
+def build_prompt(question, contexts):
     context_text = ""
 
     for i, ctx in enumerate(contexts, start=1):
@@ -22,18 +13,19 @@ def build_prompt(question, contexts, history):
 Context {i} (score: {ctx["score"]:.3f}):
 
 {ctx["text"]}
+
 """
 
     return f"""
 You are a scientific assistant.
 
-Conversation history:
-{history_text}
+Use ONLY the context below.
 
-Scientific context:
+If information is missing, say: "I don't know based on the available documents."
+
 {context_text}
 
-User question:
+Question:
 {question}
 
 Answer clearly and simply:
@@ -41,29 +33,25 @@ Answer clearly and simply:
 
 
 def ask_llm(prompt):
-    try:
-        r = requests.post(
-            OLLAMA_URL,
-            json={
-                "model": MODEL,
-                "prompt": prompt,
-                "stream": False,
-                "options": {"temperature": 0.2}
-            },
-            timeout=60
-        )
-        return r.json()["response"]
-
-    except Exception as e:
-        print("[OLLAMA ERROR]", e)
-        return "LLM error"
+    r = requests.post(
+        OLLAMA_URL,
+        json={
+            "model": MODEL,
+            "prompt": prompt,
+            "stream": False,
+            "options": {
+                "temperature": 0.2
+            }
+        }
+    )
+    return r.json()["response"]
 
 
-def chatbot(question, history=None):
-    history = history or []
+def chatbot(question):
+    contexts = search(question, top_k=5)
 
-    contexts = search(question, top_k=3)
+    if not contexts:
+        return "I don't know based on the available documents."
 
-    prompt = build_prompt(question, contexts, history)
-
+    prompt = build_prompt(question, contexts)
     return ask_llm(prompt)
