@@ -29,7 +29,7 @@
   }
 
   // ── Wrapper fetch ──
-  async function request(path, { method = 'GET', body = null, auth = false, timeout = 8000 } = {}) {
+  async function request(path, { method = 'GET', body = null, auth = false, timeout = 120000 } = {}) {
     const headers = { 'Content-Type': 'application/json' };
     if (auth) {
       const t = getToken();
@@ -113,14 +113,28 @@
   }
 
   // ── CHATBOT ──
-async function ask(message) {
-  const data = await request('/chatbot', {
-    method: 'POST',
-    body: { message },
-    auth: false,
-  });
+// ── CHATBOT ──
+async function ask(message, history = []) {
+  try {
+    const data = await request('/chatbot', {
+      method: 'POST',
+      body: {
+        message,
+        history
+      },
+      timeout: 120000
+    });
 
-  return data;
+    return data;
+
+  } catch (err) {
+    console.error('[API CHATBOT ERROR]', err);
+
+    return {
+      response: 'Erreur backend chatbot',
+      error: true
+    };
+  }
 }
 
   // ── ARTICLES ──
@@ -145,14 +159,19 @@ async function ask(message) {
   }
 
   // ── Export ──
-  window.VulgariaAPI = {
-    BASE: API_BASE,
-    health,
-    register, login, logout,
-    ask,
-    getArticles,
-    getArticle,
-    getComments, postComment,
-    getToken, setToken, clearToken,
-  };
+ window.VulgariaAPI = {
+  BASE: API_BASE,
+  health,
+  register,
+  login,
+  logout,
+  ask,
+  getArticles,
+  getArticle,
+  getComments,
+  postComment,
+  getToken,
+  setToken,
+  clearToken,
+};
 })();
